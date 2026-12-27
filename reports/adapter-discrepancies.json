@@ -1,0 +1,4402 @@
+{
+  "generated_at": "2026-12-27T06:59:04.897165+00:00",
+  "filter_witness_version": "0.1.0",
+  "engines": {
+    "chroma": {
+      "name": "chroma",
+      "version": "1.5.9",
+      "isolation": "fresh shared-system cache per evaluation (Chroma 1.5.9 ephemeral leak mitigation)"
+    },
+    "qdrant": {
+      "name": "qdrant",
+      "version": "1.21.0",
+      "url": "http://127.0.0.1:16333"
+    }
+  },
+  "adapter_versions": {
+    "llama-index-core": "0.14.26",
+    "llama-index-vector-stores-chroma": "0.7.0",
+    "llama-index-vector-stores-qdrant": "0.11.0",
+    "qdrant-client": "1.21.0",
+    "chromadb": "1.5.9"
+  },
+  "summary": {
+    "total_cases": 19,
+    "both_translated": 15,
+    "silent_discrepancies": 15,
+    "compatible": 0,
+    "capability_gaps": 4,
+    "chroma_unsupported": 3,
+    "both_unsupported": 1,
+    "engine_errors": 0,
+    "witnesses_verified": 15,
+    "discrepancy_ids": [
+      "adapter-01-eq-str",
+      "adapter-02-ne-str",
+      "adapter-03-in-str-list",
+      "adapter-04-nin-str-list",
+      "adapter-05-gt-int",
+      "adapter-06-gte-int",
+      "adapter-07-lt-int",
+      "adapter-08-lte-int",
+      "adapter-09-eq-int",
+      "adapter-10-eq-float",
+      "adapter-11-gt-float",
+      "adapter-12-in-int-list",
+      "adapter-13-and-two-eq",
+      "adapter-14-or-two-eq",
+      "adapter-15-nested-and-or"
+    ],
+    "capability_gap_ids": [
+      "adapter-16-is-empty",
+      "adapter-17-contains",
+      "adapter-18-not-condition",
+      "adapter-19-text-match"
+    ],
+    "success": true,
+    "outcomes": [
+      {
+        "id": "adapter-01-eq-str",
+        "title": "MetadataFilter(color == 'red')",
+        "outcome": "different",
+        "status": "different",
+        "difference_count": 3,
+        "candidates_tested": 7,
+        "primary_witness": {
+          "metadata": {
+            "color": [
+              "red"
+            ]
+          },
+          "engine_metadata": {
+            "color": [
+              "red"
+            ]
+          },
+          "padded_for_chroma_nonempty_rule": false,
+          "cost": [
+            1,
+            1,
+            1,
+            17,
+            "{\"color\":[\"red\"]}"
+          ],
+          "source_eligible": false,
+          "destination_eligible": true,
+          "isolated_source_eligible": false,
+          "isolated_destination_eligible": true,
+          "verified": true
+        },
+        "source_filter": {
+          "color": {
+            "$eq": "red"
+          }
+        },
+        "destination_filter": {
+          "must": [
+            {
+              "key": "color",
+              "match": {
+                "value": "red"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "adapter-02-ne-str",
+        "title": "MetadataFilter(color != 'red')",
+        "outcome": "different",
+        "status": "different",
+        "difference_count": 2,
+        "candidates_tested": 7,
+        "primary_witness": {
+          "metadata": {},
+          "engine_metadata": {
+            "__fw_pad": "1"
+          },
+          "padded_for_chroma_nonempty_rule": true,
+          "cost": [
+            0,
+            0,
+            0,
+            2,
+            "{}"
+          ],
+          "source_eligible": true,
+          "destination_eligible": false,
+          "isolated_source_eligible": true,
+          "isolated_destination_eligible": false,
+          "verified": true
+        },
+        "source_filter": {
+          "color": {
+            "$ne": "red"
+          }
+        },
+        "destination_filter": {
+          "must": [
+            {
+              "key": "color",
+              "match": {
+                "except": [
+                  "red"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "adapter-03-in-str-list",
+        "title": "MetadataFilter(color in ['red', 'blue'])",
+        "outcome": "different",
+        "status": "different",
+        "difference_count": 8,
+        "candidates_tested": 13,
+        "primary_witness": {
+          "metadata": {
+            "color": [
+              "red"
+            ]
+          },
+          "engine_metadata": {
+            "color": [
+              "red"
+            ]
+          },
+          "padded_for_chroma_nonempty_rule": false,
+          "cost": [
+            1,
+            1,
+            1,
+            17,
+            "{\"color\":[\"red\"]}"
+          ],
+          "source_eligible": false,
+          "destination_eligible": true,
+          "isolated_source_eligible": false,
+          "isolated_destination_eligible": true,
+          "verified": true
+        },
+        "source_filter": {
+          "color": {
+            "$in": [
+              "red",
+              "blue"
+            ]
+          }
+        },
+        "destination_filter": {
+          "must": [
+            {
+              "key": "color",
+              "match": {
+                "any": [
+                  "red",
+                  "blue"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "adapter-04-nin-str-list",
+        "title": "MetadataFilter(color nin ['red', 'blue'])",
+        "outcome": "different",
+        "status": "different",
+        "difference_count": 5,
+        "candidates_tested": 13,
+        "primary_witness": {
+          "metadata": {},
+          "engine_metadata": {
+            "__fw_pad": "1"
+          },
+          "padded_for_chroma_nonempty_rule": true,
+          "cost": [
+            0,
+            0,
+            0,
+            2,
+            "{}"
+          ],
+          "source_eligible": true,
+          "destination_eligible": false,
+          "isolated_source_eligible": true,
+          "isolated_destination_eligible": false,
+          "verified": true
+        },
+        "source_filter": {
+          "color": {
+            "$nin": [
+              "red",
+              "blue"
+            ]
+          }
+        },
+        "destination_filter": {
+          "must": [
+            {
+              "key": "color",
+              "match": {
+                "except": [
+                  "red",
+                  "blue"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "adapter-05-gt-int",
+        "title": "MetadataFilter(score > 5)",
+        "outcome": "different",
+        "status": "different",
+        "difference_count": 4,
+        "candidates_tested": 17,
+        "primary_witness": {
+          "metadata": {
+            "score": [
+              6
+            ]
+          },
+          "engine_metadata": {
+            "score": [
+              6
+            ]
+          },
+          "padded_for_chroma_nonempty_rule": false,
+          "cost": [
+            1,
+            1,
+            1,
+            13,
+            "{\"score\":[6]}"
+          ],
+          "source_eligible": false,
+          "destination_eligible": true,
+          "isolated_source_eligible": false,
+          "isolated_destination_eligible": true,
+          "verified": true
+        },
+        "source_filter": {
+          "score": {
+            "$gt": 5
+          }
+        },
+        "destination_filter": {
+          "must": [
+            {
+              "key": "score",
+              "range": {
+                "gt": 5.0
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "adapter-06-gte-int",
+        "title": "MetadataFilter(score >= 5)",
+        "outcome": "different",
+        "status": "different",
+        "difference_count": 8,
+        "candidates_tested": 17,
+        "primary_witness": {
+          "metadata": {
+            "score": [
+              5
+            ]
+          },
+          "engine_metadata": {
+            "score": [
+              5
+            ]
+          },
+          "padded_for_chroma_nonempty_rule": false,
+          "cost": [
+            1,
+            1,
+            1,
+            13,
+            "{\"score\":[5]}"
+          ],
+          "source_eligible": false,
+          "destination_eligible": true,
+          "isolated_source_eligible": false,
+          "isolated_destination_eligible": true,
+          "verified": true
+        },
+        "source_filter": {
+          "score": {
+            "$gte": 5
+          }
+        },
+        "destination_filter": {
+          "must": [
+            {
+              "key": "score",
+              "range": {
+                "gte": 5.0
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "adapter-07-lt-int",
+        "title": "MetadataFilter(score < 5)",
+        "outcome": "different",
+        "status": "different",
+        "difference_count": 4,
+        "candidates_tested": 17,
+        "primary_witness": {
+          "metadata": {
+            "score": [
+              4
+            ]
+          },
+          "engine_metadata": {
+            "score": [
+              4
+            ]
+          },
+          "padded_for_chroma_nonempty_rule": false,
+          "cost": [
+            1,
+            1,
+            1,
+            13,
+            "{\"score\":[4]}"
+          ],
+          "source_eligible": false,
+          "destination_eligible": true,
+          "isolated_source_eligible": false,
+          "isolated_destination_eligible": true,
+          "verified": true
+        },
+        "source_filter": {
+          "score": {
+            "$lt": 5
+          }
+        },
+        "destination_filter": {
+          "must": [
+            {
+              "key": "score",
+              "range": {
+                "lt": 5.0
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "adapter-08-lte-int",
+        "title": "MetadataFilter(score <= 5)",
+        "outcome": "different",
+        "status": "different",
+        "difference_count": 8,
+        "candidates_tested": 17,
+        "primary_witness": {
+          "metadata": {
+            "score": [
+              4
+            ]
+          },
+          "engine_metadata": {
+            "score": [
+              4
+            ]
+          },
+          "padded_for_chroma_nonempty_rule": false,
+          "cost": [
+            1,
+            1,
+            1,
+            13,
+            "{\"score\":[4]}"
+          ],
+          "source_eligible": false,
+          "destination_eligible": true,
+          "isolated_source_eligible": false,
+          "isolated_destination_eligible": true,
+          "verified": true
+        },
+        "source_filter": {
+          "score": {
+            "$lte": 5
+          }
+        },
+        "destination_filter": {
+          "must": [
+            {
+              "key": "score",
+              "range": {
+                "lte": 5.0
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "adapter-09-eq-int",
+        "title": "MetadataFilter(score == 5)",
+        "outcome": "different",
+        "status": "different",
+        "difference_count": 4,
+        "candidates_tested": 10,
+        "primary_witness": {
+          "metadata": {
+            "score": 5.0
+          },
+          "engine_metadata": {
+            "score": 5.0
+          },
+          "padded_for_chroma_nonempty_rule": false,
+          "cost": [
+            1,
+            1,
+            0,
+            13,
+            "{\"score\":5.0}"
+          ],
+          "source_eligible": true,
+          "destination_eligible": false,
+          "isolated_source_eligible": true,
+          "isolated_destination_eligible": false,
+          "verified": true
+        },
+        "source_filter": {
+          "score": {
+            "$eq": 5
+          }
+        },
+        "destination_filter": {
+          "must": [
+            {
+              "key": "score",
+              "match": {
+                "value": 5
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "adapter-10-eq-float",
+        "title": "MetadataFilter(score == 5.0)",
+        "outcome": "different",
+        "status": "different",
+        "difference_count": 3,
+        "candidates_tested": 10,
+        "primary_witness": {
+          "metadata": {
+            "score": [
+              5.0
+            ]
+          },
+          "engine_metadata": {
+            "score": [
+              5.0
+            ]
+          },
+          "padded_for_chroma_nonempty_rule": false,
+          "cost": [
+            1,
+            1,
+            1,
+            15,
+            "{\"score\":[5.0]}"
+          ],
+          "source_eligible": false,
+          "destination_eligible": true,
+          "isolated_source_eligible": false,
+          "isolated_destination_eligible": true,
+          "verified": true
+        },
+        "source_filter": {
+          "score": {
+            "$eq": 5.0
+          }
+        },
+        "destination_filter": {
+          "must": [
+            {
+              "key": "score",
+              "range": {
+                "gte": 5.0,
+                "lte": 5.0
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "adapter-11-gt-float",
+        "title": "MetadataFilter(rating > 4.5)",
+        "outcome": "different",
+        "status": "different",
+        "difference_count": 2,
+        "candidates_tested": 9,
+        "primary_witness": {
+          "metadata": {
+            "rating": [
+              5.5
+            ]
+          },
+          "engine_metadata": {
+            "rating": [
+              5.5
+            ]
+          },
+          "padded_for_chroma_nonempty_rule": false,
+          "cost": [
+            1,
+            1,
+            1,
+            16,
+            "{\"rating\":[5.5]}"
+          ],
+          "source_eligible": false,
+          "destination_eligible": true,
+          "isolated_source_eligible": false,
+          "isolated_destination_eligible": true,
+          "verified": true
+        },
+        "source_filter": {
+          "rating": {
+            "$gt": 4.5
+          }
+        },
+        "destination_filter": {
+          "must": [
+            {
+              "key": "rating",
+              "range": {
+                "gt": 4.5
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "adapter-12-in-int-list",
+        "title": "MetadataFilter(score in [5, 6])",
+        "outcome": "different",
+        "status": "different",
+        "difference_count": 8,
+        "candidates_tested": 15,
+        "primary_witness": {
+          "metadata": {
+            "score": 5.0
+          },
+          "engine_metadata": {
+            "score": 5.0
+          },
+          "padded_for_chroma_nonempty_rule": false,
+          "cost": [
+            1,
+            1,
+            0,
+            13,
+            "{\"score\":5.0}"
+          ],
+          "source_eligible": true,
+          "destination_eligible": false,
+          "isolated_source_eligible": true,
+          "isolated_destination_eligible": false,
+          "verified": true
+        },
+        "source_filter": {
+          "score": {
+            "$in": [
+              5,
+              6
+            ]
+          }
+        },
+        "destination_filter": {
+          "must": [
+            {
+              "key": "score",
+              "match": {
+                "any": [
+                  5,
+                  6
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "adapter-13-and-two-eq",
+        "title": "MetadataFilters(AND: color == 'red', tenant == 'a')",
+        "outcome": "different",
+        "status": "different",
+        "difference_count": 15,
+        "candidates_tested": 49,
+        "primary_witness": {
+          "metadata": {
+            "color": "red",
+            "tenant": [
+              "a"
+            ]
+          },
+          "engine_metadata": {
+            "color": "red",
+            "tenant": [
+              "a"
+            ]
+          },
+          "padded_for_chroma_nonempty_rule": false,
+          "cost": [
+            2,
+            2,
+            1,
+            30,
+            "{\"color\":\"red\",\"tenant\":[\"a\"]}"
+          ],
+          "source_eligible": false,
+          "destination_eligible": true,
+          "isolated_source_eligible": false,
+          "isolated_destination_eligible": true,
+          "verified": true
+        },
+        "source_filter": {
+          "$and": [
+            {
+              "color": {
+                "$eq": "red"
+              }
+            },
+            {
+              "tenant": {
+                "$eq": "a"
+              }
+            }
+          ]
+        },
+        "destination_filter": {
+          "must": [
+            {
+              "key": "color",
+              "match": {
+                "value": "red"
+              }
+            },
+            {
+              "key": "tenant",
+              "match": {
+                "value": "a"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "adapter-14-or-two-eq",
+        "title": "MetadataFilters(OR: color == 'red', tenant == 'a')",
+        "outcome": "different",
+        "status": "different",
+        "difference_count": 27,
+        "candidates_tested": 49,
+        "primary_witness": {
+          "metadata": {
+            "tenant": [
+              "a"
+            ]
+          },
+          "engine_metadata": {
+            "tenant": [
+              "a"
+            ]
+          },
+          "padded_for_chroma_nonempty_rule": false,
+          "cost": [
+            1,
+            1,
+            1,
+            16,
+            "{\"tenant\":[\"a\"]}"
+          ],
+          "source_eligible": false,
+          "destination_eligible": true,
+          "isolated_source_eligible": false,
+          "isolated_destination_eligible": true,
+          "verified": true
+        },
+        "source_filter": {
+          "$or": [
+            {
+              "color": {
+                "$eq": "red"
+              }
+            },
+            {
+              "tenant": {
+                "$eq": "a"
+              }
+            }
+          ]
+        },
+        "destination_filter": {
+          "should": [
+            {
+              "key": "color",
+              "match": {
+                "value": "red"
+              }
+            },
+            {
+              "key": "tenant",
+              "match": {
+                "value": "a"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "adapter-15-nested-and-or",
+        "title": "Nested MetadataFilters: color == 'red' AND (tenant == 'a' OR region == 'eu')",
+        "outcome": "different",
+        "status": "different",
+        "difference_count": 147,
+        "candidates_tested": 343,
+        "primary_witness": {
+          "metadata": {
+            "color": "red",
+            "tenant": [
+              "a"
+            ]
+          },
+          "engine_metadata": {
+            "color": "red",
+            "tenant": [
+              "a"
+            ]
+          },
+          "padded_for_chroma_nonempty_rule": false,
+          "cost": [
+            2,
+            2,
+            1,
+            30,
+            "{\"color\":\"red\",\"tenant\":[\"a\"]}"
+          ],
+          "source_eligible": false,
+          "destination_eligible": true,
+          "isolated_source_eligible": false,
+          "isolated_destination_eligible": true,
+          "verified": true
+        },
+        "source_filter": {
+          "$and": [
+            {
+              "color": {
+                "$eq": "red"
+              }
+            },
+            {
+              "$or": [
+                {
+                  "tenant": {
+                    "$eq": "a"
+                  }
+                },
+                {
+                  "region": {
+                    "$eq": "eu"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "destination_filter": {
+          "must": [
+            {
+              "key": "color",
+              "match": {
+                "value": "red"
+              }
+            },
+            {
+              "should": [
+                {
+                  "key": "tenant",
+                  "match": {
+                    "value": "a"
+                  }
+                },
+                {
+                  "key": "region",
+                  "match": {
+                    "value": "eu"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "adapter-16-is-empty",
+        "title": "MetadataFilter(color is_empty)",
+        "outcome": "chroma_unsupported",
+        "source_error": "ValueError: Filter operator FilterOperator.IS_EMPTY not supported",
+        "destination_error": null
+      },
+      {
+        "id": "adapter-17-contains",
+        "title": "MetadataFilter(color contains 'red')",
+        "outcome": "both_unsupported",
+        "source_error": "ValueError: Filter operator FilterOperator.CONTAINS not supported",
+        "destination_error": "NotImplementedError: Filter operator FilterOperator.CONTAINS is not supported by Qdrant vector store. Supported operators: EQ, NE, GT, GTE, LT, LTE, IN, NIN, TEXT_MATCH, TEXT_MATCH_INSENSITIVE, IS_EMPTY"
+      },
+      {
+        "id": "adapter-18-not-condition",
+        "title": "MetadataFilters(NOT: color == 'red')",
+        "outcome": "chroma_unsupported",
+        "source_error": "ValueError: Filter condition FilterCondition.NOT not supported",
+        "destination_error": null
+      },
+      {
+        "id": "adapter-19-text-match",
+        "title": "MetadataFilter(color text_match 'red')",
+        "outcome": "chroma_unsupported",
+        "source_error": "ValueError: Filter operator FilterOperator.TEXT_MATCH not supported",
+        "destination_error": null
+      }
+    ]
+  },
+  "translations": [
+    {
+      "id": "adapter-01-eq-str",
+      "title": "MetadataFilter(color == 'red')",
+      "tags": [
+        "equality",
+        "array"
+      ],
+      "input": {
+        "condition": "and",
+        "filters": [
+          {
+            "key": "color",
+            "operator": "==",
+            "value": "red"
+          }
+        ]
+      },
+      "source_engine": "chroma",
+      "source_translator": "llama_index.vector_stores.chroma.base._to_chroma_filter",
+      "source_version": "0.7.0",
+      "source_filter": {
+        "color": {
+          "$eq": "red"
+        }
+      },
+      "source_error": null,
+      "destination_engine": "qdrant",
+      "destination_translator": "llama_index.vector_stores.qdrant.base.QdrantVectorStore._build_subfilter",
+      "destination_version": "0.11.0",
+      "destination_filter": {
+        "must": [
+          {
+            "key": "color",
+            "match": {
+              "value": "red"
+            }
+          }
+        ]
+      },
+      "destination_error": null,
+      "versions": {
+        "llama-index-core": "0.14.26",
+        "llama-index-vector-stores-chroma": "0.7.0",
+        "llama-index-vector-stores-qdrant": "0.11.0",
+        "qdrant-client": "1.21.0",
+        "chromadb": "1.5.9"
+      }
+    },
+    {
+      "id": "adapter-02-ne-str",
+      "title": "MetadataFilter(color != 'red')",
+      "tags": [
+        "negation",
+        "missing",
+        "array"
+      ],
+      "input": {
+        "condition": "and",
+        "filters": [
+          {
+            "key": "color",
+            "operator": "!=",
+            "value": "red"
+          }
+        ]
+      },
+      "source_engine": "chroma",
+      "source_translator": "llama_index.vector_stores.chroma.base._to_chroma_filter",
+      "source_version": "0.7.0",
+      "source_filter": {
+        "color": {
+          "$ne": "red"
+        }
+      },
+      "source_error": null,
+      "destination_engine": "qdrant",
+      "destination_translator": "llama_index.vector_stores.qdrant.base.QdrantVectorStore._build_subfilter",
+      "destination_version": "0.11.0",
+      "destination_filter": {
+        "must": [
+          {
+            "key": "color",
+            "match": {
+              "except": [
+                "red"
+              ]
+            }
+          }
+        ]
+      },
+      "destination_error": null,
+      "versions": {
+        "llama-index-core": "0.14.26",
+        "llama-index-vector-stores-chroma": "0.7.0",
+        "llama-index-vector-stores-qdrant": "0.11.0",
+        "qdrant-client": "1.21.0",
+        "chromadb": "1.5.9"
+      }
+    },
+    {
+      "id": "adapter-03-in-str-list",
+      "title": "MetadataFilter(color in ['red', 'blue'])",
+      "tags": [
+        "in",
+        "array"
+      ],
+      "input": {
+        "condition": "and",
+        "filters": [
+          {
+            "key": "color",
+            "operator": "in",
+            "value": [
+              "red",
+              "blue"
+            ]
+          }
+        ]
+      },
+      "source_engine": "chroma",
+      "source_translator": "llama_index.vector_stores.chroma.base._to_chroma_filter",
+      "source_version": "0.7.0",
+      "source_filter": {
+        "color": {
+          "$in": [
+            "red",
+            "blue"
+          ]
+        }
+      },
+      "source_error": null,
+      "destination_engine": "qdrant",
+      "destination_translator": "llama_index.vector_stores.qdrant.base.QdrantVectorStore._build_subfilter",
+      "destination_version": "0.11.0",
+      "destination_filter": {
+        "must": [
+          {
+            "key": "color",
+            "match": {
+              "any": [
+                "red",
+                "blue"
+              ]
+            }
+          }
+        ]
+      },
+      "destination_error": null,
+      "versions": {
+        "llama-index-core": "0.14.26",
+        "llama-index-vector-stores-chroma": "0.7.0",
+        "llama-index-vector-stores-qdrant": "0.11.0",
+        "qdrant-client": "1.21.0",
+        "chromadb": "1.5.9"
+      }
+    },
+    {
+      "id": "adapter-04-nin-str-list",
+      "title": "MetadataFilter(color nin ['red', 'blue'])",
+      "tags": [
+        "nin",
+        "missing",
+        "array"
+      ],
+      "input": {
+        "condition": "and",
+        "filters": [
+          {
+            "key": "color",
+            "operator": "nin",
+            "value": [
+              "red",
+              "blue"
+            ]
+          }
+        ]
+      },
+      "source_engine": "chroma",
+      "source_translator": "llama_index.vector_stores.chroma.base._to_chroma_filter",
+      "source_version": "0.7.0",
+      "source_filter": {
+        "color": {
+          "$nin": [
+            "red",
+            "blue"
+          ]
+        }
+      },
+      "source_error": null,
+      "destination_engine": "qdrant",
+      "destination_translator": "llama_index.vector_stores.qdrant.base.QdrantVectorStore._build_subfilter",
+      "destination_version": "0.11.0",
+      "destination_filter": {
+        "must": [
+          {
+            "key": "color",
+            "match": {
+              "except": [
+                "red",
+                "blue"
+              ]
+            }
+          }
+        ]
+      },
+      "destination_error": null,
+      "versions": {
+        "llama-index-core": "0.14.26",
+        "llama-index-vector-stores-chroma": "0.7.0",
+        "llama-index-vector-stores-qdrant": "0.11.0",
+        "qdrant-client": "1.21.0",
+        "chromadb": "1.5.9"
+      }
+    },
+    {
+      "id": "adapter-05-gt-int",
+      "title": "MetadataFilter(score > 5)",
+      "tags": [
+        "range",
+        "array"
+      ],
+      "input": {
+        "condition": "and",
+        "filters": [
+          {
+            "key": "score",
+            "operator": ">",
+            "value": 5
+          }
+        ]
+      },
+      "source_engine": "chroma",
+      "source_translator": "llama_index.vector_stores.chroma.base._to_chroma_filter",
+      "source_version": "0.7.0",
+      "source_filter": {
+        "score": {
+          "$gt": 5
+        }
+      },
+      "source_error": null,
+      "destination_engine": "qdrant",
+      "destination_translator": "llama_index.vector_stores.qdrant.base.QdrantVectorStore._build_subfilter",
+      "destination_version": "0.11.0",
+      "destination_filter": {
+        "must": [
+          {
+            "key": "score",
+            "range": {
+              "gt": 5.0
+            }
+          }
+        ]
+      },
+      "destination_error": null,
+      "versions": {
+        "llama-index-core": "0.14.26",
+        "llama-index-vector-stores-chroma": "0.7.0",
+        "llama-index-vector-stores-qdrant": "0.11.0",
+        "qdrant-client": "1.21.0",
+        "chromadb": "1.5.9"
+      }
+    },
+    {
+      "id": "adapter-06-gte-int",
+      "title": "MetadataFilter(score >= 5)",
+      "tags": [
+        "range",
+        "array"
+      ],
+      "input": {
+        "condition": "and",
+        "filters": [
+          {
+            "key": "score",
+            "operator": ">=",
+            "value": 5
+          }
+        ]
+      },
+      "source_engine": "chroma",
+      "source_translator": "llama_index.vector_stores.chroma.base._to_chroma_filter",
+      "source_version": "0.7.0",
+      "source_filter": {
+        "score": {
+          "$gte": 5
+        }
+      },
+      "source_error": null,
+      "destination_engine": "qdrant",
+      "destination_translator": "llama_index.vector_stores.qdrant.base.QdrantVectorStore._build_subfilter",
+      "destination_version": "0.11.0",
+      "destination_filter": {
+        "must": [
+          {
+            "key": "score",
+            "range": {
+              "gte": 5.0
+            }
+          }
+        ]
+      },
+      "destination_error": null,
+      "versions": {
+        "llama-index-core": "0.14.26",
+        "llama-index-vector-stores-chroma": "0.7.0",
+        "llama-index-vector-stores-qdrant": "0.11.0",
+        "qdrant-client": "1.21.0",
+        "chromadb": "1.5.9"
+      }
+    },
+    {
+      "id": "adapter-07-lt-int",
+      "title": "MetadataFilter(score < 5)",
+      "tags": [
+        "range",
+        "array"
+      ],
+      "input": {
+        "condition": "and",
+        "filters": [
+          {
+            "key": "score",
+            "operator": "<",
+            "value": 5
+          }
+        ]
+      },
+      "source_engine": "chroma",
+      "source_translator": "llama_index.vector_stores.chroma.base._to_chroma_filter",
+      "source_version": "0.7.0",
+      "source_filter": {
+        "score": {
+          "$lt": 5
+        }
+      },
+      "source_error": null,
+      "destination_engine": "qdrant",
+      "destination_translator": "llama_index.vector_stores.qdrant.base.QdrantVectorStore._build_subfilter",
+      "destination_version": "0.11.0",
+      "destination_filter": {
+        "must": [
+          {
+            "key": "score",
+            "range": {
+              "lt": 5.0
+            }
+          }
+        ]
+      },
+      "destination_error": null,
+      "versions": {
+        "llama-index-core": "0.14.26",
+        "llama-index-vector-stores-chroma": "0.7.0",
+        "llama-index-vector-stores-qdrant": "0.11.0",
+        "qdrant-client": "1.21.0",
+        "chromadb": "1.5.9"
+      }
+    },
+    {
+      "id": "adapter-08-lte-int",
+      "title": "MetadataFilter(score <= 5)",
+      "tags": [
+        "range",
+        "array"
+      ],
+      "input": {
+        "condition": "and",
+        "filters": [
+          {
+            "key": "score",
+            "operator": "<=",
+            "value": 5
+          }
+        ]
+      },
+      "source_engine": "chroma",
+      "source_translator": "llama_index.vector_stores.chroma.base._to_chroma_filter",
+      "source_version": "0.7.0",
+      "source_filter": {
+        "score": {
+          "$lte": 5
+        }
+      },
+      "source_error": null,
+      "destination_engine": "qdrant",
+      "destination_translator": "llama_index.vector_stores.qdrant.base.QdrantVectorStore._build_subfilter",
+      "destination_version": "0.11.0",
+      "destination_filter": {
+        "must": [
+          {
+            "key": "score",
+            "range": {
+              "lte": 5.0
+            }
+          }
+        ]
+      },
+      "destination_error": null,
+      "versions": {
+        "llama-index-core": "0.14.26",
+        "llama-index-vector-stores-chroma": "0.7.0",
+        "llama-index-vector-stores-qdrant": "0.11.0",
+        "qdrant-client": "1.21.0",
+        "chromadb": "1.5.9"
+      }
+    },
+    {
+      "id": "adapter-09-eq-int",
+      "title": "MetadataFilter(score == 5)",
+      "tags": [
+        "equality",
+        "numeric"
+      ],
+      "input": {
+        "condition": "and",
+        "filters": [
+          {
+            "key": "score",
+            "operator": "==",
+            "value": 5
+          }
+        ]
+      },
+      "source_engine": "chroma",
+      "source_translator": "llama_index.vector_stores.chroma.base._to_chroma_filter",
+      "source_version": "0.7.0",
+      "source_filter": {
+        "score": {
+          "$eq": 5
+        }
+      },
+      "source_error": null,
+      "destination_engine": "qdrant",
+      "destination_translator": "llama_index.vector_stores.qdrant.base.QdrantVectorStore._build_subfilter",
+      "destination_version": "0.11.0",
+      "destination_filter": {
+        "must": [
+          {
+            "key": "score",
+            "match": {
+              "value": 5
+            }
+          }
+        ]
+      },
+      "destination_error": null,
+      "versions": {
+        "llama-index-core": "0.14.26",
+        "llama-index-vector-stores-chroma": "0.7.0",
+        "llama-index-vector-stores-qdrant": "0.11.0",
+        "qdrant-client": "1.21.0",
+        "chromadb": "1.5.9"
+      }
+    },
+    {
+      "id": "adapter-10-eq-float",
+      "title": "MetadataFilter(score == 5.0)",
+      "tags": [
+        "equality",
+        "numeric",
+        "array"
+      ],
+      "input": {
+        "condition": "and",
+        "filters": [
+          {
+            "key": "score",
+            "operator": "==",
+            "value": 5.0
+          }
+        ]
+      },
+      "source_engine": "chroma",
+      "source_translator": "llama_index.vector_stores.chroma.base._to_chroma_filter",
+      "source_version": "0.7.0",
+      "source_filter": {
+        "score": {
+          "$eq": 5.0
+        }
+      },
+      "source_error": null,
+      "destination_engine": "qdrant",
+      "destination_translator": "llama_index.vector_stores.qdrant.base.QdrantVectorStore._build_subfilter",
+      "destination_version": "0.11.0",
+      "destination_filter": {
+        "must": [
+          {
+            "key": "score",
+            "range": {
+              "gte": 5.0,
+              "lte": 5.0
+            }
+          }
+        ]
+      },
+      "destination_error": null,
+      "versions": {
+        "llama-index-core": "0.14.26",
+        "llama-index-vector-stores-chroma": "0.7.0",
+        "llama-index-vector-stores-qdrant": "0.11.0",
+        "qdrant-client": "1.21.0",
+        "chromadb": "1.5.9"
+      }
+    },
+    {
+      "id": "adapter-11-gt-float",
+      "title": "MetadataFilter(rating > 4.5)",
+      "tags": [
+        "range",
+        "numeric",
+        "array"
+      ],
+      "input": {
+        "condition": "and",
+        "filters": [
+          {
+            "key": "rating",
+            "operator": ">",
+            "value": 4.5
+          }
+        ]
+      },
+      "source_engine": "chroma",
+      "source_translator": "llama_index.vector_stores.chroma.base._to_chroma_filter",
+      "source_version": "0.7.0",
+      "source_filter": {
+        "rating": {
+          "$gt": 4.5
+        }
+      },
+      "source_error": null,
+      "destination_engine": "qdrant",
+      "destination_translator": "llama_index.vector_stores.qdrant.base.QdrantVectorStore._build_subfilter",
+      "destination_version": "0.11.0",
+      "destination_filter": {
+        "must": [
+          {
+            "key": "rating",
+            "range": {
+              "gt": 4.5
+            }
+          }
+        ]
+      },
+      "destination_error": null,
+      "versions": {
+        "llama-index-core": "0.14.26",
+        "llama-index-vector-stores-chroma": "0.7.0",
+        "llama-index-vector-stores-qdrant": "0.11.0",
+        "qdrant-client": "1.21.0",
+        "chromadb": "1.5.9"
+      }
+    },
+    {
+      "id": "adapter-12-in-int-list",
+      "title": "MetadataFilter(score in [5, 6])",
+      "tags": [
+        "in",
+        "numeric"
+      ],
+      "input": {
+        "condition": "and",
+        "filters": [
+          {
+            "key": "score",
+            "operator": "in",
+            "value": [
+              5,
+              6
+            ]
+          }
+        ]
+      },
+      "source_engine": "chroma",
+      "source_translator": "llama_index.vector_stores.chroma.base._to_chroma_filter",
+      "source_version": "0.7.0",
+      "source_filter": {
+        "score": {
+          "$in": [
+            5,
+            6
+          ]
+        }
+      },
+      "source_error": null,
+      "destination_engine": "qdrant",
+      "destination_translator": "llama_index.vector_stores.qdrant.base.QdrantVectorStore._build_subfilter",
+      "destination_version": "0.11.0",
+      "destination_filter": {
+        "must": [
+          {
+            "key": "score",
+            "match": {
+              "any": [
+                5,
+                6
+              ]
+            }
+          }
+        ]
+      },
+      "destination_error": null,
+      "versions": {
+        "llama-index-core": "0.14.26",
+        "llama-index-vector-stores-chroma": "0.7.0",
+        "llama-index-vector-stores-qdrant": "0.11.0",
+        "qdrant-client": "1.21.0",
+        "chromadb": "1.5.9"
+      }
+    },
+    {
+      "id": "adapter-13-and-two-eq",
+      "title": "MetadataFilters(AND: color == 'red', tenant == 'a')",
+      "tags": [
+        "boolean",
+        "multi-field",
+        "array"
+      ],
+      "input": {
+        "condition": "and",
+        "filters": [
+          {
+            "key": "color",
+            "operator": "==",
+            "value": "red"
+          },
+          {
+            "key": "tenant",
+            "operator": "==",
+            "value": "a"
+          }
+        ]
+      },
+      "source_engine": "chroma",
+      "source_translator": "llama_index.vector_stores.chroma.base._to_chroma_filter",
+      "source_version": "0.7.0",
+      "source_filter": {
+        "$and": [
+          {
+            "color": {
+              "$eq": "red"
+            }
+          },
+          {
+            "tenant": {
+              "$eq": "a"
+            }
+          }
+        ]
+      },
+      "source_error": null,
+      "destination_engine": "qdrant",
+      "destination_translator": "llama_index.vector_stores.qdrant.base.QdrantVectorStore._build_subfilter",
+      "destination_version": "0.11.0",
+      "destination_filter": {
+        "must": [
+          {
+            "key": "color",
+            "match": {
+              "value": "red"
+            }
+          },
+          {
+            "key": "tenant",
+            "match": {
+              "value": "a"
+            }
+          }
+        ]
+      },
+      "destination_error": null,
+      "versions": {
+        "llama-index-core": "0.14.26",
+        "llama-index-vector-stores-chroma": "0.7.0",
+        "llama-index-vector-stores-qdrant": "0.11.0",
+        "qdrant-client": "1.21.0",
+        "chromadb": "1.5.9"
+      }
+    },
+    {
+      "id": "adapter-14-or-two-eq",
+      "title": "MetadataFilters(OR: color == 'red', tenant == 'a')",
+      "tags": [
+        "boolean",
+        "multi-field",
+        "array"
+      ],
+      "input": {
+        "condition": "or",
+        "filters": [
+          {
+            "key": "color",
+            "operator": "==",
+            "value": "red"
+          },
+          {
+            "key": "tenant",
+            "operator": "==",
+            "value": "a"
+          }
+        ]
+      },
+      "source_engine": "chroma",
+      "source_translator": "llama_index.vector_stores.chroma.base._to_chroma_filter",
+      "source_version": "0.7.0",
+      "source_filter": {
+        "$or": [
+          {
+            "color": {
+              "$eq": "red"
+            }
+          },
+          {
+            "tenant": {
+              "$eq": "a"
+            }
+          }
+        ]
+      },
+      "source_error": null,
+      "destination_engine": "qdrant",
+      "destination_translator": "llama_index.vector_stores.qdrant.base.QdrantVectorStore._build_subfilter",
+      "destination_version": "0.11.0",
+      "destination_filter": {
+        "should": [
+          {
+            "key": "color",
+            "match": {
+              "value": "red"
+            }
+          },
+          {
+            "key": "tenant",
+            "match": {
+              "value": "a"
+            }
+          }
+        ]
+      },
+      "destination_error": null,
+      "versions": {
+        "llama-index-core": "0.14.26",
+        "llama-index-vector-stores-chroma": "0.7.0",
+        "llama-index-vector-stores-qdrant": "0.11.0",
+        "qdrant-client": "1.21.0",
+        "chromadb": "1.5.9"
+      }
+    },
+    {
+      "id": "adapter-15-nested-and-or",
+      "title": "Nested MetadataFilters: color == 'red' AND (tenant == 'a' OR region == 'eu')",
+      "tags": [
+        "boolean",
+        "nested",
+        "multi-field"
+      ],
+      "input": {
+        "condition": "and",
+        "filters": [
+          {
+            "key": "color",
+            "operator": "==",
+            "value": "red"
+          },
+          {
+            "condition": "or",
+            "filters": [
+              {
+                "key": "tenant",
+                "operator": "==",
+                "value": "a"
+              },
+              {
+                "key": "region",
+                "operator": "==",
+                "value": "eu"
+              }
+            ]
+          }
+        ]
+      },
+      "source_engine": "chroma",
+      "source_translator": "llama_index.vector_stores.chroma.base._to_chroma_filter",
+      "source_version": "0.7.0",
+      "source_filter": {
+        "$and": [
+          {
+            "color": {
+              "$eq": "red"
+            }
+          },
+          {
+            "$or": [
+              {
+                "tenant": {
+                  "$eq": "a"
+                }
+              },
+              {
+                "region": {
+                  "$eq": "eu"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "source_error": null,
+      "destination_engine": "qdrant",
+      "destination_translator": "llama_index.vector_stores.qdrant.base.QdrantVectorStore._build_subfilter",
+      "destination_version": "0.11.0",
+      "destination_filter": {
+        "must": [
+          {
+            "key": "color",
+            "match": {
+              "value": "red"
+            }
+          },
+          {
+            "should": [
+              {
+                "key": "tenant",
+                "match": {
+                  "value": "a"
+                }
+              },
+              {
+                "key": "region",
+                "match": {
+                  "value": "eu"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "destination_error": null,
+      "versions": {
+        "llama-index-core": "0.14.26",
+        "llama-index-vector-stores-chroma": "0.7.0",
+        "llama-index-vector-stores-qdrant": "0.11.0",
+        "qdrant-client": "1.21.0",
+        "chromadb": "1.5.9"
+      }
+    },
+    {
+      "id": "adapter-16-is-empty",
+      "title": "MetadataFilter(color is_empty)",
+      "tags": [
+        "is_empty",
+        "capability-gap"
+      ],
+      "input": {
+        "condition": "and",
+        "filters": [
+          {
+            "key": "color",
+            "operator": "is_empty",
+            "value": null
+          }
+        ]
+      },
+      "source_engine": "chroma",
+      "source_translator": "llama_index.vector_stores.chroma.base._to_chroma_filter",
+      "source_version": "0.7.0",
+      "source_filter": null,
+      "source_error": "ValueError: Filter operator FilterOperator.IS_EMPTY not supported",
+      "destination_engine": "qdrant",
+      "destination_translator": "llama_index.vector_stores.qdrant.base.QdrantVectorStore._build_subfilter",
+      "destination_version": "0.11.0",
+      "destination_filter": {
+        "must": [
+          {
+            "is_empty": {
+              "key": "color"
+            }
+          }
+        ]
+      },
+      "destination_error": null,
+      "versions": {
+        "llama-index-core": "0.14.26",
+        "llama-index-vector-stores-chroma": "0.7.0",
+        "llama-index-vector-stores-qdrant": "0.11.0",
+        "qdrant-client": "1.21.0",
+        "chromadb": "1.5.9"
+      }
+    },
+    {
+      "id": "adapter-17-contains",
+      "title": "MetadataFilter(color contains 'red')",
+      "tags": [
+        "contains",
+        "capability-gap"
+      ],
+      "input": {
+        "condition": "and",
+        "filters": [
+          {
+            "key": "color",
+            "operator": "contains",
+            "value": "red"
+          }
+        ]
+      },
+      "source_engine": "chroma",
+      "source_translator": "llama_index.vector_stores.chroma.base._to_chroma_filter",
+      "source_version": "0.7.0",
+      "source_filter": null,
+      "source_error": "ValueError: Filter operator FilterOperator.CONTAINS not supported",
+      "destination_engine": "qdrant",
+      "destination_translator": "llama_index.vector_stores.qdrant.base.QdrantVectorStore._build_subfilter",
+      "destination_version": "0.11.0",
+      "destination_filter": null,
+      "destination_error": "NotImplementedError: Filter operator FilterOperator.CONTAINS is not supported by Qdrant vector store. Supported operators: EQ, NE, GT, GTE, LT, LTE, IN, NIN, TEXT_MATCH, TEXT_MATCH_INSENSITIVE, IS_EMPTY",
+      "versions": {
+        "llama-index-core": "0.14.26",
+        "llama-index-vector-stores-chroma": "0.7.0",
+        "llama-index-vector-stores-qdrant": "0.11.0",
+        "qdrant-client": "1.21.0",
+        "chromadb": "1.5.9"
+      }
+    },
+    {
+      "id": "adapter-18-not-condition",
+      "title": "MetadataFilters(NOT: color == 'red')",
+      "tags": [
+        "negation",
+        "capability-gap"
+      ],
+      "input": {
+        "condition": "not",
+        "filters": [
+          {
+            "key": "color",
+            "operator": "==",
+            "value": "red"
+          }
+        ]
+      },
+      "source_engine": "chroma",
+      "source_translator": "llama_index.vector_stores.chroma.base._to_chroma_filter",
+      "source_version": "0.7.0",
+      "source_filter": null,
+      "source_error": "ValueError: Filter condition FilterCondition.NOT not supported",
+      "destination_engine": "qdrant",
+      "destination_translator": "llama_index.vector_stores.qdrant.base.QdrantVectorStore._build_subfilter",
+      "destination_version": "0.11.0",
+      "destination_filter": {
+        "must_not": [
+          {
+            "key": "color",
+            "match": {
+              "value": "red"
+            }
+          }
+        ]
+      },
+      "destination_error": null,
+      "versions": {
+        "llama-index-core": "0.14.26",
+        "llama-index-vector-stores-chroma": "0.7.0",
+        "llama-index-vector-stores-qdrant": "0.11.0",
+        "qdrant-client": "1.21.0",
+        "chromadb": "1.5.9"
+      }
+    },
+    {
+      "id": "adapter-19-text-match",
+      "title": "MetadataFilter(color text_match 'red')",
+      "tags": [
+        "text_match",
+        "capability-gap"
+      ],
+      "input": {
+        "condition": "and",
+        "filters": [
+          {
+            "key": "color",
+            "operator": "text_match",
+            "value": "red"
+          }
+        ]
+      },
+      "source_engine": "chroma",
+      "source_translator": "llama_index.vector_stores.chroma.base._to_chroma_filter",
+      "source_version": "0.7.0",
+      "source_filter": null,
+      "source_error": "ValueError: Filter operator FilterOperator.TEXT_MATCH not supported",
+      "destination_engine": "qdrant",
+      "destination_translator": "llama_index.vector_stores.qdrant.base.QdrantVectorStore._build_subfilter",
+      "destination_version": "0.11.0",
+      "destination_filter": {
+        "must": [
+          {
+            "key": "color",
+            "match": {
+              "text": "red"
+            }
+          }
+        ]
+      },
+      "destination_error": null,
+      "versions": {
+        "llama-index-core": "0.14.26",
+        "llama-index-vector-stores-chroma": "0.7.0",
+        "llama-index-vector-stores-qdrant": "0.11.0",
+        "qdrant-client": "1.21.0",
+        "chromadb": "1.5.9"
+      }
+    }
+  ],
+  "results": [
+    {
+      "id": "adapter-01-eq-str",
+      "category": "adapter",
+      "title": "MetadataFilter(color == 'red')",
+      "tags": [
+        "equality",
+        "array"
+      ],
+      "expected": null,
+      "provenance": "llama-index-vector-stores-chroma==0.7.0 vs llama-index-vector-stores-qdrant==0.11.0; both translators received {'condition': 'and', 'filters': [{'key': 'color', 'operator': '==', 'value': 'red'}]}",
+      "adapter_input": {
+        "condition": "and",
+        "filters": [
+          {
+            "key": "color",
+            "operator": "==",
+            "value": "red"
+          }
+        ]
+      },
+      "source_engine": {
+        "name": "chroma",
+        "version": "1.5.9"
+      },
+      "destination_engine": {
+        "name": "qdrant",
+        "version": "1.21.0"
+      },
+      "source_filter": {
+        "color": {
+          "$eq": "red"
+        }
+      },
+      "destination_filter": {
+        "must": [
+          {
+            "key": "color",
+            "match": {
+              "value": "red"
+            }
+          }
+        ]
+      },
+      "duration_s": 0.129,
+      "error": null,
+      "verdict": "different",
+      "status": "different",
+      "candidates_tested": 7,
+      "source_eligible_count": 1,
+      "destination_eligible_count": 4,
+      "difference_count": 3,
+      "witnesses": [
+        {
+          "metadata": {
+            "color": [
+              "red"
+            ]
+          },
+          "engine_metadata": {
+            "color": [
+              "red"
+            ]
+          },
+          "padded_for_chroma_nonempty_rule": false,
+          "cost": [
+            1,
+            1,
+            1,
+            17,
+            "{\"color\":[\"red\"]}"
+          ],
+          "source_eligible": false,
+          "destination_eligible": true,
+          "isolated_source_eligible": false,
+          "isolated_destination_eligible": true,
+          "verified": true
+        },
+        {
+          "metadata": {
+            "color": [
+              "other",
+              "red"
+            ]
+          },
+          "engine_metadata": {
+            "color": [
+              "other",
+              "red"
+            ]
+          },
+          "padded_for_chroma_nonempty_rule": false,
+          "cost": [
+            1,
+            2,
+            1,
+            25,
+            "{\"color\":[\"other\",\"red\"]}"
+          ],
+          "source_eligible": false,
+          "destination_eligible": true,
+          "isolated_source_eligible": false,
+          "isolated_destination_eligible": true,
+          "verified": true
+        },
+        {
+          "metadata": {
+            "color": [
+              "red",
+              "other"
+            ]
+          },
+          "engine_metadata": {
+            "color": [
+              "red",
+              "other"
+            ]
+          },
+          "padded_for_chroma_nonempty_rule": false,
+          "cost": [
+            1,
+            2,
+            1,
+            25,
+            "{\"color\":[\"red\",\"other\"]}"
+          ],
+          "source_eligible": false,
+          "destination_eligible": true,
+          "isolated_source_eligible": false,
+          "isolated_destination_eligible": true,
+          "verified": true
+        }
+      ],
+      "primary_witness": {
+        "metadata": {
+          "color": [
+            "red"
+          ]
+        },
+        "engine_metadata": {
+          "color": [
+            "red"
+          ]
+        },
+        "padded_for_chroma_nonempty_rule": false,
+        "cost": [
+          1,
+          1,
+          1,
+          17,
+          "{\"color\":[\"red\"]}"
+        ],
+        "source_eligible": false,
+        "destination_eligible": true,
+        "isolated_source_eligible": false,
+        "isolated_destination_eligible": true,
+        "verified": true
+      },
+      "highlights": [],
+      "reference_check": {
+        "checked": 7,
+        "chroma_agrees": true,
+        "qdrant_agrees": true,
+        "chroma_model_count": 1,
+        "qdrant_model_count": 4
+      }
+    },
+    {
+      "id": "adapter-02-ne-str",
+      "category": "adapter",
+      "title": "MetadataFilter(color != 'red')",
+      "tags": [
+        "negation",
+        "missing",
+        "array"
+      ],
+      "expected": null,
+      "provenance": "llama-index-vector-stores-chroma==0.7.0 vs llama-index-vector-stores-qdrant==0.11.0; both translators received {'condition': 'and', 'filters': [{'key': 'color', 'operator': '!=', 'value': 'red'}]}",
+      "adapter_input": {
+        "condition": "and",
+        "filters": [
+          {
+            "key": "color",
+            "operator": "!=",
+            "value": "red"
+          }
+        ]
+      },
+      "source_engine": {
+        "name": "chroma",
+        "version": "1.5.9"
+      },
+      "destination_engine": {
+        "name": "qdrant",
+        "version": "1.21.0"
+      },
+      "source_filter": {
+        "color": {
+          "$ne": "red"
+        }
+      },
+      "destination_filter": {
+        "must": [
+          {
+            "key": "color",
+            "match": {
+              "except": [
+                "red"
+              ]
+            }
+          }
+        ]
+      },
+      "duration_s": 0.1114,
+      "error": null,
+      "verdict": "different",
+      "status": "different",
+      "candidates_tested": 7,
+      "source_eligible_count": 6,
+      "destination_eligible_count": 4,
+      "difference_count": 2,
+      "witnesses": [
+        {
+          "metadata": {},
+          "engine_metadata": {
+            "__fw_pad": "1"
+          },
+          "padded_for_chroma_nonempty_rule": true,
+          "cost": [
+            0,
+            0,
+            0,
+            2,
+            "{}"
+          ],
+          "source_eligible": true,
+          "destination_eligible": false,
+          "isolated_source_eligible": true,
+          "isolated_destination_eligible": false,
+          "verified": true
+        },
+        {
+          "metadata": {
+            "color": [
+              "red"
+            ]
+          },
+          "engine_metadata": {
+            "color": [
+              "red"
+            ]
+          },
+          "padded_for_chroma_nonempty_rule": false,
+          "cost": [
+            1,
+            1,
+            1,
+            17,
+            "{\"color\":[\"red\"]}"
+          ],
+          "source_eligible": true,
+          "destination_eligible": false,
+          "isolated_source_eligible": true,
+          "isolated_destination_eligible": false,
+          "verified": true
+        }
+      ],
+      "primary_witness": {
+        "metadata": {},
+        "engine_metadata": {
+          "__fw_pad": "1"
+        },
+        "padded_for_chroma_nonempty_rule": true,
+        "cost": [
+          0,
+          0,
+          0,
+          2,
+          "{}"
+        ],
+        "source_eligible": true,
+        "destination_eligible": false,
+        "isolated_source_eligible": true,
+        "isolated_destination_eligible": false,
+        "verified": true
+      },
+      "highlights": [],
+      "reference_check": {
+        "checked": 7,
+        "chroma_agrees": true,
+        "qdrant_agrees": true,
+        "chroma_model_count": 6,
+        "qdrant_model_count": 4
+      }
+    },
+    {
+      "id": "adapter-03-in-str-list",
+      "category": "adapter",
+      "title": "MetadataFilter(color in ['red', 'blue'])",
+      "tags": [
+        "in",
+        "array"
+      ],
+      "expected": null,
+      "provenance": "llama-index-vector-stores-chroma==0.7.0 vs llama-index-vector-stores-qdrant==0.11.0; both translators received {'condition': 'and', 'filters': [{'key': 'color', 'operator': 'in', 'value': ['red', 'blue']}]}",
+      "adapter_input": {
+        "condition": "and",
+        "filters": [
+          {
+            "key": "color",
+            "operator": "in",
+            "value": [
+              "red",
+              "blue"
+            ]
+          }
+        ]
+      },
+      "source_engine": {
+        "name": "chroma",
+        "version": "1.5.9"
+      },
+      "destination_engine": {
+        "name": "qdrant",
+        "version": "1.21.0"
+      },
+      "source_filter": {
+        "color": {
+          "$in": [
+            "red",
+            "blue"
+          ]
+        }
+      },
+      "destination_filter": {
+        "must": [
+          {
+            "key": "color",
+            "match": {
+              "any": [
+                "red",
+                "blue"
+              ]
+            }
+          }
+        ]
+      },
+      "duration_s": 0.1168,
+      "error": null,
+      "verdict": "different",
+      "status": "different",
+      "candidates_tested": 13,
+      "source_eligible_count": 2,
+      "destination_eligible_count": 10,
+      "difference_count": 8,
+      "witnesses": [
+        {
+          "metadata": {
+            "color": [
+              "red"
+            ]
+          },
+          "engine_metadata": {
+            "color": [
+              "red"
+            ]
+          },
+          "padded_for_chroma_nonempty_rule": false,
+          "cost": [
+            1,
+            1,
+            1,
+            17,
+            "{\"color\":[\"red\"]}"
+          ],
+          "source_eligible": false,
+          "destination_eligible": true,
+          "isolated_source_eligible": false,
+          "isolated_destination_eligible": true,
+          "verified": true
+        },
+        {
+          "metadata": {
+            "color": [
+              "blue"
+            ]
+          },
+          "engine_metadata": {
+            "color": [
+              "blue"
+            ]
+          },
+          "padded_for_chroma_nonempty_rule": false,
+          "cost": [
+            1,
+            1,
+            1,
+            18,
+            "{\"color\":[\"blue\"]}"
+          ],
+          "source_eligible": false,
+          "destination_eligible": true,
+          "isolated_source_eligible": false,
+          "isolated_destination_eligible": true,
+          "verified": true
+        },
+        {
+          "metadata": {
+            "color": [
+              "blue",
+              "red"
+            ]
+          },
+          "engine_metadata": {
+            "color": [
+              "blue",
+              "red"
+            ]
+          },
+          "padded_for_chroma_nonempty_rule": false,
+          "cost": [
+            1,
+            2,
+            1,
+            24,
+            "{\"color\":[\"blue\",\"red\"]}"
+          ],
+          "source_eligible": false,
+          "destination_eligible": true,
+          "isolated_source_eligible": false,
+          "isolated_destination_eligible": true,
+          "verified": true
+        }
+      ],
+      "primary_witness": {
+        "metadata": {
+          "color": [
+            "red"
+          ]
+        },
+        "engine_metadata": {
+          "color": [
+            "red"
+          ]
+        },
+        "padded_for_chroma_nonempty_rule": false,
+        "cost": [
+          1,
+          1,
+          1,
+          17,
+          "{\"color\":[\"red\"]}"
+        ],
+        "source_eligible": false,
+        "destination_eligible": true,
+        "isolated_source_eligible": false,
+        "isolated_destination_eligible": true,
+        "verified": true
+      },
+      "highlights": [],
+      "reference_check": {
+        "checked": 13,
+        "chroma_agrees": true,
+        "qdrant_agrees": true,
+        "chroma_model_count": 2,
+        "qdrant_model_count": 10
+      }
+    },
+    {
+      "id": "adapter-04-nin-str-list",
+      "category": "adapter",
+      "title": "MetadataFilter(color nin ['red', 'blue'])",
+      "tags": [
+        "nin",
+        "missing",
+        "array"
+      ],
+      "expected": null,
+      "provenance": "llama-index-vector-stores-chroma==0.7.0 vs llama-index-vector-stores-qdrant==0.11.0; both translators received {'condition': 'and', 'filters': [{'key': 'color', 'operator': 'nin', 'value': ['red', 'blue']}]}",
+      "adapter_input": {
+        "condition": "and",
+        "filters": [
+          {
+            "key": "color",
+            "operator": "nin",
+            "value": [
+              "red",
+              "blue"
+            ]
+          }
+        ]
+      },
+      "source_engine": {
+        "name": "chroma",
+        "version": "1.5.9"
+      },
+      "destination_engine": {
+        "name": "qdrant",
+        "version": "1.21.0"
+      },
+      "source_filter": {
+        "color": {
+          "$nin": [
+            "red",
+            "blue"
+          ]
+        }
+      },
+      "destination_filter": {
+        "must": [
+          {
+            "key": "color",
+            "match": {
+              "except": [
+                "red",
+                "blue"
+              ]
+            }
+          }
+        ]
+      },
+      "duration_s": 0.1221,
+      "error": null,
+      "verdict": "different",
+      "status": "different",
+      "candidates_tested": 13,
+      "source_eligible_count": 11,
+      "destination_eligible_count": 6,
+      "difference_count": 5,
+      "witnesses": [
+        {
+          "metadata": {},
+          "engine_metadata": {
+            "__fw_pad": "1"
+          },
+          "padded_for_chroma_nonempty_rule": true,
+          "cost": [
+            0,
+            0,
+            0,
+            2,
+            "{}"
+          ],
+          "source_eligible": true,
+          "destination_eligible": false,
+          "isolated_source_eligible": true,
+          "isolated_destination_eligible": false,
+          "verified": true
+        },
+        {
+          "metadata": {
+            "color": [
+              "red"
+            ]
+          },
+          "engine_metadata": {
+            "color": [
+              "red"
+            ]
+          },
+          "padded_for_chroma_nonempty_rule": false,
+          "cost": [
+            1,
+            1,
+            1,
+            17,
+            "{\"color\":[\"red\"]}"
+          ],
+          "source_eligible": true,
+          "destination_eligible": false,
+          "isolated_source_eligible": true,
+          "isolated_destination_eligible": false,
+          "verified": true
+        },
+        {
+          "metadata": {
+            "color": [
+              "blue"
+            ]
+          },
+          "engine_metadata": {
+            "color": [
+              "blue"
+            ]
+          },
+          "padded_for_chroma_nonempty_rule": false,
+          "cost": [
+            1,
+            1,
+            1,
+            18,
+            "{\"color\":[\"blue\"]}"
+          ],
+          "source_eligible": true,
+          "destination_eligible": false,
+          "isolated_source_eligible": true,
+          "isolated_destination_eligible": false,
+          "verified": true
+        }
+      ],
+      "primary_witness": {
+        "metadata": {},
+        "engine_metadata": {
+          "__fw_pad": "1"
+        },
+        "padded_for_chroma_nonempty_rule": true,
+        "cost": [
+          0,
+          0,
+          0,
+          2,
+          "{}"
+        ],
+        "source_eligible": true,
+        "destination_eligible": false,
+        "isolated_source_eligible": true,
+        "isolated_destination_eligible": false,
+        "verified": true
+      },
+      "highlights": [],
+      "reference_check": {
+        "checked": 13,
+        "chroma_agrees": true,
+        "qdrant_agrees": true,
+        "chroma_model_count": 11,
+        "qdrant_model_count": 6
+      }
+    },
+    {
+      "id": "adapter-05-gt-int",
+      "category": "adapter",
+      "title": "MetadataFilter(score > 5)",
+      "tags": [
+        "range",
+        "array"
+      ],
+      "expected": null,
+      "provenance": "llama-index-vector-stores-chroma==0.7.0 vs llama-index-vector-stores-qdrant==0.11.0; both translators received {'condition': 'and', 'filters': [{'key': 'score', 'operator': '>', 'value': 5}]}",
+      "adapter_input": {
+        "condition": "and",
+        "filters": [
+          {
+            "key": "score",
+            "operator": ">",
+            "value": 5
+          }
+        ]
+      },
+      "source_engine": {
+        "name": "chroma",
+        "version": "1.5.9"
+      },
+      "destination_engine": {
+        "name": "qdrant",
+        "version": "1.21.0"
+      },
+      "source_filter": {
+        "score": {
+          "$gt": 5
+        }
+      },
+      "destination_filter": {
+        "must": [
+          {
+            "key": "score",
+            "range": {
+              "gt": 5.0
+            }
+          }
+        ]
+      },
+      "duration_s": 0.1194,
+      "error": null,
+      "verdict": "different",
+      "status": "different",
+      "candidates_tested": 17,
+      "source_eligible_count": 2,
+      "destination_eligible_count": 6,
+      "difference_count": 4,
+      "witnesses": [
+        {
+          "metadata": {
+            "score": [
+              6
+            ]
+          },
+          "engine_metadata": {
+            "score": [
+              6
+            ]
+          },
+          "padded_for_chroma_nonempty_rule": false,
+          "cost": [
+            1,
+            1,
+            1,
+            13,
+            "{\"score\":[6]}"
+          ],
+          "source_eligible": false,
+          "destination_eligible": true,
+          "isolated_source_eligible": false,
+          "isolated_destination_eligible": true,
+          "verified": true
+        },
+        {
+          "metadata": {
+            "score": [
+              6.0
+            ]
+          },
+          "engine_metadata": {
+            "score": [
+              6.0
+            ]
+          },
+          "padded_for_chroma_nonempty_rule": false,
+          "cost": [
+            1,
+            1,
+            1,
+            15,
+            "{\"score\":[6.0]}"
+          ],
+          "source_eligible": false,
+          "destination_eligible": true,
+          "isolated_source_eligible": false,
+          "isolated_destination_eligible": true,
+          "verified": true
+        },
+        {
+          "metadata": {
+            "score": [
+              5,
+              6
+            ]
+          },
+          "engine_metadata": {
+            "score": [
+              5,
+              6
+            ]
+          },
+          "padded_for_chroma_nonempty_rule": false,
+          "cost": [
+            1,
+            2,
+            1,
+            15,
+            "{\"score\":[5,6]}"
+          ],
+          "source_eligible": false,
+          "destination_eligible": true,
+          "isolated_source_eligible": false,
+          "isolated_destination_eligible": true,
+          "verified": true
+        }
+      ],
+      "primary_witness": {
+        "metadata": {
+          "score": [
+            6
+          ]
+        },
+        "engine_metadata": {
+          "score": [
+            6
+          ]
+        },
+        "padded_for_chroma_nonempty_rule": false,
+        "cost": [
+          1,
+          1,
+          1,
+          13,
+          "{\"score\":[6]}"
+        ],
+        "source_eligible": false,
+        "destination_eligible": true,
+        "isolated_source_eligible": false,
+        "isolated_destination_eligible": true,
+        "verified": true
+      },
+      "highlights": [],
+      "reference_check": {
+        "checked": 17,
+        "chroma_agrees": true,
+        "qdrant_agrees": true,
+        "chroma_model_count": 2,
+        "qdrant_model_count": 6
+      }
+    },
+    {
+      "id": "adapter-06-gte-int",
+      "category": "adapter",
+      "title": "MetadataFilter(score >= 5)",
+      "tags": [
+        "range",
+        "array"
+      ],
+      "expected": null,
+      "provenance": "llama-index-vector-stores-chroma==0.7.0 vs llama-index-vector-stores-qdrant==0.11.0; both translators received {'condition': 'and', 'filters': [{'key': 'score', 'operator': '>=', 'value': 5}]}",
+      "adapter_input": {
+        "condition": "and",
+        "filters": [
+          {
+            "key": "score",
+            "operator": ">=",
+            "value": 5
+          }
+        ]
+      },
+      "source_engine": {
+        "name": "chroma",
+        "version": "1.5.9"
+      },
+      "destination_engine": {
+        "name": "qdrant",
+        "version": "1.21.0"
+      },
+      "source_filter": {
+        "score": {
+          "$gte": 5
+        }
+      },
+      "destination_filter": {
+        "must": [
+          {
+            "key": "score",
+            "range": {
+              "gte": 5.0
+            }
+          }
+        ]
+      },
+      "duration_s": 0.1179,
+      "error": null,
+      "verdict": "different",
+      "status": "different",
+      "candidates_tested": 17,
+      "source_eligible_count": 4,
+      "destination_eligible_count": 12,
+      "difference_count": 8,
+      "witnesses": [
+        {
+          "metadata": {
+            "score": [
+              5
+            ]
+          },
+          "engine_metadata": {
+            "score": [
+              5
+            ]
+          },
+          "padded_for_chroma_nonempty_rule": false,
+          "cost": [
+            1,
+            1,
+            1,
+            13,
+            "{\"score\":[5]}"
+          ],
+          "source_eligible": false,
+          "destination_eligible": true,
+          "isolated_source_eligible": false,
+          "isolated_destination_eligible": true,
+          "verified": true
+        },
+        {
+          "metadata": {
+            "score": [
+              6
+            ]
+          },
+          "engine_metadata": {
+            "score": [
+              6
+            ]
+          },
+          "padded_for_chroma_nonempty_rule": false,
+          "cost": [
+            1,
+            1,
+            1,
+            13,
+            "{\"score\":[6]}"
+          ],
+          "source_eligible": false,
+          "destination_eligible": true,
+          "isolated_source_eligible": false,
+          "isolated_destination_eligible": true,
+          "verified": true
+        },
+        {
+          "metadata": {
+            "score": [
+              5.0
+            ]
+          },
+          "engine_metadata": {
+            "score": [
+              5.0
+            ]
+          },
+          "padded_for_chroma_nonempty_rule": false,
+          "cost": [
+            1,
+            1,
+            1,
+            15,
+            "{\"score\":[5.0]}"
+          ],
+          "source_eligible": false,
+          "destination_eligible": true,
+          "isolated_source_eligible": false,
+          "isolated_destination_eligible": true,
+          "verified": true
+        }
+      ],
+      "primary_witness": {
+        "metadata": {
+          "score": [
+            5
+          ]
+        },
+        "engine_metadata": {
+          "score": [
+            5
+          ]
+        },
+        "padded_for_chroma_nonempty_rule": false,
+        "cost": [
+          1,
+          1,
+          1,
+          13,
+          "{\"score\":[5]}"
+        ],
+        "source_eligible": false,
+        "destination_eligible": true,
+        "isolated_source_eligible": false,
+        "isolated_destination_eligible": true,
+        "verified": true
+      },
+      "highlights": [],
+      "reference_check": {
+        "checked": 17,
+        "chroma_agrees": true,
+        "qdrant_agrees": true,
+        "chroma_model_count": 4,
+        "qdrant_model_count": 12
+      }
+    },
+    {
+      "id": "adapter-07-lt-int",
+      "category": "adapter",
+      "title": "MetadataFilter(score < 5)",
+      "tags": [
+        "range",
+        "array"
+      ],
+      "expected": null,
+      "provenance": "llama-index-vector-stores-chroma==0.7.0 vs llama-index-vector-stores-qdrant==0.11.0; both translators received {'condition': 'and', 'filters': [{'key': 'score', 'operator': '<', 'value': 5}]}",
+      "adapter_input": {
+        "condition": "and",
+        "filters": [
+          {
+            "key": "score",
+            "operator": "<",
+            "value": 5
+          }
+        ]
+      },
+      "source_engine": {
+        "name": "chroma",
+        "version": "1.5.9"
+      },
+      "destination_engine": {
+        "name": "qdrant",
+        "version": "1.21.0"
+      },
+      "source_filter": {
+        "score": {
+          "$lt": 5
+        }
+      },
+      "destination_filter": {
+        "must": [
+          {
+            "key": "score",
+            "range": {
+              "lt": 5.0
+            }
+          }
+        ]
+      },
+      "duration_s": 0.1265,
+      "error": null,
+      "verdict": "different",
+      "status": "different",
+      "candidates_tested": 17,
+      "source_eligible_count": 2,
+      "destination_eligible_count": 6,
+      "difference_count": 4,
+      "witnesses": [
+        {
+          "metadata": {
+            "score": [
+              4
+            ]
+          },
+          "engine_metadata": {
+            "score": [
+              4
+            ]
+          },
+          "padded_for_chroma_nonempty_rule": false,
+          "cost": [
+            1,
+            1,
+            1,
+            13,
+            "{\"score\":[4]}"
+          ],
+          "source_eligible": false,
+          "destination_eligible": true,
+          "isolated_source_eligible": false,
+          "isolated_destination_eligible": true,
+          "verified": true
+        },
+        {
+          "metadata": {
+            "score": [
+              4.0
+            ]
+          },
+          "engine_metadata": {
+            "score": [
+              4.0
+            ]
+          },
+          "padded_for_chroma_nonempty_rule": false,
+          "cost": [
+            1,
+            1,
+            1,
+            15,
+            "{\"score\":[4.0]}"
+          ],
+          "source_eligible": false,
+          "destination_eligible": true,
+          "isolated_source_eligible": false,
+          "isolated_destination_eligible": true,
+          "verified": true
+        },
+        {
+          "metadata": {
+            "score": [
+              4,
+              5
+            ]
+          },
+          "engine_metadata": {
+            "score": [
+              4,
+              5
+            ]
+          },
+          "padded_for_chroma_nonempty_rule": false,
+          "cost": [
+            1,
+            2,
+            1,
+            15,
+            "{\"score\":[4,5]}"
+          ],
+          "source_eligible": false,
+          "destination_eligible": true,
+          "isolated_source_eligible": false,
+          "isolated_destination_eligible": true,
+          "verified": true
+        }
+      ],
+      "primary_witness": {
+        "metadata": {
+          "score": [
+            4
+          ]
+        },
+        "engine_metadata": {
+          "score": [
+            4
+          ]
+        },
+        "padded_for_chroma_nonempty_rule": false,
+        "cost": [
+          1,
+          1,
+          1,
+          13,
+          "{\"score\":[4]}"
+        ],
+        "source_eligible": false,
+        "destination_eligible": true,
+        "isolated_source_eligible": false,
+        "isolated_destination_eligible": true,
+        "verified": true
+      },
+      "highlights": [],
+      "reference_check": {
+        "checked": 17,
+        "chroma_agrees": true,
+        "qdrant_agrees": true,
+        "chroma_model_count": 2,
+        "qdrant_model_count": 6
+      }
+    },
+    {
+      "id": "adapter-08-lte-int",
+      "category": "adapter",
+      "title": "MetadataFilter(score <= 5)",
+      "tags": [
+        "range",
+        "array"
+      ],
+      "expected": null,
+      "provenance": "llama-index-vector-stores-chroma==0.7.0 vs llama-index-vector-stores-qdrant==0.11.0; both translators received {'condition': 'and', 'filters': [{'key': 'score', 'operator': '<=', 'value': 5}]}",
+      "adapter_input": {
+        "condition": "and",
+        "filters": [
+          {
+            "key": "score",
+            "operator": "<=",
+            "value": 5
+          }
+        ]
+      },
+      "source_engine": {
+        "name": "chroma",
+        "version": "1.5.9"
+      },
+      "destination_engine": {
+        "name": "qdrant",
+        "version": "1.21.0"
+      },
+      "source_filter": {
+        "score": {
+          "$lte": 5
+        }
+      },
+      "destination_filter": {
+        "must": [
+          {
+            "key": "score",
+            "range": {
+              "lte": 5.0
+            }
+          }
+        ]
+      },
+      "duration_s": 0.1326,
+      "error": null,
+      "verdict": "different",
+      "status": "different",
+      "candidates_tested": 17,
+      "source_eligible_count": 4,
+      "destination_eligible_count": 12,
+      "difference_count": 8,
+      "witnesses": [
+        {
+          "metadata": {
+            "score": [
+              4
+            ]
+          },
+          "engine_metadata": {
+            "score": [
+              4
+            ]
+          },
+          "padded_for_chroma_nonempty_rule": false,
+          "cost": [
+            1,
+            1,
+            1,
+            13,
+            "{\"score\":[4]}"
+          ],
+          "source_eligible": false,
+          "destination_eligible": true,
+          "isolated_source_eligible": false,
+          "isolated_destination_eligible": true,
+          "verified": true
+        },
+        {
+          "metadata": {
+            "score": [
+              5
+            ]
+          },
+          "engine_metadata": {
+            "score": [
+              5
+            ]
+          },
+          "padded_for_chroma_nonempty_rule": false,
+          "cost": [
+            1,
+            1,
+            1,
+            13,
+            "{\"score\":[5]}"
+          ],
+          "source_eligible": false,
+          "destination_eligible": true,
+          "isolated_source_eligible": false,
+          "isolated_destination_eligible": true,
+          "verified": true
+        },
+        {
+          "metadata": {
+            "score": [
+              4.0
+            ]
+          },
+          "engine_metadata": {
+            "score": [
+              4.0
+            ]
+          },
+          "padded_for_chroma_nonempty_rule": false,
+          "cost": [
+            1,
+            1,
+            1,
+            15,
+            "{\"score\":[4.0]}"
+          ],
+          "source_eligible": false,
+          "destination_eligible": true,
+          "isolated_source_eligible": false,
+          "isolated_destination_eligible": true,
+          "verified": true
+        }
+      ],
+      "primary_witness": {
+        "metadata": {
+          "score": [
+            4
+          ]
+        },
+        "engine_metadata": {
+          "score": [
+            4
+          ]
+        },
+        "padded_for_chroma_nonempty_rule": false,
+        "cost": [
+          1,
+          1,
+          1,
+          13,
+          "{\"score\":[4]}"
+        ],
+        "source_eligible": false,
+        "destination_eligible": true,
+        "isolated_source_eligible": false,
+        "isolated_destination_eligible": true,
+        "verified": true
+      },
+      "highlights": [],
+      "reference_check": {
+        "checked": 17,
+        "chroma_agrees": true,
+        "qdrant_agrees": true,
+        "chroma_model_count": 4,
+        "qdrant_model_count": 12
+      }
+    },
+    {
+      "id": "adapter-09-eq-int",
+      "category": "adapter",
+      "title": "MetadataFilter(score == 5)",
+      "tags": [
+        "equality",
+        "numeric"
+      ],
+      "expected": null,
+      "provenance": "llama-index-vector-stores-chroma==0.7.0 vs llama-index-vector-stores-qdrant==0.11.0; both translators received {'condition': 'and', 'filters': [{'key': 'score', 'operator': '==', 'value': 5}]}",
+      "adapter_input": {
+        "condition": "and",
+        "filters": [
+          {
+            "key": "score",
+            "operator": "==",
+            "value": 5
+          }
+        ]
+      },
+      "source_engine": {
+        "name": "chroma",
+        "version": "1.5.9"
+      },
+      "destination_engine": {
+        "name": "qdrant",
+        "version": "1.21.0"
+      },
+      "source_filter": {
+        "score": {
+          "$eq": 5
+        }
+      },
+      "destination_filter": {
+        "must": [
+          {
+            "key": "score",
+            "match": {
+              "value": 5
+            }
+          }
+        ]
+      },
+      "duration_s": 0.1114,
+      "error": null,
+      "verdict": "different",
+      "status": "different",
+      "candidates_tested": 10,
+      "source_eligible_count": 2,
+      "destination_eligible_count": 4,
+      "difference_count": 4,
+      "witnesses": [
+        {
+          "metadata": {
+            "score": 5.0
+          },
+          "engine_metadata": {
+            "score": 5.0
+          },
+          "padded_for_chroma_nonempty_rule": false,
+          "cost": [
+            1,
+            1,
+            0,
+            13,
+            "{\"score\":5.0}"
+          ],
+          "source_eligible": true,
+          "destination_eligible": false,
+          "isolated_source_eligible": true,
+          "isolated_destination_eligible": false,
+          "verified": true
+        },
+        {
+          "metadata": {
+            "score": [
+              5
+            ]
+          },
+          "engine_metadata": {
+            "score": [
+              5
+            ]
+          },
+          "padded_for_chroma_nonempty_rule": false,
+          "cost": [
+            1,
+            1,
+            1,
+            13,
+            "{\"score\":[5]}"
+          ],
+          "source_eligible": false,
+          "destination_eligible": true,
+          "isolated_source_eligible": false,
+          "isolated_destination_eligible": true,
+          "verified": true
+        },
+        {
+          "metadata": {
+            "score": [
+              4,
+              5
+            ]
+          },
+          "engine_metadata": {
+            "score": [
+              4,
+              5
+            ]
+          },
+          "padded_for_chroma_nonempty_rule": false,
+          "cost": [
+            1,
+            2,
+            1,
+            15,
+            "{\"score\":[4,5]}"
+          ],
+          "source_eligible": false,
+          "destination_eligible": true,
+          "isolated_source_eligible": false,
+          "isolated_destination_eligible": true,
+          "verified": true
+        }
+      ],
+      "primary_witness": {
+        "metadata": {
+          "score": 5.0
+        },
+        "engine_metadata": {
+          "score": 5.0
+        },
+        "padded_for_chroma_nonempty_rule": false,
+        "cost": [
+          1,
+          1,
+          0,
+          13,
+          "{\"score\":5.0}"
+        ],
+        "source_eligible": true,
+        "destination_eligible": false,
+        "isolated_source_eligible": true,
+        "isolated_destination_eligible": false,
+        "verified": true
+      },
+      "highlights": [],
+      "reference_check": {
+        "checked": 10,
+        "chroma_agrees": true,
+        "qdrant_agrees": true,
+        "chroma_model_count": 2,
+        "qdrant_model_count": 4
+      }
+    },
+    {
+      "id": "adapter-10-eq-float",
+      "category": "adapter",
+      "title": "MetadataFilter(score == 5.0)",
+      "tags": [
+        "equality",
+        "numeric",
+        "array"
+      ],
+      "expected": null,
+      "provenance": "llama-index-vector-stores-chroma==0.7.0 vs llama-index-vector-stores-qdrant==0.11.0; both translators received {'condition': 'and', 'filters': [{'key': 'score', 'operator': '==', 'value': 5.0}]}",
+      "adapter_input": {
+        "condition": "and",
+        "filters": [
+          {
+            "key": "score",
+            "operator": "==",
+            "value": 5.0
+          }
+        ]
+      },
+      "source_engine": {
+        "name": "chroma",
+        "version": "1.5.9"
+      },
+      "destination_engine": {
+        "name": "qdrant",
+        "version": "1.21.0"
+      },
+      "source_filter": {
+        "score": {
+          "$eq": 5.0
+        }
+      },
+      "destination_filter": {
+        "must": [
+          {
+            "key": "score",
+            "range": {
+              "gte": 5.0,
+              "lte": 5.0
+            }
+          }
+        ]
+      },
+      "duration_s": 0.1218,
+      "error": null,
+      "verdict": "different",
+      "status": "different",
+      "candidates_tested": 10,
+      "source_eligible_count": 2,
+      "destination_eligible_count": 5,
+      "difference_count": 3,
+      "witnesses": [
+        {
+          "metadata": {
+            "score": [
+              5.0
+            ]
+          },
+          "engine_metadata": {
+            "score": [
+              5.0
+            ]
+          },
+          "padded_for_chroma_nonempty_rule": false,
+          "cost": [
+            1,
+            1,
+            1,
+            15,
+            "{\"score\":[5.0]}"
+          ],
+          "source_eligible": false,
+          "destination_eligible": true,
+          "isolated_source_eligible": false,
+          "isolated_destination_eligible": true,
+          "verified": true
+        },
+        {
+          "metadata": {
+            "score": [
+              4.0,
+              5.0
+            ]
+          },
+          "engine_metadata": {
+            "score": [
+              4.0,
+              5.0
+            ]
+          },
+          "padded_for_chroma_nonempty_rule": false,
+          "cost": [
+            1,
+            2,
+            1,
+            19,
+            "{\"score\":[4.0,5.0]}"
+          ],
+          "source_eligible": false,
+          "destination_eligible": true,
+          "isolated_source_eligible": false,
+          "isolated_destination_eligible": true,
+          "verified": true
+        },
+        {
+          "metadata": {
+            "score": [
+              5.0,
+              6.0
+            ]
+          },
+          "engine_metadata": {
+            "score": [
+              5.0,
+              6.0
+            ]
+          },
+          "padded_for_chroma_nonempty_rule": false,
+          "cost": [
+            1,
+            2,
+            1,
+            19,
+            "{\"score\":[5.0,6.0]}"
+          ],
+          "source_eligible": false,
+          "destination_eligible": true,
+          "isolated_source_eligible": false,
+          "isolated_destination_eligible": true,
+          "verified": true
+        }
+      ],
+      "primary_witness": {
+        "metadata": {
+          "score": [
+            5.0
+          ]
+        },
+        "engine_metadata": {
+          "score": [
+            5.0
+          ]
+        },
+        "padded_for_chroma_nonempty_rule": false,
+        "cost": [
+          1,
+          1,
+          1,
+          15,
+          "{\"score\":[5.0]}"
+        ],
+        "source_eligible": false,
+        "destination_eligible": true,
+        "isolated_source_eligible": false,
+        "isolated_destination_eligible": true,
+        "verified": true
+      },
+      "highlights": [],
+      "reference_check": {
+        "checked": 10,
+        "chroma_agrees": true,
+        "qdrant_agrees": true,
+        "chroma_model_count": 2,
+        "qdrant_model_count": 5
+      }
+    },
+    {
+      "id": "adapter-11-gt-float",
+      "category": "adapter",
+      "title": "MetadataFilter(rating > 4.5)",
+      "tags": [
+        "range",
+        "numeric",
+        "array"
+      ],
+      "expected": null,
+      "provenance": "llama-index-vector-stores-chroma==0.7.0 vs llama-index-vector-stores-qdrant==0.11.0; both translators received {'condition': 'and', 'filters': [{'key': 'rating', 'operator': '>', 'value': 4.5}]}",
+      "adapter_input": {
+        "condition": "and",
+        "filters": [
+          {
+            "key": "rating",
+            "operator": ">",
+            "value": 4.5
+          }
+        ]
+      },
+      "source_engine": {
+        "name": "chroma",
+        "version": "1.5.9"
+      },
+      "destination_engine": {
+        "name": "qdrant",
+        "version": "1.21.0"
+      },
+      "source_filter": {
+        "rating": {
+          "$gt": 4.5
+        }
+      },
+      "destination_filter": {
+        "must": [
+          {
+            "key": "rating",
+            "range": {
+              "gt": 4.5
+            }
+          }
+        ]
+      },
+      "duration_s": 0.1153,
+      "error": null,
+      "verdict": "different",
+      "status": "different",
+      "candidates_tested": 9,
+      "source_eligible_count": 1,
+      "destination_eligible_count": 3,
+      "difference_count": 2,
+      "witnesses": [
+        {
+          "metadata": {
+            "rating": [
+              5.5
+            ]
+          },
+          "engine_metadata": {
+            "rating": [
+              5.5
+            ]
+          },
+          "padded_for_chroma_nonempty_rule": false,
+          "cost": [
+            1,
+            1,
+            1,
+            16,
+            "{\"rating\":[5.5]}"
+          ],
+          "source_eligible": false,
+          "destination_eligible": true,
+          "isolated_source_eligible": false,
+          "isolated_destination_eligible": true,
+          "verified": true
+        },
+        {
+          "metadata": {
+            "rating": [
+              4.5,
+              5.5
+            ]
+          },
+          "engine_metadata": {
+            "rating": [
+              4.5,
+              5.5
+            ]
+          },
+          "padded_for_chroma_nonempty_rule": false,
+          "cost": [
+            1,
+            2,
+            1,
+            20,
+            "{\"rating\":[4.5,5.5]}"
+          ],
+          "source_eligible": false,
+          "destination_eligible": true,
+          "isolated_source_eligible": false,
+          "isolated_destination_eligible": true,
+          "verified": true
+        }
+      ],
+      "primary_witness": {
+        "metadata": {
+          "rating": [
+            5.5
+          ]
+        },
+        "engine_metadata": {
+          "rating": [
+            5.5
+          ]
+        },
+        "padded_for_chroma_nonempty_rule": false,
+        "cost": [
+          1,
+          1,
+          1,
+          16,
+          "{\"rating\":[5.5]}"
+        ],
+        "source_eligible": false,
+        "destination_eligible": true,
+        "isolated_source_eligible": false,
+        "isolated_destination_eligible": true,
+        "verified": true
+      },
+      "highlights": [],
+      "reference_check": {
+        "checked": 9,
+        "chroma_agrees": true,
+        "qdrant_agrees": true,
+        "chroma_model_count": 1,
+        "qdrant_model_count": 3
+      }
+    },
+    {
+      "id": "adapter-12-in-int-list",
+      "category": "adapter",
+      "title": "MetadataFilter(score in [5, 6])",
+      "tags": [
+        "in",
+        "numeric"
+      ],
+      "expected": null,
+      "provenance": "llama-index-vector-stores-chroma==0.7.0 vs llama-index-vector-stores-qdrant==0.11.0; both translators received {'condition': 'and', 'filters': [{'key': 'score', 'operator': 'in', 'value': [5, 6]}]}",
+      "adapter_input": {
+        "condition": "and",
+        "filters": [
+          {
+            "key": "score",
+            "operator": "in",
+            "value": [
+              5,
+              6
+            ]
+          }
+        ]
+      },
+      "source_engine": {
+        "name": "chroma",
+        "version": "1.5.9"
+      },
+      "destination_engine": {
+        "name": "qdrant",
+        "version": "1.21.0"
+      },
+      "source_filter": {
+        "score": {
+          "$in": [
+            5,
+            6
+          ]
+        }
+      },
+      "destination_filter": {
+        "must": [
+          {
+            "key": "score",
+            "match": {
+              "any": [
+                5,
+                6
+              ]
+            }
+          }
+        ]
+      },
+      "duration_s": 0.1141,
+      "error": null,
+      "verdict": "different",
+      "status": "different",
+      "candidates_tested": 15,
+      "source_eligible_count": 4,
+      "destination_eligible_count": 8,
+      "difference_count": 8,
+      "witnesses": [
+        {
+          "metadata": {
+            "score": 5.0
+          },
+          "engine_metadata": {
+            "score": 5.0
+          },
+          "padded_for_chroma_nonempty_rule": false,
+          "cost": [
+            1,
+            1,
+            0,
+            13,
+            "{\"score\":5.0}"
+          ],
+          "source_eligible": true,
+          "destination_eligible": false,
+          "isolated_source_eligible": true,
+          "isolated_destination_eligible": false,
+          "verified": true
+        },
+        {
+          "metadata": {
+            "score": 6.0
+          },
+          "engine_metadata": {
+            "score": 6.0
+          },
+          "padded_for_chroma_nonempty_rule": false,
+          "cost": [
+            1,
+            1,
+            0,
+            13,
+            "{\"score\":6.0}"
+          ],
+          "source_eligible": true,
+          "destination_eligible": false,
+          "isolated_source_eligible": true,
+          "isolated_destination_eligible": false,
+          "verified": true
+        },
+        {
+          "metadata": {
+            "score": [
+              5
+            ]
+          },
+          "engine_metadata": {
+            "score": [
+              5
+            ]
+          },
+          "padded_for_chroma_nonempty_rule": false,
+          "cost": [
+            1,
+            1,
+            1,
+            13,
+            "{\"score\":[5]}"
+          ],
+          "source_eligible": false,
+          "destination_eligible": true,
+          "isolated_source_eligible": false,
+          "isolated_destination_eligible": true,
+          "verified": true
+        }
+      ],
+      "primary_witness": {
+        "metadata": {
+          "score": 5.0
+        },
+        "engine_metadata": {
+          "score": 5.0
+        },
+        "padded_for_chroma_nonempty_rule": false,
+        "cost": [
+          1,
+          1,
+          0,
+          13,
+          "{\"score\":5.0}"
+        ],
+        "source_eligible": true,
+        "destination_eligible": false,
+        "isolated_source_eligible": true,
+        "isolated_destination_eligible": false,
+        "verified": true
+      },
+      "highlights": [],
+      "reference_check": {
+        "checked": 15,
+        "chroma_agrees": true,
+        "qdrant_agrees": true,
+        "chroma_model_count": 4,
+        "qdrant_model_count": 8
+      }
+    },
+    {
+      "id": "adapter-13-and-two-eq",
+      "category": "adapter",
+      "title": "MetadataFilters(AND: color == 'red', tenant == 'a')",
+      "tags": [
+        "boolean",
+        "multi-field",
+        "array"
+      ],
+      "expected": null,
+      "provenance": "llama-index-vector-stores-chroma==0.7.0 vs llama-index-vector-stores-qdrant==0.11.0; both translators received {'condition': 'and', 'filters': [{'key': 'color', 'operator': '==', 'value': 'red'}, {'key': 'tenant', 'operator': '==', 'value': 'a'}]}",
+      "adapter_input": {
+        "condition": "and",
+        "filters": [
+          {
+            "key": "color",
+            "operator": "==",
+            "value": "red"
+          },
+          {
+            "key": "tenant",
+            "operator": "==",
+            "value": "a"
+          }
+        ]
+      },
+      "source_engine": {
+        "name": "chroma",
+        "version": "1.5.9"
+      },
+      "destination_engine": {
+        "name": "qdrant",
+        "version": "1.21.0"
+      },
+      "source_filter": {
+        "$and": [
+          {
+            "color": {
+              "$eq": "red"
+            }
+          },
+          {
+            "tenant": {
+              "$eq": "a"
+            }
+          }
+        ]
+      },
+      "destination_filter": {
+        "must": [
+          {
+            "key": "color",
+            "match": {
+              "value": "red"
+            }
+          },
+          {
+            "key": "tenant",
+            "match": {
+              "value": "a"
+            }
+          }
+        ]
+      },
+      "duration_s": 0.1409,
+      "error": null,
+      "verdict": "different",
+      "status": "different",
+      "candidates_tested": 49,
+      "source_eligible_count": 1,
+      "destination_eligible_count": 16,
+      "difference_count": 15,
+      "witnesses": [
+        {
+          "metadata": {
+            "color": "red",
+            "tenant": [
+              "a"
+            ]
+          },
+          "engine_metadata": {
+            "color": "red",
+            "tenant": [
+              "a"
+            ]
+          },
+          "padded_for_chroma_nonempty_rule": false,
+          "cost": [
+            2,
+            2,
+            1,
+            30,
+            "{\"color\":\"red\",\"tenant\":[\"a\"]}"
+          ],
+          "source_eligible": false,
+          "destination_eligible": true,
+          "isolated_source_eligible": false,
+          "isolated_destination_eligible": true,
+          "verified": true
+        },
+        {
+          "metadata": {
+            "color": [
+              "red"
+            ],
+            "tenant": "a"
+          },
+          "engine_metadata": {
+            "color": [
+              "red"
+            ],
+            "tenant": "a"
+          },
+          "padded_for_chroma_nonempty_rule": false,
+          "cost": [
+            2,
+            2,
+            1,
+            30,
+            "{\"color\":[\"red\"],\"tenant\":\"a\"}"
+          ],
+          "source_eligible": false,
+          "destination_eligible": true,
+          "isolated_source_eligible": false,
+          "isolated_destination_eligible": true,
+          "verified": true
+        },
+        {
+          "metadata": {
+            "color": [
+              "red"
+            ],
+            "tenant": [
+              "a"
+            ]
+          },
+          "engine_metadata": {
+            "color": [
+              "red"
+            ],
+            "tenant": [
+              "a"
+            ]
+          },
+          "padded_for_chroma_nonempty_rule": false,
+          "cost": [
+            2,
+            2,
+            2,
+            32,
+            "{\"color\":[\"red\"],\"tenant\":[\"a\"]}"
+          ],
+          "source_eligible": false,
+          "destination_eligible": true,
+          "isolated_source_eligible": false,
+          "isolated_destination_eligible": true,
+          "verified": true
+        }
+      ],
+      "primary_witness": {
+        "metadata": {
+          "color": "red",
+          "tenant": [
+            "a"
+          ]
+        },
+        "engine_metadata": {
+          "color": "red",
+          "tenant": [
+            "a"
+          ]
+        },
+        "padded_for_chroma_nonempty_rule": false,
+        "cost": [
+          2,
+          2,
+          1,
+          30,
+          "{\"color\":\"red\",\"tenant\":[\"a\"]}"
+        ],
+        "source_eligible": false,
+        "destination_eligible": true,
+        "isolated_source_eligible": false,
+        "isolated_destination_eligible": true,
+        "verified": true
+      },
+      "highlights": [],
+      "reference_check": {
+        "checked": 49,
+        "chroma_agrees": true,
+        "qdrant_agrees": true,
+        "chroma_model_count": 1,
+        "qdrant_model_count": 16
+      }
+    },
+    {
+      "id": "adapter-14-or-two-eq",
+      "category": "adapter",
+      "title": "MetadataFilters(OR: color == 'red', tenant == 'a')",
+      "tags": [
+        "boolean",
+        "multi-field",
+        "array"
+      ],
+      "expected": null,
+      "provenance": "llama-index-vector-stores-chroma==0.7.0 vs llama-index-vector-stores-qdrant==0.11.0; both translators received {'condition': 'or', 'filters': [{'key': 'color', 'operator': '==', 'value': 'red'}, {'key': 'tenant', 'operator': '==', 'value': 'a'}]}",
+      "adapter_input": {
+        "condition": "or",
+        "filters": [
+          {
+            "key": "color",
+            "operator": "==",
+            "value": "red"
+          },
+          {
+            "key": "tenant",
+            "operator": "==",
+            "value": "a"
+          }
+        ]
+      },
+      "source_engine": {
+        "name": "chroma",
+        "version": "1.5.9"
+      },
+      "destination_engine": {
+        "name": "qdrant",
+        "version": "1.21.0"
+      },
+      "source_filter": {
+        "$or": [
+          {
+            "color": {
+              "$eq": "red"
+            }
+          },
+          {
+            "tenant": {
+              "$eq": "a"
+            }
+          }
+        ]
+      },
+      "destination_filter": {
+        "should": [
+          {
+            "key": "color",
+            "match": {
+              "value": "red"
+            }
+          },
+          {
+            "key": "tenant",
+            "match": {
+              "value": "a"
+            }
+          }
+        ]
+      },
+      "duration_s": 0.139,
+      "error": null,
+      "verdict": "different",
+      "status": "different",
+      "candidates_tested": 49,
+      "source_eligible_count": 13,
+      "destination_eligible_count": 40,
+      "difference_count": 27,
+      "witnesses": [
+        {
+          "metadata": {
+            "tenant": [
+              "a"
+            ]
+          },
+          "engine_metadata": {
+            "tenant": [
+              "a"
+            ]
+          },
+          "padded_for_chroma_nonempty_rule": false,
+          "cost": [
+            1,
+            1,
+            1,
+            16,
+            "{\"tenant\":[\"a\"]}"
+          ],
+          "source_eligible": false,
+          "destination_eligible": true,
+          "isolated_source_eligible": false,
+          "isolated_destination_eligible": true,
+          "verified": true
+        },
+        {
+          "metadata": {
+            "color": [
+              "red"
+            ]
+          },
+          "engine_metadata": {
+            "color": [
+              "red"
+            ]
+          },
+          "padded_for_chroma_nonempty_rule": false,
+          "cost": [
+            1,
+            1,
+            1,
+            17,
+            "{\"color\":[\"red\"]}"
+          ],
+          "source_eligible": false,
+          "destination_eligible": true,
+          "isolated_source_eligible": false,
+          "isolated_destination_eligible": true,
+          "verified": true
+        },
+        {
+          "metadata": {
+            "tenant": [
+              "a",
+              "other"
+            ]
+          },
+          "engine_metadata": {
+            "tenant": [
+              "a",
+              "other"
+            ]
+          },
+          "padded_for_chroma_nonempty_rule": false,
+          "cost": [
+            1,
+            2,
+            1,
+            24,
+            "{\"tenant\":[\"a\",\"other\"]}"
+          ],
+          "source_eligible": false,
+          "destination_eligible": true,
+          "isolated_source_eligible": false,
+          "isolated_destination_eligible": true,
+          "verified": true
+        }
+      ],
+      "primary_witness": {
+        "metadata": {
+          "tenant": [
+            "a"
+          ]
+        },
+        "engine_metadata": {
+          "tenant": [
+            "a"
+          ]
+        },
+        "padded_for_chroma_nonempty_rule": false,
+        "cost": [
+          1,
+          1,
+          1,
+          16,
+          "{\"tenant\":[\"a\"]}"
+        ],
+        "source_eligible": false,
+        "destination_eligible": true,
+        "isolated_source_eligible": false,
+        "isolated_destination_eligible": true,
+        "verified": true
+      },
+      "highlights": [],
+      "reference_check": {
+        "checked": 49,
+        "chroma_agrees": true,
+        "qdrant_agrees": true,
+        "chroma_model_count": 13,
+        "qdrant_model_count": 40
+      }
+    },
+    {
+      "id": "adapter-15-nested-and-or",
+      "category": "adapter",
+      "title": "Nested MetadataFilters: color == 'red' AND (tenant == 'a' OR region == 'eu')",
+      "tags": [
+        "boolean",
+        "nested",
+        "multi-field"
+      ],
+      "expected": null,
+      "provenance": "llama-index-vector-stores-chroma==0.7.0 vs llama-index-vector-stores-qdrant==0.11.0; both translators received {'condition': 'and', 'filters': [{'key': 'color', 'operator': '==', 'value': 'red'}, {'condition': 'or', 'filters': [{'key': 'tenant', 'operator': '==', 'value': 'a'}, {'key': 'region', 'operator': '==', 'value': 'eu'}]}]}",
+      "adapter_input": {
+        "condition": "and",
+        "filters": [
+          {
+            "key": "color",
+            "operator": "==",
+            "value": "red"
+          },
+          {
+            "condition": "or",
+            "filters": [
+              {
+                "key": "tenant",
+                "operator": "==",
+                "value": "a"
+              },
+              {
+                "key": "region",
+                "operator": "==",
+                "value": "eu"
+              }
+            ]
+          }
+        ]
+      },
+      "source_engine": {
+        "name": "chroma",
+        "version": "1.5.9"
+      },
+      "destination_engine": {
+        "name": "qdrant",
+        "version": "1.21.0"
+      },
+      "source_filter": {
+        "$and": [
+          {
+            "color": {
+              "$eq": "red"
+            }
+          },
+          {
+            "$or": [
+              {
+                "tenant": {
+                  "$eq": "a"
+                }
+              },
+              {
+                "region": {
+                  "$eq": "eu"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "destination_filter": {
+        "must": [
+          {
+            "key": "color",
+            "match": {
+              "value": "red"
+            }
+          },
+          {
+            "should": [
+              {
+                "key": "tenant",
+                "match": {
+                  "value": "a"
+                }
+              },
+              {
+                "key": "region",
+                "match": {
+                  "value": "eu"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "duration_s": 0.15,
+      "error": null,
+      "verdict": "different",
+      "status": "different",
+      "candidates_tested": 343,
+      "source_eligible_count": 13,
+      "destination_eligible_count": 160,
+      "difference_count": 147,
+      "witnesses": [
+        {
+          "metadata": {
+            "color": "red",
+            "tenant": [
+              "a"
+            ]
+          },
+          "engine_metadata": {
+            "color": "red",
+            "tenant": [
+              "a"
+            ]
+          },
+          "padded_for_chroma_nonempty_rule": false,
+          "cost": [
+            2,
+            2,
+            1,
+            30,
+            "{\"color\":\"red\",\"tenant\":[\"a\"]}"
+          ],
+          "source_eligible": false,
+          "destination_eligible": true,
+          "isolated_source_eligible": false,
+          "isolated_destination_eligible": true,
+          "verified": true
+        },
+        {
+          "metadata": {
+            "color": [
+              "red"
+            ],
+            "tenant": "a"
+          },
+          "engine_metadata": {
+            "color": [
+              "red"
+            ],
+            "tenant": "a"
+          },
+          "padded_for_chroma_nonempty_rule": false,
+          "cost": [
+            2,
+            2,
+            1,
+            30,
+            "{\"color\":[\"red\"],\"tenant\":\"a\"}"
+          ],
+          "source_eligible": false,
+          "destination_eligible": true,
+          "isolated_source_eligible": false,
+          "isolated_destination_eligible": true,
+          "verified": true
+        },
+        {
+          "metadata": {
+            "color": "red",
+            "region": [
+              "eu"
+            ]
+          },
+          "engine_metadata": {
+            "color": "red",
+            "region": [
+              "eu"
+            ]
+          },
+          "padded_for_chroma_nonempty_rule": false,
+          "cost": [
+            2,
+            2,
+            1,
+            31,
+            "{\"color\":\"red\",\"region\":[\"eu\"]}"
+          ],
+          "source_eligible": false,
+          "destination_eligible": true,
+          "isolated_source_eligible": false,
+          "isolated_destination_eligible": true,
+          "verified": true
+        }
+      ],
+      "primary_witness": {
+        "metadata": {
+          "color": "red",
+          "tenant": [
+            "a"
+          ]
+        },
+        "engine_metadata": {
+          "color": "red",
+          "tenant": [
+            "a"
+          ]
+        },
+        "padded_for_chroma_nonempty_rule": false,
+        "cost": [
+          2,
+          2,
+          1,
+          30,
+          "{\"color\":\"red\",\"tenant\":[\"a\"]}"
+        ],
+        "source_eligible": false,
+        "destination_eligible": true,
+        "isolated_source_eligible": false,
+        "isolated_destination_eligible": true,
+        "verified": true
+      },
+      "highlights": [],
+      "reference_check": {
+        "checked": 343,
+        "chroma_agrees": true,
+        "qdrant_agrees": true,
+        "chroma_model_count": 13,
+        "qdrant_model_count": 160
+      }
+    }
+  ],
+  "criteria": {
+    "two_or_more_real_adapter_discrepancies": true,
+    "zero_engine_errors": true,
+    "all_discrepancy_witnesses_verified": true,
+    "reference_model_agrees": true,
+    "capability_gaps_recorded": true
+  }
+}

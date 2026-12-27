@@ -1,0 +1,6765 @@
+{
+  "generated_at": "2026-12-27T06:59:02.433565+00:00",
+  "filter_witness_version": "0.1.0",
+  "engines": {
+    "chroma": {
+      "name": "chroma",
+      "version": "1.5.9",
+      "isolation": "fresh shared-system cache per evaluation (Chroma 1.5.9 ephemeral leak mitigation)"
+    },
+    "qdrant": {
+      "name": "qdrant",
+      "version": "1.21.0",
+      "url": "http://127.0.0.1:16333"
+    }
+  },
+  "settings": {
+    "max_candidates": 600,
+    "verify_witnesses": 3,
+    "builtin_pairs": 61
+  },
+  "summary": {
+    "total": 61,
+    "by_status": {
+      "clean": 30,
+      "detected": 31
+    },
+    "by_category": {
+      "control": {
+        "total": 30,
+        "by_status": {
+          "clean": 30
+        },
+        "by_verdict": {
+          "equivalent": 30
+        },
+        "detected": 0,
+        "clean": 30,
+        "missed": 0,
+        "false_alarms": 0,
+        "errors": 0,
+        "witnesses_verified": 0,
+        "candidates_tested": 339
+      },
+      "documented": {
+        "total": 1,
+        "by_status": {
+          "detected": 1
+        },
+        "by_verdict": {
+          "different": 1
+        },
+        "detected": 1,
+        "clean": 0,
+        "missed": 0,
+        "false_alarms": 0,
+        "errors": 0,
+        "witnesses_verified": 1,
+        "candidates_tested": 7
+      },
+      "incorrect": {
+        "total": 30,
+        "by_status": {
+          "detected": 30
+        },
+        "by_verdict": {
+          "different": 30
+        },
+        "detected": 30,
+        "clean": 0,
+        "missed": 0,
+        "false_alarms": 0,
+        "errors": 0,
+        "witnesses_verified": 30,
+        "candidates_tested": 428
+      }
+    },
+    "errors": 0,
+    "candidates_tested": 774
+  },
+  "criteria": {
+    "incorrect_total": 30,
+    "incorrect_detected": 30,
+    "controls_total": 30,
+    "controls_clean": 30,
+    "false_alarms": 0,
+    "documented_total": 1,
+    "documented_detected": 1,
+    "reference_model_checks": 61,
+    "reference_model_agrees": true,
+    "errors": 0,
+    "unmet_ids": [],
+    "success": true
+  },
+  "results": [
+    {
+      "id": "inc-01-eq-array",
+      "category": "incorrect",
+      "title": "Chroma $eq translated as Qdrant match.value (differs on array metadata)",
+      "tags": [
+        "equality",
+        "array"
+      ],
+      "expected": "different",
+      "provenance": "",
+      "adapter_input": null,
+      "source_engine": {
+        "name": "chroma",
+        "version": "1.5.9"
+      },
+      "destination_engine": {
+        "name": "qdrant",
+        "version": "1.21.0"
+      },
+      "source_filter": {
+        "color": {
+          "$eq": "red"
+        }
+      },
+      "destination_filter": {
+        "must": [
+          {
+            "key": "color",
+            "match": {
+              "value": "red"
+            }
+          }
+        ]
+      },
+      "duration_s": 0.1736,
+      "error": null,
+      "verdict": "different",
+      "status": "detected",
+      "candidates_tested": 7,
+      "source_eligible_count": 1,
+      "destination_eligible_count": 4,
+      "difference_count": 3,
+      "witnesses": [
+        {
+          "metadata": {
+            "color": [
+              "red"
+            ]
+          },
+          "engine_metadata": {
+            "color": [
+              "red"
+            ]
+          },
+          "padded_for_chroma_nonempty_rule": false,
+          "cost": [
+            1,
+            1,
+            1,
+            17,
+            "{\"color\":[\"red\"]}"
+          ],
+          "source_eligible": false,
+          "destination_eligible": true,
+          "isolated_source_eligible": false,
+          "isolated_destination_eligible": true,
+          "verified": true
+        },
+        {
+          "metadata": {
+            "color": [
+              "other",
+              "red"
+            ]
+          },
+          "engine_metadata": {
+            "color": [
+              "other",
+              "red"
+            ]
+          },
+          "padded_for_chroma_nonempty_rule": false,
+          "cost": [
+            1,
+            2,
+            1,
+            25,
+            "{\"color\":[\"other\",\"red\"]}"
+          ],
+          "source_eligible": false,
+          "destination_eligible": true,
+          "isolated_source_eligible": false,
+          "isolated_destination_eligible": true,
+          "verified": true
+        },
+        {
+          "metadata": {
+            "color": [
+              "red",
+              "other"
+            ]
+          },
+          "engine_metadata": {
+            "color": [
+              "red",
+              "other"
+            ]
+          },
+          "padded_for_chroma_nonempty_rule": false,
+          "cost": [
+            1,
+            2,
+            1,
+            25,
+            "{\"color\":[\"red\",\"other\"]}"
+          ],
+          "source_eligible": false,
+          "destination_eligible": true,
+          "isolated_source_eligible": false,
+          "isolated_destination_eligible": true,
+          "verified": true
+        }
+      ],
+      "primary_witness": {
+        "metadata": {
+          "color": [
+            "red"
+          ]
+        },
+        "engine_metadata": {
+          "color": [
+            "red"
+          ]
+        },
+        "padded_for_chroma_nonempty_rule": false,
+        "cost": [
+          1,
+          1,
+          1,
+          17,
+          "{\"color\":[\"red\"]}"
+        ],
+        "source_eligible": false,
+        "destination_eligible": true,
+        "isolated_source_eligible": false,
+        "isolated_destination_eligible": true,
+        "verified": true
+      },
+      "highlights": [],
+      "reference_check": {
+        "checked": 7,
+        "chroma_agrees": true,
+        "qdrant_agrees": true,
+        "chroma_model_count": 1,
+        "qdrant_model_count": 4
+      }
+    },
+    {
+      "id": "inc-02-in-array",
+      "category": "incorrect",
+      "title": "Chroma $in translated as Qdrant match.any (differs on array metadata)",
+      "tags": [
+        "in",
+        "array"
+      ],
+      "expected": "different",
+      "provenance": "",
+      "adapter_input": null,
+      "source_engine": {
+        "name": "chroma",
+        "version": "1.5.9"
+      },
+      "destination_engine": {
+        "name": "qdrant",
+        "version": "1.21.0"
+      },
+      "source_filter": {
+        "color": {
+          "$in": [
+            "red",
+            "blue"
+          ]
+        }
+      },
+      "destination_filter": {
+        "must": [
+          {
+            "key": "color",
+            "match": {
+              "any": [
+                "red",
+                "blue"
+              ]
+            }
+          }
+        ]
+      },
+      "duration_s": 0.1328,
+      "error": null,
+      "verdict": "different",
+      "status": "detected",
+      "candidates_tested": 13,
+      "source_eligible_count": 2,
+      "destination_eligible_count": 10,
+      "difference_count": 8,
+      "witnesses": [
+        {
+          "metadata": {
+            "color": [
+              "red"
+            ]
+          },
+          "engine_metadata": {
+            "color": [
+              "red"
+            ]
+          },
+          "padded_for_chroma_nonempty_rule": false,
+          "cost": [
+            1,
+            1,
+            1,
+            17,
+            "{\"color\":[\"red\"]}"
+          ],
+          "source_eligible": false,
+          "destination_eligible": true,
+          "isolated_source_eligible": false,
+          "isolated_destination_eligible": true,
+          "verified": true
+        },
+        {
+          "metadata": {
+            "color": [
+              "blue"
+            ]
+          },
+          "engine_metadata": {
+            "color": [
+              "blue"
+            ]
+          },
+          "padded_for_chroma_nonempty_rule": false,
+          "cost": [
+            1,
+            1,
+            1,
+            18,
+            "{\"color\":[\"blue\"]}"
+          ],
+          "source_eligible": false,
+          "destination_eligible": true,
+          "isolated_source_eligible": false,
+          "isolated_destination_eligible": true,
+          "verified": true
+        },
+        {
+          "metadata": {
+            "color": [
+              "blue",
+              "red"
+            ]
+          },
+          "engine_metadata": {
+            "color": [
+              "blue",
+              "red"
+            ]
+          },
+          "padded_for_chroma_nonempty_rule": false,
+          "cost": [
+            1,
+            2,
+            1,
+            24,
+            "{\"color\":[\"blue\",\"red\"]}"
+          ],
+          "source_eligible": false,
+          "destination_eligible": true,
+          "isolated_source_eligible": false,
+          "isolated_destination_eligible": true,
+          "verified": true
+        }
+      ],
+      "primary_witness": {
+        "metadata": {
+          "color": [
+            "red"
+          ]
+        },
+        "engine_metadata": {
+          "color": [
+            "red"
+          ]
+        },
+        "padded_for_chroma_nonempty_rule": false,
+        "cost": [
+          1,
+          1,
+          1,
+          17,
+          "{\"color\":[\"red\"]}"
+        ],
+        "source_eligible": false,
+        "destination_eligible": true,
+        "isolated_source_eligible": false,
+        "isolated_destination_eligible": true,
+        "verified": true
+      },
+      "highlights": [],
+      "reference_check": {
+        "checked": 13,
+        "chroma_agrees": true,
+        "qdrant_agrees": true,
+        "chroma_model_count": 2,
+        "qdrant_model_count": 10
+      }
+    },
+    {
+      "id": "inc-03-contains-as-match-value",
+      "category": "incorrect",
+      "title": "Chroma $contains translated as Qdrant match.value (Qdrant also matches scalar)",
+      "tags": [
+        "contains",
+        "scalar"
+      ],
+      "expected": "different",
+      "provenance": "",
+      "adapter_input": null,
+      "source_engine": {
+        "name": "chroma",
+        "version": "1.5.9"
+      },
+      "destination_engine": {
+        "name": "qdrant",
+        "version": "1.21.0"
+      },
+      "source_filter": {
+        "color": {
+          "$contains": "red"
+        }
+      },
+      "destination_filter": {
+        "must": [
+          {
+            "key": "color",
+            "match": {
+              "value": "red"
+            }
+          }
+        ]
+      },
+      "duration_s": 0.1219,
+      "error": null,
+      "verdict": "different",
+      "status": "detected",
+      "candidates_tested": 7,
+      "source_eligible_count": 3,
+      "destination_eligible_count": 4,
+      "difference_count": 1,
+      "witnesses": [
+        {
+          "metadata": {
+            "color": "red"
+          },
+          "engine_metadata": {
+            "color": "red"
+          },
+          "padded_for_chroma_nonempty_rule": false,
+          "cost": [
+            1,
+            1,
+            0,
+            15,
+            "{\"color\":\"red\"}"
+          ],
+          "source_eligible": false,
+          "destination_eligible": true,
+          "isolated_source_eligible": false,
+          "isolated_destination_eligible": true,
+          "verified": true
+        }
+      ],
+      "primary_witness": {
+        "metadata": {
+          "color": "red"
+        },
+        "engine_metadata": {
+          "color": "red"
+        },
+        "padded_for_chroma_nonempty_rule": false,
+        "cost": [
+          1,
+          1,
+          0,
+          15,
+          "{\"color\":\"red\"}"
+        ],
+        "source_eligible": false,
+        "destination_eligible": true,
+        "isolated_source_eligible": false,
+        "isolated_destination_eligible": true,
+        "verified": true
+      },
+      "highlights": [],
+      "reference_check": {
+        "checked": 7,
+        "chroma_agrees": true,
+        "qdrant_agrees": true,
+        "chroma_model_count": 3,
+        "qdrant_model_count": 4
+      }
+    },
+    {
+      "id": "inc-04-not-contains-as-not-value",
+      "category": "incorrect",
+      "title": "Chroma $not_contains translated as must_not match.value (differs on scalar)",
+      "tags": [
+        "not_contains",
+        "scalar"
+      ],
+      "expected": "different",
+      "provenance": "",
+      "adapter_input": null,
+      "source_engine": {
+        "name": "chroma",
+        "version": "1.5.9"
+      },
+      "destination_engine": {
+        "name": "qdrant",
+        "version": "1.21.0"
+      },
+      "source_filter": {
+        "color": {
+          "$not_contains": "red"
+        }
+      },
+      "destination_filter": {
+        "must_not": [
+          {
+            "key": "color",
+            "match": {
+              "value": "red"
+            }
+          }
+        ]
+      },
+      "duration_s": 0.1243,
+      "error": null,
+      "verdict": "different",
+      "status": "detected",
+      "candidates_tested": 7,
+      "source_eligible_count": 4,
+      "destination_eligible_count": 3,
+      "difference_count": 1,
+      "witnesses": [
+        {
+          "metadata": {
+            "color": "red"
+          },
+          "engine_metadata": {
+            "color": "red"
+          },
+          "padded_for_chroma_nonempty_rule": false,
+          "cost": [
+            1,
+            1,
+            0,
+            15,
+            "{\"color\":\"red\"}"
+          ],
+          "source_eligible": true,
+          "destination_eligible": false,
+          "isolated_source_eligible": true,
+          "isolated_destination_eligible": false,
+          "verified": true
+        }
+      ],
+      "primary_witness": {
+        "metadata": {
+          "color": "red"
+        },
+        "engine_metadata": {
+          "color": "red"
+        },
+        "padded_for_chroma_nonempty_rule": false,
+        "cost": [
+          1,
+          1,
+          0,
+          15,
+          "{\"color\":\"red\"}"
+        ],
+        "source_eligible": true,
+        "destination_eligible": false,
+        "isolated_source_eligible": true,
+        "isolated_destination_eligible": false,
+        "verified": true
+      },
+      "highlights": [],
+      "reference_check": {
+        "checked": 7,
+        "chroma_agrees": true,
+        "qdrant_agrees": true,
+        "chroma_model_count": 4,
+        "qdrant_model_count": 3
+      }
+    },
+    {
+      "id": "inc-05-not-contains-as-match-except",
+      "category": "incorrect",
+      "title": "Chroma $not_contains translated as Qdrant match.except (arrays, scalar, missing)",
+      "tags": [
+        "not_contains",
+        "array",
+        "missing",
+        "documented"
+      ],
+      "expected": "different",
+      "provenance": "Proposal motivating semantics: Chroma $not_contains vs Qdrant match.except",
+      "adapter_input": null,
+      "source_engine": {
+        "name": "chroma",
+        "version": "1.5.9"
+      },
+      "destination_engine": {
+        "name": "qdrant",
+        "version": "1.21.0"
+      },
+      "source_filter": {
+        "color": {
+          "$not_contains": "red"
+        }
+      },
+      "destination_filter": {
+        "must": [
+          {
+            "key": "color",
+            "match": {
+              "except": [
+                "red"
+              ]
+            }
+          }
+        ]
+      },
+      "duration_s": 0.1192,
+      "error": null,
+      "verdict": "different",
+      "status": "detected",
+      "candidates_tested": 7,
+      "source_eligible_count": 4,
+      "destination_eligible_count": 4,
+      "difference_count": 4,
+      "witnesses": [
+        {
+          "metadata": {},
+          "engine_metadata": {
+            "__fw_pad": "1"
+          },
+          "padded_for_chroma_nonempty_rule": true,
+          "cost": [
+            0,
+            0,
+            0,
+            2,
+            "{}"
+          ],
+          "source_eligible": true,
+          "destination_eligible": false,
+          "isolated_source_eligible": true,
+          "isolated_destination_eligible": false,
+          "verified": true
+        },
+        {
+          "metadata": {
+            "color": "red"
+          },
+          "engine_metadata": {
+            "color": "red"
+          },
+          "padded_for_chroma_nonempty_rule": false,
+          "cost": [
+            1,
+            1,
+            0,
+            15,
+            "{\"color\":\"red\"}"
+          ],
+          "source_eligible": true,
+          "destination_eligible": false,
+          "isolated_source_eligible": true,
+          "isolated_destination_eligible": false,
+          "verified": true
+        },
+        {
+          "metadata": {
+            "color": [
+              "other",
+              "red"
+            ]
+          },
+          "engine_metadata": {
+            "color": [
+              "other",
+              "red"
+            ]
+          },
+          "padded_for_chroma_nonempty_rule": false,
+          "cost": [
+            1,
+            2,
+            1,
+            25,
+            "{\"color\":[\"other\",\"red\"]}"
+          ],
+          "source_eligible": false,
+          "destination_eligible": true,
+          "isolated_source_eligible": false,
+          "isolated_destination_eligible": true,
+          "verified": true
+        }
+      ],
+      "primary_witness": {
+        "metadata": {},
+        "engine_metadata": {
+          "__fw_pad": "1"
+        },
+        "padded_for_chroma_nonempty_rule": true,
+        "cost": [
+          0,
+          0,
+          0,
+          2,
+          "{}"
+        ],
+        "source_eligible": true,
+        "destination_eligible": false,
+        "isolated_source_eligible": true,
+        "isolated_destination_eligible": false,
+        "verified": true
+      },
+      "highlights": [],
+      "reference_check": {
+        "checked": 7,
+        "chroma_agrees": true,
+        "qdrant_agrees": true,
+        "chroma_model_count": 4,
+        "qdrant_model_count": 4
+      }
+    },
+    {
+      "id": "inc-06-not-contains-as-not-any",
+      "category": "incorrect",
+      "title": "Chroma $not_contains translated as must_not match.any (differs on scalar)",
+      "tags": [
+        "not_contains",
+        "scalar"
+      ],
+      "expected": "different",
+      "provenance": "",
+      "adapter_input": null,
+      "source_engine": {
+        "name": "chroma",
+        "version": "1.5.9"
+      },
+      "destination_engine": {
+        "name": "qdrant",
+        "version": "1.21.0"
+      },
+      "source_filter": {
+        "color": {
+          "$not_contains": "red"
+        }
+      },
+      "destination_filter": {
+        "must_not": [
+          {
+            "key": "color",
+            "match": {
+              "any": [
+                "red"
+              ]
+            }
+          }
+        ]
+      },
+      "duration_s": 0.1174,
+      "error": null,
+      "verdict": "different",
+      "status": "detected",
+      "candidates_tested": 7,
+      "source_eligible_count": 4,
+      "destination_eligible_count": 3,
+      "difference_count": 1,
+      "witnesses": [
+        {
+          "metadata": {
+            "color": "red"
+          },
+          "engine_metadata": {
+            "color": "red"
+          },
+          "padded_for_chroma_nonempty_rule": false,
+          "cost": [
+            1,
+            1,
+            0,
+            15,
+            "{\"color\":\"red\"}"
+          ],
+          "source_eligible": true,
+          "destination_eligible": false,
+          "isolated_source_eligible": true,
+          "isolated_destination_eligible": false,
+          "verified": true
+        }
+      ],
+      "primary_witness": {
+        "metadata": {
+          "color": "red"
+        },
+        "engine_metadata": {
+          "color": "red"
+        },
+        "padded_for_chroma_nonempty_rule": false,
+        "cost": [
+          1,
+          1,
+          0,
+          15,
+          "{\"color\":\"red\"}"
+        ],
+        "source_eligible": true,
+        "destination_eligible": false,
+        "isolated_source_eligible": true,
+        "isolated_destination_eligible": false,
+        "verified": true
+      },
+      "highlights": [],
+      "reference_check": {
+        "checked": 7,
+        "chroma_agrees": true,
+        "qdrant_agrees": true,
+        "chroma_model_count": 4,
+        "qdrant_model_count": 3
+      }
+    },
+    {
+      "id": "inc-07-ne-as-match-except",
+      "category": "incorrect",
+      "title": "Chroma $ne translated as Qdrant match.except (missing fields and arrays)",
+      "tags": [
+        "ne",
+        "array",
+        "missing"
+      ],
+      "expected": "different",
+      "provenance": "",
+      "adapter_input": null,
+      "source_engine": {
+        "name": "chroma",
+        "version": "1.5.9"
+      },
+      "destination_engine": {
+        "name": "qdrant",
+        "version": "1.21.0"
+      },
+      "source_filter": {
+        "color": {
+          "$ne": "red"
+        }
+      },
+      "destination_filter": {
+        "must": [
+          {
+            "key": "color",
+            "match": {
+              "except": [
+                "red"
+              ]
+            }
+          }
+        ]
+      },
+      "duration_s": 0.1237,
+      "error": null,
+      "verdict": "different",
+      "status": "detected",
+      "candidates_tested": 7,
+      "source_eligible_count": 6,
+      "destination_eligible_count": 4,
+      "difference_count": 2,
+      "witnesses": [
+        {
+          "metadata": {},
+          "engine_metadata": {
+            "__fw_pad": "1"
+          },
+          "padded_for_chroma_nonempty_rule": true,
+          "cost": [
+            0,
+            0,
+            0,
+            2,
+            "{}"
+          ],
+          "source_eligible": true,
+          "destination_eligible": false,
+          "isolated_source_eligible": true,
+          "isolated_destination_eligible": false,
+          "verified": true
+        },
+        {
+          "metadata": {
+            "color": [
+              "red"
+            ]
+          },
+          "engine_metadata": {
+            "color": [
+              "red"
+            ]
+          },
+          "padded_for_chroma_nonempty_rule": false,
+          "cost": [
+            1,
+            1,
+            1,
+            17,
+            "{\"color\":[\"red\"]}"
+          ],
+          "source_eligible": true,
+          "destination_eligible": false,
+          "isolated_source_eligible": true,
+          "isolated_destination_eligible": false,
+          "verified": true
+        }
+      ],
+      "primary_witness": {
+        "metadata": {},
+        "engine_metadata": {
+          "__fw_pad": "1"
+        },
+        "padded_for_chroma_nonempty_rule": true,
+        "cost": [
+          0,
+          0,
+          0,
+          2,
+          "{}"
+        ],
+        "source_eligible": true,
+        "destination_eligible": false,
+        "isolated_source_eligible": true,
+        "isolated_destination_eligible": false,
+        "verified": true
+      },
+      "highlights": [],
+      "reference_check": {
+        "checked": 7,
+        "chroma_agrees": true,
+        "qdrant_agrees": true,
+        "chroma_model_count": 6,
+        "qdrant_model_count": 4
+      }
+    },
+    {
+      "id": "inc-08-ne-as-not-value",
+      "category": "incorrect",
+      "title": "Chroma $ne translated as must_not match.value (differs on arrays)",
+      "tags": [
+        "ne",
+        "array"
+      ],
+      "expected": "different",
+      "provenance": "",
+      "adapter_input": null,
+      "source_engine": {
+        "name": "chroma",
+        "version": "1.5.9"
+      },
+      "destination_engine": {
+        "name": "qdrant",
+        "version": "1.21.0"
+      },
+      "source_filter": {
+        "color": {
+          "$ne": "red"
+        }
+      },
+      "destination_filter": {
+        "must_not": [
+          {
+            "key": "color",
+            "match": {
+              "value": "red"
+            }
+          }
+        ]
+      },
+      "duration_s": 0.1407,
+      "error": null,
+      "verdict": "different",
+      "status": "detected",
+      "candidates_tested": 7,
+      "source_eligible_count": 6,
+      "destination_eligible_count": 3,
+      "difference_count": 3,
+      "witnesses": [
+        {
+          "metadata": {
+            "color": [
+              "red"
+            ]
+          },
+          "engine_metadata": {
+            "color": [
+              "red"
+            ]
+          },
+          "padded_for_chroma_nonempty_rule": false,
+          "cost": [
+            1,
+            1,
+            1,
+            17,
+            "{\"color\":[\"red\"]}"
+          ],
+          "source_eligible": true,
+          "destination_eligible": false,
+          "isolated_source_eligible": true,
+          "isolated_destination_eligible": false,
+          "verified": true
+        },
+        {
+          "metadata": {
+            "color": [
+              "other",
+              "red"
+            ]
+          },
+          "engine_metadata": {
+            "color": [
+              "other",
+              "red"
+            ]
+          },
+          "padded_for_chroma_nonempty_rule": false,
+          "cost": [
+            1,
+            2,
+            1,
+            25,
+            "{\"color\":[\"other\",\"red\"]}"
+          ],
+          "source_eligible": true,
+          "destination_eligible": false,
+          "isolated_source_eligible": true,
+          "isolated_destination_eligible": false,
+          "verified": true
+        },
+        {
+          "metadata": {
+            "color": [
+              "red",
+              "other"
+            ]
+          },
+          "engine_metadata": {
+            "color": [
+              "red",
+              "other"
+            ]
+          },
+          "padded_for_chroma_nonempty_rule": false,
+          "cost": [
+            1,
+            2,
+            1,
+            25,
+            "{\"color\":[\"red\",\"other\"]}"
+          ],
+          "source_eligible": true,
+          "destination_eligible": false,
+          "isolated_source_eligible": true,
+          "isolated_destination_eligible": false,
+          "verified": true
+        }
+      ],
+      "primary_witness": {
+        "metadata": {
+          "color": [
+            "red"
+          ]
+        },
+        "engine_metadata": {
+          "color": [
+            "red"
+          ]
+        },
+        "padded_for_chroma_nonempty_rule": false,
+        "cost": [
+          1,
+          1,
+          1,
+          17,
+          "{\"color\":[\"red\"]}"
+        ],
+        "source_eligible": true,
+        "destination_eligible": false,
+        "isolated_source_eligible": true,
+        "isolated_destination_eligible": false,
+        "verified": true
+      },
+      "highlights": [],
+      "reference_check": {
+        "checked": 7,
+        "chroma_agrees": true,
+        "qdrant_agrees": true,
+        "chroma_model_count": 6,
+        "qdrant_model_count": 3
+      }
+    },
+    {
+      "id": "inc-09-nin-as-match-except",
+      "category": "incorrect",
+      "title": "Chroma $nin translated as Qdrant match.except (missing fields and arrays)",
+      "tags": [
+        "nin",
+        "array",
+        "missing"
+      ],
+      "expected": "different",
+      "provenance": "",
+      "adapter_input": null,
+      "source_engine": {
+        "name": "chroma",
+        "version": "1.5.9"
+      },
+      "destination_engine": {
+        "name": "qdrant",
+        "version": "1.21.0"
+      },
+      "source_filter": {
+        "color": {
+          "$nin": [
+            "red",
+            "blue"
+          ]
+        }
+      },
+      "destination_filter": {
+        "must": [
+          {
+            "key": "color",
+            "match": {
+              "except": [
+                "red",
+                "blue"
+              ]
+            }
+          }
+        ]
+      },
+      "duration_s": 0.1278,
+      "error": null,
+      "verdict": "different",
+      "status": "detected",
+      "candidates_tested": 13,
+      "source_eligible_count": 11,
+      "destination_eligible_count": 6,
+      "difference_count": 5,
+      "witnesses": [
+        {
+          "metadata": {},
+          "engine_metadata": {
+            "__fw_pad": "1"
+          },
+          "padded_for_chroma_nonempty_rule": true,
+          "cost": [
+            0,
+            0,
+            0,
+            2,
+            "{}"
+          ],
+          "source_eligible": true,
+          "destination_eligible": false,
+          "isolated_source_eligible": true,
+          "isolated_destination_eligible": false,
+          "verified": true
+        },
+        {
+          "metadata": {
+            "color": [
+              "red"
+            ]
+          },
+          "engine_metadata": {
+            "color": [
+              "red"
+            ]
+          },
+          "padded_for_chroma_nonempty_rule": false,
+          "cost": [
+            1,
+            1,
+            1,
+            17,
+            "{\"color\":[\"red\"]}"
+          ],
+          "source_eligible": true,
+          "destination_eligible": false,
+          "isolated_source_eligible": true,
+          "isolated_destination_eligible": false,
+          "verified": true
+        },
+        {
+          "metadata": {
+            "color": [
+              "blue"
+            ]
+          },
+          "engine_metadata": {
+            "color": [
+              "blue"
+            ]
+          },
+          "padded_for_chroma_nonempty_rule": false,
+          "cost": [
+            1,
+            1,
+            1,
+            18,
+            "{\"color\":[\"blue\"]}"
+          ],
+          "source_eligible": true,
+          "destination_eligible": false,
+          "isolated_source_eligible": true,
+          "isolated_destination_eligible": false,
+          "verified": true
+        }
+      ],
+      "primary_witness": {
+        "metadata": {},
+        "engine_metadata": {
+          "__fw_pad": "1"
+        },
+        "padded_for_chroma_nonempty_rule": true,
+        "cost": [
+          0,
+          0,
+          0,
+          2,
+          "{}"
+        ],
+        "source_eligible": true,
+        "destination_eligible": false,
+        "isolated_source_eligible": true,
+        "isolated_destination_eligible": false,
+        "verified": true
+      },
+      "highlights": [],
+      "reference_check": {
+        "checked": 13,
+        "chroma_agrees": true,
+        "qdrant_agrees": true,
+        "chroma_model_count": 11,
+        "qdrant_model_count": 6
+      }
+    },
+    {
+      "id": "inc-10-nin-as-not-any",
+      "category": "incorrect",
+      "title": "Chroma $nin translated as must_not match.any (differs on arrays)",
+      "tags": [
+        "nin",
+        "array"
+      ],
+      "expected": "different",
+      "provenance": "",
+      "adapter_input": null,
+      "source_engine": {
+        "name": "chroma",
+        "version": "1.5.9"
+      },
+      "destination_engine": {
+        "name": "qdrant",
+        "version": "1.21.0"
+      },
+      "source_filter": {
+        "color": {
+          "$nin": [
+            "red",
+            "blue"
+          ]
+        }
+      },
+      "destination_filter": {
+        "must_not": [
+          {
+            "key": "color",
+            "match": {
+              "any": [
+                "red",
+                "blue"
+              ]
+            }
+          }
+        ]
+      },
+      "duration_s": 0.1205,
+      "error": null,
+      "verdict": "different",
+      "status": "detected",
+      "candidates_tested": 13,
+      "source_eligible_count": 11,
+      "destination_eligible_count": 3,
+      "difference_count": 8,
+      "witnesses": [
+        {
+          "metadata": {
+            "color": [
+              "red"
+            ]
+          },
+          "engine_metadata": {
+            "color": [
+              "red"
+            ]
+          },
+          "padded_for_chroma_nonempty_rule": false,
+          "cost": [
+            1,
+            1,
+            1,
+            17,
+            "{\"color\":[\"red\"]}"
+          ],
+          "source_eligible": true,
+          "destination_eligible": false,
+          "isolated_source_eligible": true,
+          "isolated_destination_eligible": false,
+          "verified": true
+        },
+        {
+          "metadata": {
+            "color": [
+              "blue"
+            ]
+          },
+          "engine_metadata": {
+            "color": [
+              "blue"
+            ]
+          },
+          "padded_for_chroma_nonempty_rule": false,
+          "cost": [
+            1,
+            1,
+            1,
+            18,
+            "{\"color\":[\"blue\"]}"
+          ],
+          "source_eligible": true,
+          "destination_eligible": false,
+          "isolated_source_eligible": true,
+          "isolated_destination_eligible": false,
+          "verified": true
+        },
+        {
+          "metadata": {
+            "color": [
+              "blue",
+              "red"
+            ]
+          },
+          "engine_metadata": {
+            "color": [
+              "blue",
+              "red"
+            ]
+          },
+          "padded_for_chroma_nonempty_rule": false,
+          "cost": [
+            1,
+            2,
+            1,
+            24,
+            "{\"color\":[\"blue\",\"red\"]}"
+          ],
+          "source_eligible": true,
+          "destination_eligible": false,
+          "isolated_source_eligible": true,
+          "isolated_destination_eligible": false,
+          "verified": true
+        }
+      ],
+      "primary_witness": {
+        "metadata": {
+          "color": [
+            "red"
+          ]
+        },
+        "engine_metadata": {
+          "color": [
+            "red"
+          ]
+        },
+        "padded_for_chroma_nonempty_rule": false,
+        "cost": [
+          1,
+          1,
+          1,
+          17,
+          "{\"color\":[\"red\"]}"
+        ],
+        "source_eligible": true,
+        "destination_eligible": false,
+        "isolated_source_eligible": true,
+        "isolated_destination_eligible": false,
+        "verified": true
+      },
+      "highlights": [],
+      "reference_check": {
+        "checked": 13,
+        "chroma_agrees": true,
+        "qdrant_agrees": true,
+        "chroma_model_count": 11,
+        "qdrant_model_count": 3
+      }
+    },
+    {
+      "id": "inc-11-in-as-single-value",
+      "category": "incorrect",
+      "title": "Chroma $in [red, blue] translated as match.value red (drops blue)",
+      "tags": [
+        "in",
+        "scalar"
+      ],
+      "expected": "different",
+      "provenance": "",
+      "adapter_input": null,
+      "source_engine": {
+        "name": "chroma",
+        "version": "1.5.9"
+      },
+      "destination_engine": {
+        "name": "qdrant",
+        "version": "1.21.0"
+      },
+      "source_filter": {
+        "color": {
+          "$in": [
+            "red",
+            "blue"
+          ]
+        }
+      },
+      "destination_filter": {
+        "must": [
+          {
+            "key": "color",
+            "match": {
+              "value": "red"
+            }
+          }
+        ]
+      },
+      "duration_s": 0.1208,
+      "error": null,
+      "verdict": "different",
+      "status": "detected",
+      "candidates_tested": 13,
+      "source_eligible_count": 2,
+      "destination_eligible_count": 6,
+      "difference_count": 6,
+      "witnesses": [
+        {
+          "metadata": {
+            "color": "blue"
+          },
+          "engine_metadata": {
+            "color": "blue"
+          },
+          "padded_for_chroma_nonempty_rule": false,
+          "cost": [
+            1,
+            1,
+            0,
+            16,
+            "{\"color\":\"blue\"}"
+          ],
+          "source_eligible": true,
+          "destination_eligible": false,
+          "isolated_source_eligible": true,
+          "isolated_destination_eligible": false,
+          "verified": true
+        },
+        {
+          "metadata": {
+            "color": [
+              "red"
+            ]
+          },
+          "engine_metadata": {
+            "color": [
+              "red"
+            ]
+          },
+          "padded_for_chroma_nonempty_rule": false,
+          "cost": [
+            1,
+            1,
+            1,
+            17,
+            "{\"color\":[\"red\"]}"
+          ],
+          "source_eligible": false,
+          "destination_eligible": true,
+          "isolated_source_eligible": false,
+          "isolated_destination_eligible": true,
+          "verified": true
+        },
+        {
+          "metadata": {
+            "color": [
+              "blue",
+              "red"
+            ]
+          },
+          "engine_metadata": {
+            "color": [
+              "blue",
+              "red"
+            ]
+          },
+          "padded_for_chroma_nonempty_rule": false,
+          "cost": [
+            1,
+            2,
+            1,
+            24,
+            "{\"color\":[\"blue\",\"red\"]}"
+          ],
+          "source_eligible": false,
+          "destination_eligible": true,
+          "isolated_source_eligible": false,
+          "isolated_destination_eligible": true,
+          "verified": true
+        }
+      ],
+      "primary_witness": {
+        "metadata": {
+          "color": "blue"
+        },
+        "engine_metadata": {
+          "color": "blue"
+        },
+        "padded_for_chroma_nonempty_rule": false,
+        "cost": [
+          1,
+          1,
+          0,
+          16,
+          "{\"color\":\"blue\"}"
+        ],
+        "source_eligible": true,
+        "destination_eligible": false,
+        "isolated_source_eligible": true,
+        "isolated_destination_eligible": false,
+        "verified": true
+      },
+      "highlights": [],
+      "reference_check": {
+        "checked": 13,
+        "chroma_agrees": true,
+        "qdrant_agrees": true,
+        "chroma_model_count": 2,
+        "qdrant_model_count": 6
+      }
+    },
+    {
+      "id": "inc-12-eq-int-as-match-value",
+      "category": "incorrect",
+      "title": "Chroma $eq 5 translated as Qdrant match.value 5 (int/float equality differs)",
+      "tags": [
+        "equality",
+        "numeric"
+      ],
+      "expected": "different",
+      "provenance": "",
+      "adapter_input": null,
+      "source_engine": {
+        "name": "chroma",
+        "version": "1.5.9"
+      },
+      "destination_engine": {
+        "name": "qdrant",
+        "version": "1.21.0"
+      },
+      "source_filter": {
+        "score": {
+          "$eq": 5
+        }
+      },
+      "destination_filter": {
+        "must": [
+          {
+            "key": "score",
+            "match": {
+              "value": 5
+            }
+          }
+        ]
+      },
+      "duration_s": 0.1233,
+      "error": null,
+      "verdict": "different",
+      "status": "detected",
+      "candidates_tested": 10,
+      "source_eligible_count": 2,
+      "destination_eligible_count": 4,
+      "difference_count": 4,
+      "witnesses": [
+        {
+          "metadata": {
+            "score": 5.0
+          },
+          "engine_metadata": {
+            "score": 5.0
+          },
+          "padded_for_chroma_nonempty_rule": false,
+          "cost": [
+            1,
+            1,
+            0,
+            13,
+            "{\"score\":5.0}"
+          ],
+          "source_eligible": true,
+          "destination_eligible": false,
+          "isolated_source_eligible": true,
+          "isolated_destination_eligible": false,
+          "verified": true
+        },
+        {
+          "metadata": {
+            "score": [
+              5
+            ]
+          },
+          "engine_metadata": {
+            "score": [
+              5
+            ]
+          },
+          "padded_for_chroma_nonempty_rule": false,
+          "cost": [
+            1,
+            1,
+            1,
+            13,
+            "{\"score\":[5]}"
+          ],
+          "source_eligible": false,
+          "destination_eligible": true,
+          "isolated_source_eligible": false,
+          "isolated_destination_eligible": true,
+          "verified": true
+        },
+        {
+          "metadata": {
+            "score": [
+              4,
+              5
+            ]
+          },
+          "engine_metadata": {
+            "score": [
+              4,
+              5
+            ]
+          },
+          "padded_for_chroma_nonempty_rule": false,
+          "cost": [
+            1,
+            2,
+            1,
+            15,
+            "{\"score\":[4,5]}"
+          ],
+          "source_eligible": false,
+          "destination_eligible": true,
+          "isolated_source_eligible": false,
+          "isolated_destination_eligible": true,
+          "verified": true
+        }
+      ],
+      "primary_witness": {
+        "metadata": {
+          "score": 5.0
+        },
+        "engine_metadata": {
+          "score": 5.0
+        },
+        "padded_for_chroma_nonempty_rule": false,
+        "cost": [
+          1,
+          1,
+          0,
+          13,
+          "{\"score\":5.0}"
+        ],
+        "source_eligible": true,
+        "destination_eligible": false,
+        "isolated_source_eligible": true,
+        "isolated_destination_eligible": false,
+        "verified": true
+      },
+      "highlights": [],
+      "reference_check": {
+        "checked": 10,
+        "chroma_agrees": true,
+        "qdrant_agrees": true,
+        "chroma_model_count": 2,
+        "qdrant_model_count": 4
+      }
+    },
+    {
+      "id": "inc-13-in-int-as-match-any",
+      "category": "incorrect",
+      "title": "Chroma $in [5] translated as Qdrant match.any [5] (numeric type and arrays)",
+      "tags": [
+        "in",
+        "numeric"
+      ],
+      "expected": "different",
+      "provenance": "",
+      "adapter_input": null,
+      "source_engine": {
+        "name": "chroma",
+        "version": "1.5.9"
+      },
+      "destination_engine": {
+        "name": "qdrant",
+        "version": "1.21.0"
+      },
+      "source_filter": {
+        "score": {
+          "$in": [
+            5
+          ]
+        }
+      },
+      "destination_filter": {
+        "must": [
+          {
+            "key": "score",
+            "match": {
+              "any": [
+                5
+              ]
+            }
+          }
+        ]
+      },
+      "duration_s": 0.1368,
+      "error": null,
+      "verdict": "different",
+      "status": "detected",
+      "candidates_tested": 10,
+      "source_eligible_count": 2,
+      "destination_eligible_count": 4,
+      "difference_count": 4,
+      "witnesses": [
+        {
+          "metadata": {
+            "score": 5.0
+          },
+          "engine_metadata": {
+            "score": 5.0
+          },
+          "padded_for_chroma_nonempty_rule": false,
+          "cost": [
+            1,
+            1,
+            0,
+            13,
+            "{\"score\":5.0}"
+          ],
+          "source_eligible": true,
+          "destination_eligible": false,
+          "isolated_source_eligible": true,
+          "isolated_destination_eligible": false,
+          "verified": true
+        },
+        {
+          "metadata": {
+            "score": [
+              5
+            ]
+          },
+          "engine_metadata": {
+            "score": [
+              5
+            ]
+          },
+          "padded_for_chroma_nonempty_rule": false,
+          "cost": [
+            1,
+            1,
+            1,
+            13,
+            "{\"score\":[5]}"
+          ],
+          "source_eligible": false,
+          "destination_eligible": true,
+          "isolated_source_eligible": false,
+          "isolated_destination_eligible": true,
+          "verified": true
+        },
+        {
+          "metadata": {
+            "score": [
+              4,
+              5
+            ]
+          },
+          "engine_metadata": {
+            "score": [
+              4,
+              5
+            ]
+          },
+          "padded_for_chroma_nonempty_rule": false,
+          "cost": [
+            1,
+            2,
+            1,
+            15,
+            "{\"score\":[4,5]}"
+          ],
+          "source_eligible": false,
+          "destination_eligible": true,
+          "isolated_source_eligible": false,
+          "isolated_destination_eligible": true,
+          "verified": true
+        }
+      ],
+      "primary_witness": {
+        "metadata": {
+          "score": 5.0
+        },
+        "engine_metadata": {
+          "score": 5.0
+        },
+        "padded_for_chroma_nonempty_rule": false,
+        "cost": [
+          1,
+          1,
+          0,
+          13,
+          "{\"score\":5.0}"
+        ],
+        "source_eligible": true,
+        "destination_eligible": false,
+        "isolated_source_eligible": true,
+        "isolated_destination_eligible": false,
+        "verified": true
+      },
+      "highlights": [],
+      "reference_check": {
+        "checked": 10,
+        "chroma_agrees": true,
+        "qdrant_agrees": true,
+        "chroma_model_count": 2,
+        "qdrant_model_count": 4
+      }
+    },
+    {
+      "id": "inc-14-bool-eq-as-int-match-value",
+      "category": "incorrect",
+      "title": "Chroma $eq true translated as Qdrant match.value 1 (bool vs int)",
+      "tags": [
+        "equality",
+        "bool"
+      ],
+      "expected": "different",
+      "provenance": "",
+      "adapter_input": null,
+      "source_engine": {
+        "name": "chroma",
+        "version": "1.5.9"
+      },
+      "destination_engine": {
+        "name": "qdrant",
+        "version": "1.21.0"
+      },
+      "source_filter": {
+        "flag": {
+          "$eq": true
+        }
+      },
+      "destination_filter": {
+        "must": [
+          {
+            "key": "flag",
+            "match": {
+              "value": 1
+            }
+          }
+        ]
+      },
+      "duration_s": 0.1298,
+      "error": null,
+      "verdict": "different",
+      "status": "detected",
+      "candidates_tested": 16,
+      "source_eligible_count": 1,
+      "destination_eligible_count": 4,
+      "difference_count": 5,
+      "witnesses": [
+        {
+          "metadata": {
+            "flag": 1
+          },
+          "engine_metadata": {
+            "flag": 1
+          },
+          "padded_for_chroma_nonempty_rule": false,
+          "cost": [
+            1,
+            1,
+            0,
+            10,
+            "{\"flag\":1}"
+          ],
+          "source_eligible": false,
+          "destination_eligible": true,
+          "isolated_source_eligible": false,
+          "isolated_destination_eligible": true,
+          "verified": true
+        },
+        {
+          "metadata": {
+            "flag": true
+          },
+          "engine_metadata": {
+            "flag": true
+          },
+          "padded_for_chroma_nonempty_rule": false,
+          "cost": [
+            1,
+            1,
+            0,
+            13,
+            "{\"flag\":true}"
+          ],
+          "source_eligible": true,
+          "destination_eligible": false,
+          "isolated_source_eligible": true,
+          "isolated_destination_eligible": false,
+          "verified": true
+        },
+        {
+          "metadata": {
+            "flag": [
+              1
+            ]
+          },
+          "engine_metadata": {
+            "flag": [
+              1
+            ]
+          },
+          "padded_for_chroma_nonempty_rule": false,
+          "cost": [
+            1,
+            1,
+            1,
+            12,
+            "{\"flag\":[1]}"
+          ],
+          "source_eligible": false,
+          "destination_eligible": true,
+          "isolated_source_eligible": false,
+          "isolated_destination_eligible": true,
+          "verified": true
+        }
+      ],
+      "primary_witness": {
+        "metadata": {
+          "flag": 1
+        },
+        "engine_metadata": {
+          "flag": 1
+        },
+        "padded_for_chroma_nonempty_rule": false,
+        "cost": [
+          1,
+          1,
+          0,
+          10,
+          "{\"flag\":1}"
+        ],
+        "source_eligible": false,
+        "destination_eligible": true,
+        "isolated_source_eligible": false,
+        "isolated_destination_eligible": true,
+        "verified": true
+      },
+      "highlights": [],
+      "reference_check": {
+        "checked": 16,
+        "chroma_agrees": true,
+        "qdrant_agrees": true,
+        "chroma_model_count": 1,
+        "qdrant_model_count": 4
+      }
+    },
+    {
+      "id": "inc-15-bool-eq-array",
+      "category": "incorrect",
+      "title": "Chroma $eq true translated as Qdrant match.value true (differs on bool arrays)",
+      "tags": [
+        "equality",
+        "array",
+        "bool"
+      ],
+      "expected": "different",
+      "provenance": "",
+      "adapter_input": null,
+      "source_engine": {
+        "name": "chroma",
+        "version": "1.5.9"
+      },
+      "destination_engine": {
+        "name": "qdrant",
+        "version": "1.21.0"
+      },
+      "source_filter": {
+        "flag": {
+          "$eq": true
+        }
+      },
+      "destination_filter": {
+        "must": [
+          {
+            "key": "flag",
+            "match": {
+              "value": true
+            }
+          }
+        ]
+      },
+      "duration_s": 0.1265,
+      "error": null,
+      "verdict": "different",
+      "status": "detected",
+      "candidates_tested": 7,
+      "source_eligible_count": 1,
+      "destination_eligible_count": 4,
+      "difference_count": 3,
+      "witnesses": [
+        {
+          "metadata": {
+            "flag": [
+              true
+            ]
+          },
+          "engine_metadata": {
+            "flag": [
+              true
+            ]
+          },
+          "padded_for_chroma_nonempty_rule": false,
+          "cost": [
+            1,
+            1,
+            1,
+            15,
+            "{\"flag\":[true]}"
+          ],
+          "source_eligible": false,
+          "destination_eligible": true,
+          "isolated_source_eligible": false,
+          "isolated_destination_eligible": true,
+          "verified": true
+        },
+        {
+          "metadata": {
+            "flag": [
+              false,
+              true
+            ]
+          },
+          "engine_metadata": {
+            "flag": [
+              false,
+              true
+            ]
+          },
+          "padded_for_chroma_nonempty_rule": false,
+          "cost": [
+            1,
+            2,
+            1,
+            21,
+            "{\"flag\":[false,true]}"
+          ],
+          "source_eligible": false,
+          "destination_eligible": true,
+          "isolated_source_eligible": false,
+          "isolated_destination_eligible": true,
+          "verified": true
+        },
+        {
+          "metadata": {
+            "flag": [
+              true,
+              false
+            ]
+          },
+          "engine_metadata": {
+            "flag": [
+              true,
+              false
+            ]
+          },
+          "padded_for_chroma_nonempty_rule": false,
+          "cost": [
+            1,
+            2,
+            1,
+            21,
+            "{\"flag\":[true,false]}"
+          ],
+          "source_eligible": false,
+          "destination_eligible": true,
+          "isolated_source_eligible": false,
+          "isolated_destination_eligible": true,
+          "verified": true
+        }
+      ],
+      "primary_witness": {
+        "metadata": {
+          "flag": [
+            true
+          ]
+        },
+        "engine_metadata": {
+          "flag": [
+            true
+          ]
+        },
+        "padded_for_chroma_nonempty_rule": false,
+        "cost": [
+          1,
+          1,
+          1,
+          15,
+          "{\"flag\":[true]}"
+        ],
+        "source_eligible": false,
+        "destination_eligible": true,
+        "isolated_source_eligible": false,
+        "isolated_destination_eligible": true,
+        "verified": true
+      },
+      "highlights": [],
+      "reference_check": {
+        "checked": 7,
+        "chroma_agrees": true,
+        "qdrant_agrees": true,
+        "chroma_model_count": 1,
+        "qdrant_model_count": 4
+      }
+    },
+    {
+      "id": "inc-16-gt-array",
+      "category": "incorrect",
+      "title": "Chroma $gt 5 translated as Qdrant range gt=5 (differs on numeric arrays)",
+      "tags": [
+        "range",
+        "array"
+      ],
+      "expected": "different",
+      "provenance": "",
+      "adapter_input": null,
+      "source_engine": {
+        "name": "chroma",
+        "version": "1.5.9"
+      },
+      "destination_engine": {
+        "name": "qdrant",
+        "version": "1.21.0"
+      },
+      "source_filter": {
+        "score": {
+          "$gt": 5
+        }
+      },
+      "destination_filter": {
+        "must": [
+          {
+            "key": "score",
+            "range": {
+              "gt": 5
+            }
+          }
+        ]
+      },
+      "duration_s": 0.1263,
+      "error": null,
+      "verdict": "different",
+      "status": "detected",
+      "candidates_tested": 10,
+      "source_eligible_count": 1,
+      "destination_eligible_count": 3,
+      "difference_count": 2,
+      "witnesses": [
+        {
+          "metadata": {
+            "score": [
+              6
+            ]
+          },
+          "engine_metadata": {
+            "score": [
+              6
+            ]
+          },
+          "padded_for_chroma_nonempty_rule": false,
+          "cost": [
+            1,
+            1,
+            1,
+            13,
+            "{\"score\":[6]}"
+          ],
+          "source_eligible": false,
+          "destination_eligible": true,
+          "isolated_source_eligible": false,
+          "isolated_destination_eligible": true,
+          "verified": true
+        },
+        {
+          "metadata": {
+            "score": [
+              5,
+              6
+            ]
+          },
+          "engine_metadata": {
+            "score": [
+              5,
+              6
+            ]
+          },
+          "padded_for_chroma_nonempty_rule": false,
+          "cost": [
+            1,
+            2,
+            1,
+            15,
+            "{\"score\":[5,6]}"
+          ],
+          "source_eligible": false,
+          "destination_eligible": true,
+          "isolated_source_eligible": false,
+          "isolated_destination_eligible": true,
+          "verified": true
+        }
+      ],
+      "primary_witness": {
+        "metadata": {
+          "score": [
+            6
+          ]
+        },
+        "engine_metadata": {
+          "score": [
+            6
+          ]
+        },
+        "padded_for_chroma_nonempty_rule": false,
+        "cost": [
+          1,
+          1,
+          1,
+          13,
+          "{\"score\":[6]}"
+        ],
+        "source_eligible": false,
+        "destination_eligible": true,
+        "isolated_source_eligible": false,
+        "isolated_destination_eligible": true,
+        "verified": true
+      },
+      "highlights": [],
+      "reference_check": {
+        "checked": 10,
+        "chroma_agrees": true,
+        "qdrant_agrees": true,
+        "chroma_model_count": 1,
+        "qdrant_model_count": 3
+      }
+    },
+    {
+      "id": "inc-17-lt-array",
+      "category": "incorrect",
+      "title": "Chroma $lt 5 translated as Qdrant range lt=5 (differs on numeric arrays)",
+      "tags": [
+        "range",
+        "array"
+      ],
+      "expected": "different",
+      "provenance": "",
+      "adapter_input": null,
+      "source_engine": {
+        "name": "chroma",
+        "version": "1.5.9"
+      },
+      "destination_engine": {
+        "name": "qdrant",
+        "version": "1.21.0"
+      },
+      "source_filter": {
+        "score": {
+          "$lt": 5
+        }
+      },
+      "destination_filter": {
+        "must": [
+          {
+            "key": "score",
+            "range": {
+              "lt": 5
+            }
+          }
+        ]
+      },
+      "duration_s": 0.128,
+      "error": null,
+      "verdict": "different",
+      "status": "detected",
+      "candidates_tested": 10,
+      "source_eligible_count": 1,
+      "destination_eligible_count": 3,
+      "difference_count": 2,
+      "witnesses": [
+        {
+          "metadata": {
+            "score": [
+              4
+            ]
+          },
+          "engine_metadata": {
+            "score": [
+              4
+            ]
+          },
+          "padded_for_chroma_nonempty_rule": false,
+          "cost": [
+            1,
+            1,
+            1,
+            13,
+            "{\"score\":[4]}"
+          ],
+          "source_eligible": false,
+          "destination_eligible": true,
+          "isolated_source_eligible": false,
+          "isolated_destination_eligible": true,
+          "verified": true
+        },
+        {
+          "metadata": {
+            "score": [
+              4,
+              5
+            ]
+          },
+          "engine_metadata": {
+            "score": [
+              4,
+              5
+            ]
+          },
+          "padded_for_chroma_nonempty_rule": false,
+          "cost": [
+            1,
+            2,
+            1,
+            15,
+            "{\"score\":[4,5]}"
+          ],
+          "source_eligible": false,
+          "destination_eligible": true,
+          "isolated_source_eligible": false,
+          "isolated_destination_eligible": true,
+          "verified": true
+        }
+      ],
+      "primary_witness": {
+        "metadata": {
+          "score": [
+            4
+          ]
+        },
+        "engine_metadata": {
+          "score": [
+            4
+          ]
+        },
+        "padded_for_chroma_nonempty_rule": false,
+        "cost": [
+          1,
+          1,
+          1,
+          13,
+          "{\"score\":[4]}"
+        ],
+        "source_eligible": false,
+        "destination_eligible": true,
+        "isolated_source_eligible": false,
+        "isolated_destination_eligible": true,
+        "verified": true
+      },
+      "highlights": [],
+      "reference_check": {
+        "checked": 10,
+        "chroma_agrees": true,
+        "qdrant_agrees": true,
+        "chroma_model_count": 1,
+        "qdrant_model_count": 3
+      }
+    },
+    {
+      "id": "inc-18-gte-as-gt",
+      "category": "incorrect",
+      "title": "Chroma $gte 5 translated as Qdrant range gt=5 (boundary off-by-one)",
+      "tags": [
+        "range",
+        "boundary"
+      ],
+      "expected": "different",
+      "provenance": "",
+      "adapter_input": null,
+      "source_engine": {
+        "name": "chroma",
+        "version": "1.5.9"
+      },
+      "destination_engine": {
+        "name": "qdrant",
+        "version": "1.21.0"
+      },
+      "source_filter": {
+        "score": {
+          "$gte": 5
+        }
+      },
+      "destination_filter": {
+        "must": [
+          {
+            "key": "score",
+            "range": {
+              "gt": 5
+            }
+          }
+        ]
+      },
+      "duration_s": 0.1223,
+      "error": null,
+      "verdict": "different",
+      "status": "detected",
+      "candidates_tested": 10,
+      "source_eligible_count": 3,
+      "destination_eligible_count": 3,
+      "difference_count": 4,
+      "witnesses": [
+        {
+          "metadata": {
+            "score": 5
+          },
+          "engine_metadata": {
+            "score": 5
+          },
+          "padded_for_chroma_nonempty_rule": false,
+          "cost": [
+            1,
+            1,
+            0,
+            11,
+            "{\"score\":5}"
+          ],
+          "source_eligible": true,
+          "destination_eligible": false,
+          "isolated_source_eligible": true,
+          "isolated_destination_eligible": false,
+          "verified": true
+        },
+        {
+          "metadata": {
+            "score": 5.0
+          },
+          "engine_metadata": {
+            "score": 5.0
+          },
+          "padded_for_chroma_nonempty_rule": false,
+          "cost": [
+            1,
+            1,
+            0,
+            13,
+            "{\"score\":5.0}"
+          ],
+          "source_eligible": true,
+          "destination_eligible": false,
+          "isolated_source_eligible": true,
+          "isolated_destination_eligible": false,
+          "verified": true
+        },
+        {
+          "metadata": {
+            "score": [
+              6
+            ]
+          },
+          "engine_metadata": {
+            "score": [
+              6
+            ]
+          },
+          "padded_for_chroma_nonempty_rule": false,
+          "cost": [
+            1,
+            1,
+            1,
+            13,
+            "{\"score\":[6]}"
+          ],
+          "source_eligible": false,
+          "destination_eligible": true,
+          "isolated_source_eligible": false,
+          "isolated_destination_eligible": true,
+          "verified": true
+        }
+      ],
+      "primary_witness": {
+        "metadata": {
+          "score": 5
+        },
+        "engine_metadata": {
+          "score": 5
+        },
+        "padded_for_chroma_nonempty_rule": false,
+        "cost": [
+          1,
+          1,
+          0,
+          11,
+          "{\"score\":5}"
+        ],
+        "source_eligible": true,
+        "destination_eligible": false,
+        "isolated_source_eligible": true,
+        "isolated_destination_eligible": false,
+        "verified": true
+      },
+      "highlights": [],
+      "reference_check": {
+        "checked": 10,
+        "chroma_agrees": true,
+        "qdrant_agrees": true,
+        "chroma_model_count": 3,
+        "qdrant_model_count": 3
+      }
+    },
+    {
+      "id": "inc-19-lte-as-lt",
+      "category": "incorrect",
+      "title": "Chroma $lte 5 translated as Qdrant range lt=5 (boundary off-by-one)",
+      "tags": [
+        "range",
+        "boundary"
+      ],
+      "expected": "different",
+      "provenance": "",
+      "adapter_input": null,
+      "source_engine": {
+        "name": "chroma",
+        "version": "1.5.9"
+      },
+      "destination_engine": {
+        "name": "qdrant",
+        "version": "1.21.0"
+      },
+      "source_filter": {
+        "score": {
+          "$lte": 5
+        }
+      },
+      "destination_filter": {
+        "must": [
+          {
+            "key": "score",
+            "range": {
+              "lt": 5
+            }
+          }
+        ]
+      },
+      "duration_s": 0.117,
+      "error": null,
+      "verdict": "different",
+      "status": "detected",
+      "candidates_tested": 10,
+      "source_eligible_count": 3,
+      "destination_eligible_count": 3,
+      "difference_count": 4,
+      "witnesses": [
+        {
+          "metadata": {
+            "score": 5
+          },
+          "engine_metadata": {
+            "score": 5
+          },
+          "padded_for_chroma_nonempty_rule": false,
+          "cost": [
+            1,
+            1,
+            0,
+            11,
+            "{\"score\":5}"
+          ],
+          "source_eligible": true,
+          "destination_eligible": false,
+          "isolated_source_eligible": true,
+          "isolated_destination_eligible": false,
+          "verified": true
+        },
+        {
+          "metadata": {
+            "score": 5.0
+          },
+          "engine_metadata": {
+            "score": 5.0
+          },
+          "padded_for_chroma_nonempty_rule": false,
+          "cost": [
+            1,
+            1,
+            0,
+            13,
+            "{\"score\":5.0}"
+          ],
+          "source_eligible": true,
+          "destination_eligible": false,
+          "isolated_source_eligible": true,
+          "isolated_destination_eligible": false,
+          "verified": true
+        },
+        {
+          "metadata": {
+            "score": [
+              4
+            ]
+          },
+          "engine_metadata": {
+            "score": [
+              4
+            ]
+          },
+          "padded_for_chroma_nonempty_rule": false,
+          "cost": [
+            1,
+            1,
+            1,
+            13,
+            "{\"score\":[4]}"
+          ],
+          "source_eligible": false,
+          "destination_eligible": true,
+          "isolated_source_eligible": false,
+          "isolated_destination_eligible": true,
+          "verified": true
+        }
+      ],
+      "primary_witness": {
+        "metadata": {
+          "score": 5
+        },
+        "engine_metadata": {
+          "score": 5
+        },
+        "padded_for_chroma_nonempty_rule": false,
+        "cost": [
+          1,
+          1,
+          0,
+          11,
+          "{\"score\":5}"
+        ],
+        "source_eligible": true,
+        "destination_eligible": false,
+        "isolated_source_eligible": true,
+        "isolated_destination_eligible": false,
+        "verified": true
+      },
+      "highlights": [],
+      "reference_check": {
+        "checked": 10,
+        "chroma_agrees": true,
+        "qdrant_agrees": true,
+        "chroma_model_count": 3,
+        "qdrant_model_count": 3
+      }
+    },
+    {
+      "id": "inc-20-gt-as-gte",
+      "category": "incorrect",
+      "title": "Chroma $gt 5 translated as Qdrant range gte=5 (boundary off-by-one)",
+      "tags": [
+        "range",
+        "boundary"
+      ],
+      "expected": "different",
+      "provenance": "",
+      "adapter_input": null,
+      "source_engine": {
+        "name": "chroma",
+        "version": "1.5.9"
+      },
+      "destination_engine": {
+        "name": "qdrant",
+        "version": "1.21.0"
+      },
+      "source_filter": {
+        "score": {
+          "$gt": 5
+        }
+      },
+      "destination_filter": {
+        "must": [
+          {
+            "key": "score",
+            "range": {
+              "gte": 5
+            }
+          }
+        ]
+      },
+      "duration_s": 0.1276,
+      "error": null,
+      "verdict": "different",
+      "status": "detected",
+      "candidates_tested": 10,
+      "source_eligible_count": 1,
+      "destination_eligible_count": 7,
+      "difference_count": 6,
+      "witnesses": [
+        {
+          "metadata": {
+            "score": 5
+          },
+          "engine_metadata": {
+            "score": 5
+          },
+          "padded_for_chroma_nonempty_rule": false,
+          "cost": [
+            1,
+            1,
+            0,
+            11,
+            "{\"score\":5}"
+          ],
+          "source_eligible": false,
+          "destination_eligible": true,
+          "isolated_source_eligible": false,
+          "isolated_destination_eligible": true,
+          "verified": true
+        },
+        {
+          "metadata": {
+            "score": 5.0
+          },
+          "engine_metadata": {
+            "score": 5.0
+          },
+          "padded_for_chroma_nonempty_rule": false,
+          "cost": [
+            1,
+            1,
+            0,
+            13,
+            "{\"score\":5.0}"
+          ],
+          "source_eligible": false,
+          "destination_eligible": true,
+          "isolated_source_eligible": false,
+          "isolated_destination_eligible": true,
+          "verified": true
+        },
+        {
+          "metadata": {
+            "score": [
+              5
+            ]
+          },
+          "engine_metadata": {
+            "score": [
+              5
+            ]
+          },
+          "padded_for_chroma_nonempty_rule": false,
+          "cost": [
+            1,
+            1,
+            1,
+            13,
+            "{\"score\":[5]}"
+          ],
+          "source_eligible": false,
+          "destination_eligible": true,
+          "isolated_source_eligible": false,
+          "isolated_destination_eligible": true,
+          "verified": true
+        }
+      ],
+      "primary_witness": {
+        "metadata": {
+          "score": 5
+        },
+        "engine_metadata": {
+          "score": 5
+        },
+        "padded_for_chroma_nonempty_rule": false,
+        "cost": [
+          1,
+          1,
+          0,
+          11,
+          "{\"score\":5}"
+        ],
+        "source_eligible": false,
+        "destination_eligible": true,
+        "isolated_source_eligible": false,
+        "isolated_destination_eligible": true,
+        "verified": true
+      },
+      "highlights": [],
+      "reference_check": {
+        "checked": 10,
+        "chroma_agrees": true,
+        "qdrant_agrees": true,
+        "chroma_model_count": 1,
+        "qdrant_model_count": 7
+      }
+    },
+    {
+      "id": "inc-21-lt-as-lte",
+      "category": "incorrect",
+      "title": "Chroma $lt 5 translated as Qdrant range lte=5 (boundary off-by-one)",
+      "tags": [
+        "range",
+        "boundary"
+      ],
+      "expected": "different",
+      "provenance": "",
+      "adapter_input": null,
+      "source_engine": {
+        "name": "chroma",
+        "version": "1.5.9"
+      },
+      "destination_engine": {
+        "name": "qdrant",
+        "version": "1.21.0"
+      },
+      "source_filter": {
+        "score": {
+          "$lt": 5
+        }
+      },
+      "destination_filter": {
+        "must": [
+          {
+            "key": "score",
+            "range": {
+              "lte": 5
+            }
+          }
+        ]
+      },
+      "duration_s": 0.1209,
+      "error": null,
+      "verdict": "different",
+      "status": "detected",
+      "candidates_tested": 10,
+      "source_eligible_count": 1,
+      "destination_eligible_count": 7,
+      "difference_count": 6,
+      "witnesses": [
+        {
+          "metadata": {
+            "score": 5
+          },
+          "engine_metadata": {
+            "score": 5
+          },
+          "padded_for_chroma_nonempty_rule": false,
+          "cost": [
+            1,
+            1,
+            0,
+            11,
+            "{\"score\":5}"
+          ],
+          "source_eligible": false,
+          "destination_eligible": true,
+          "isolated_source_eligible": false,
+          "isolated_destination_eligible": true,
+          "verified": true
+        },
+        {
+          "metadata": {
+            "score": 5.0
+          },
+          "engine_metadata": {
+            "score": 5.0
+          },
+          "padded_for_chroma_nonempty_rule": false,
+          "cost": [
+            1,
+            1,
+            0,
+            13,
+            "{\"score\":5.0}"
+          ],
+          "source_eligible": false,
+          "destination_eligible": true,
+          "isolated_source_eligible": false,
+          "isolated_destination_eligible": true,
+          "verified": true
+        },
+        {
+          "metadata": {
+            "score": [
+              4
+            ]
+          },
+          "engine_metadata": {
+            "score": [
+              4
+            ]
+          },
+          "padded_for_chroma_nonempty_rule": false,
+          "cost": [
+            1,
+            1,
+            1,
+            13,
+            "{\"score\":[4]}"
+          ],
+          "source_eligible": false,
+          "destination_eligible": true,
+          "isolated_source_eligible": false,
+          "isolated_destination_eligible": true,
+          "verified": true
+        }
+      ],
+      "primary_witness": {
+        "metadata": {
+          "score": 5
+        },
+        "engine_metadata": {
+          "score": 5
+        },
+        "padded_for_chroma_nonempty_rule": false,
+        "cost": [
+          1,
+          1,
+          0,
+          11,
+          "{\"score\":5}"
+        ],
+        "source_eligible": false,
+        "destination_eligible": true,
+        "isolated_source_eligible": false,
+        "isolated_destination_eligible": true,
+        "verified": true
+      },
+      "highlights": [],
+      "reference_check": {
+        "checked": 10,
+        "chroma_agrees": true,
+        "qdrant_agrees": true,
+        "chroma_model_count": 1,
+        "qdrant_model_count": 7
+      }
+    },
+    {
+      "id": "inc-22-gt-as-not-lte-missing",
+      "category": "incorrect",
+      "title": "Chroma $gt 5 translated as must_not range lte=5 (includes missing fields)",
+      "tags": [
+        "range",
+        "missing"
+      ],
+      "expected": "different",
+      "provenance": "",
+      "adapter_input": null,
+      "source_engine": {
+        "name": "chroma",
+        "version": "1.5.9"
+      },
+      "destination_engine": {
+        "name": "qdrant",
+        "version": "1.21.0"
+      },
+      "source_filter": {
+        "score": {
+          "$gt": 5
+        }
+      },
+      "destination_filter": {
+        "must_not": [
+          {
+            "key": "score",
+            "range": {
+              "lte": 5
+            }
+          }
+        ]
+      },
+      "duration_s": 0.1223,
+      "error": null,
+      "verdict": "different",
+      "status": "detected",
+      "candidates_tested": 10,
+      "source_eligible_count": 1,
+      "destination_eligible_count": 3,
+      "difference_count": 2,
+      "witnesses": [
+        {
+          "metadata": {},
+          "engine_metadata": {
+            "__fw_pad": "1"
+          },
+          "padded_for_chroma_nonempty_rule": true,
+          "cost": [
+            0,
+            0,
+            0,
+            2,
+            "{}"
+          ],
+          "source_eligible": false,
+          "destination_eligible": true,
+          "isolated_source_eligible": false,
+          "isolated_destination_eligible": true,
+          "verified": true
+        },
+        {
+          "metadata": {
+            "score": [
+              6
+            ]
+          },
+          "engine_metadata": {
+            "score": [
+              6
+            ]
+          },
+          "padded_for_chroma_nonempty_rule": false,
+          "cost": [
+            1,
+            1,
+            1,
+            13,
+            "{\"score\":[6]}"
+          ],
+          "source_eligible": false,
+          "destination_eligible": true,
+          "isolated_source_eligible": false,
+          "isolated_destination_eligible": true,
+          "verified": true
+        }
+      ],
+      "primary_witness": {
+        "metadata": {},
+        "engine_metadata": {
+          "__fw_pad": "1"
+        },
+        "padded_for_chroma_nonempty_rule": true,
+        "cost": [
+          0,
+          0,
+          0,
+          2,
+          "{}"
+        ],
+        "source_eligible": false,
+        "destination_eligible": true,
+        "isolated_source_eligible": false,
+        "isolated_destination_eligible": true,
+        "verified": true
+      },
+      "highlights": [],
+      "reference_check": {
+        "checked": 10,
+        "chroma_agrees": true,
+        "qdrant_agrees": true,
+        "chroma_model_count": 1,
+        "qdrant_model_count": 3
+      }
+    },
+    {
+      "id": "inc-23-range-bounded-array",
+      "category": "incorrect",
+      "title": "Bounded Chroma range translated as Qdrant range (differs on arrays)",
+      "tags": [
+        "range",
+        "array",
+        "boundary"
+      ],
+      "expected": "different",
+      "provenance": "",
+      "adapter_input": null,
+      "source_engine": {
+        "name": "chroma",
+        "version": "1.5.9"
+      },
+      "destination_engine": {
+        "name": "qdrant",
+        "version": "1.21.0"
+      },
+      "source_filter": {
+        "$and": [
+          {
+            "score": {
+              "$gte": 2
+            }
+          },
+          {
+            "score": {
+              "$lte": 5
+            }
+          }
+        ]
+      },
+      "destination_filter": {
+        "must": [
+          {
+            "key": "score",
+            "range": {
+              "gte": 2,
+              "lte": 5
+            }
+          }
+        ]
+      },
+      "duration_s": 0.1221,
+      "error": null,
+      "verdict": "different",
+      "status": "detected",
+      "candidates_tested": 21,
+      "source_eligible_count": 6,
+      "destination_eligible_count": 16,
+      "difference_count": 10,
+      "witnesses": [
+        {
+          "metadata": {
+            "score": [
+              2
+            ]
+          },
+          "engine_metadata": {
+            "score": [
+              2
+            ]
+          },
+          "padded_for_chroma_nonempty_rule": false,
+          "cost": [
+            1,
+            1,
+            1,
+            13,
+            "{\"score\":[2]}"
+          ],
+          "source_eligible": false,
+          "destination_eligible": true,
+          "isolated_source_eligible": false,
+          "isolated_destination_eligible": true,
+          "verified": true
+        },
+        {
+          "metadata": {
+            "score": [
+              3
+            ]
+          },
+          "engine_metadata": {
+            "score": [
+              3
+            ]
+          },
+          "padded_for_chroma_nonempty_rule": false,
+          "cost": [
+            1,
+            1,
+            1,
+            13,
+            "{\"score\":[3]}"
+          ],
+          "source_eligible": false,
+          "destination_eligible": true,
+          "isolated_source_eligible": false,
+          "isolated_destination_eligible": true,
+          "verified": true
+        },
+        {
+          "metadata": {
+            "score": [
+              4
+            ]
+          },
+          "engine_metadata": {
+            "score": [
+              4
+            ]
+          },
+          "padded_for_chroma_nonempty_rule": false,
+          "cost": [
+            1,
+            1,
+            1,
+            13,
+            "{\"score\":[4]}"
+          ],
+          "source_eligible": false,
+          "destination_eligible": true,
+          "isolated_source_eligible": false,
+          "isolated_destination_eligible": true,
+          "verified": true
+        }
+      ],
+      "primary_witness": {
+        "metadata": {
+          "score": [
+            2
+          ]
+        },
+        "engine_metadata": {
+          "score": [
+            2
+          ]
+        },
+        "padded_for_chroma_nonempty_rule": false,
+        "cost": [
+          1,
+          1,
+          1,
+          13,
+          "{\"score\":[2]}"
+        ],
+        "source_eligible": false,
+        "destination_eligible": true,
+        "isolated_source_eligible": false,
+        "isolated_destination_eligible": true,
+        "verified": true
+      },
+      "highlights": [],
+      "reference_check": {
+        "checked": 21,
+        "chroma_agrees": true,
+        "qdrant_agrees": true,
+        "chroma_model_count": 6,
+        "qdrant_model_count": 16
+      }
+    },
+    {
+      "id": "inc-24-gt-threshold-shift",
+      "category": "incorrect",
+      "title": "Chroma $gt 5 translated as Qdrant range gt=6 (wrong threshold)",
+      "tags": [
+        "range",
+        "threshold"
+      ],
+      "expected": "different",
+      "provenance": "",
+      "adapter_input": null,
+      "source_engine": {
+        "name": "chroma",
+        "version": "1.5.9"
+      },
+      "destination_engine": {
+        "name": "qdrant",
+        "version": "1.21.0"
+      },
+      "source_filter": {
+        "score": {
+          "$gt": 5
+        }
+      },
+      "destination_filter": {
+        "must": [
+          {
+            "key": "score",
+            "range": {
+              "gt": 6
+            }
+          }
+        ]
+      },
+      "duration_s": 0.1264,
+      "error": null,
+      "verdict": "different",
+      "status": "detected",
+      "candidates_tested": 15,
+      "source_eligible_count": 3,
+      "destination_eligible_count": 3,
+      "difference_count": 4,
+      "witnesses": [
+        {
+          "metadata": {
+            "score": 6
+          },
+          "engine_metadata": {
+            "score": 6
+          },
+          "padded_for_chroma_nonempty_rule": false,
+          "cost": [
+            1,
+            1,
+            0,
+            11,
+            "{\"score\":6}"
+          ],
+          "source_eligible": true,
+          "destination_eligible": false,
+          "isolated_source_eligible": true,
+          "isolated_destination_eligible": false,
+          "verified": true
+        },
+        {
+          "metadata": {
+            "score": 6.0
+          },
+          "engine_metadata": {
+            "score": 6.0
+          },
+          "padded_for_chroma_nonempty_rule": false,
+          "cost": [
+            1,
+            1,
+            0,
+            13,
+            "{\"score\":6.0}"
+          ],
+          "source_eligible": true,
+          "destination_eligible": false,
+          "isolated_source_eligible": true,
+          "isolated_destination_eligible": false,
+          "verified": true
+        },
+        {
+          "metadata": {
+            "score": [
+              7
+            ]
+          },
+          "engine_metadata": {
+            "score": [
+              7
+            ]
+          },
+          "padded_for_chroma_nonempty_rule": false,
+          "cost": [
+            1,
+            1,
+            1,
+            13,
+            "{\"score\":[7]}"
+          ],
+          "source_eligible": false,
+          "destination_eligible": true,
+          "isolated_source_eligible": false,
+          "isolated_destination_eligible": true,
+          "verified": true
+        }
+      ],
+      "primary_witness": {
+        "metadata": {
+          "score": 6
+        },
+        "engine_metadata": {
+          "score": 6
+        },
+        "padded_for_chroma_nonempty_rule": false,
+        "cost": [
+          1,
+          1,
+          0,
+          11,
+          "{\"score\":6}"
+        ],
+        "source_eligible": true,
+        "destination_eligible": false,
+        "isolated_source_eligible": true,
+        "isolated_destination_eligible": false,
+        "verified": true
+      },
+      "highlights": [],
+      "reference_check": {
+        "checked": 15,
+        "chroma_agrees": true,
+        "qdrant_agrees": true,
+        "chroma_model_count": 3,
+        "qdrant_model_count": 3
+      }
+    },
+    {
+      "id": "inc-25-bool-and-as-or",
+      "category": "incorrect",
+      "title": "Boolean AND of equivalent atoms translated as Qdrant should (OR)",
+      "tags": [
+        "boolean",
+        "and-or"
+      ],
+      "expected": "different",
+      "provenance": "",
+      "adapter_input": null,
+      "source_engine": {
+        "name": "chroma",
+        "version": "1.5.9"
+      },
+      "destination_engine": {
+        "name": "qdrant",
+        "version": "1.21.0"
+      },
+      "source_filter": {
+        "$and": [
+          {
+            "$or": [
+              {
+                "color": {
+                  "$eq": "red"
+                }
+              },
+              {
+                "color": {
+                  "$contains": "red"
+                }
+              }
+            ]
+          },
+          {
+            "$or": [
+              {
+                "color": {
+                  "$eq": "blue"
+                }
+              },
+              {
+                "color": {
+                  "$contains": "blue"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "destination_filter": {
+        "should": [
+          {
+            "key": "color",
+            "match": {
+              "value": "red"
+            }
+          },
+          {
+            "key": "color",
+            "match": {
+              "value": "blue"
+            }
+          }
+        ]
+      },
+      "duration_s": 0.1273,
+      "error": null,
+      "verdict": "different",
+      "status": "detected",
+      "candidates_tested": 13,
+      "source_eligible_count": 2,
+      "destination_eligible_count": 10,
+      "difference_count": 8,
+      "witnesses": [
+        {
+          "metadata": {
+            "color": "red"
+          },
+          "engine_metadata": {
+            "color": "red"
+          },
+          "padded_for_chroma_nonempty_rule": false,
+          "cost": [
+            1,
+            1,
+            0,
+            15,
+            "{\"color\":\"red\"}"
+          ],
+          "source_eligible": false,
+          "destination_eligible": true,
+          "isolated_source_eligible": false,
+          "isolated_destination_eligible": true,
+          "verified": true
+        },
+        {
+          "metadata": {
+            "color": "blue"
+          },
+          "engine_metadata": {
+            "color": "blue"
+          },
+          "padded_for_chroma_nonempty_rule": false,
+          "cost": [
+            1,
+            1,
+            0,
+            16,
+            "{\"color\":\"blue\"}"
+          ],
+          "source_eligible": false,
+          "destination_eligible": true,
+          "isolated_source_eligible": false,
+          "isolated_destination_eligible": true,
+          "verified": true
+        },
+        {
+          "metadata": {
+            "color": [
+              "red"
+            ]
+          },
+          "engine_metadata": {
+            "color": [
+              "red"
+            ]
+          },
+          "padded_for_chroma_nonempty_rule": false,
+          "cost": [
+            1,
+            1,
+            1,
+            17,
+            "{\"color\":[\"red\"]}"
+          ],
+          "source_eligible": false,
+          "destination_eligible": true,
+          "isolated_source_eligible": false,
+          "isolated_destination_eligible": true,
+          "verified": true
+        }
+      ],
+      "primary_witness": {
+        "metadata": {
+          "color": "red"
+        },
+        "engine_metadata": {
+          "color": "red"
+        },
+        "padded_for_chroma_nonempty_rule": false,
+        "cost": [
+          1,
+          1,
+          0,
+          15,
+          "{\"color\":\"red\"}"
+        ],
+        "source_eligible": false,
+        "destination_eligible": true,
+        "isolated_source_eligible": false,
+        "isolated_destination_eligible": true,
+        "verified": true
+      },
+      "highlights": [],
+      "reference_check": {
+        "checked": 13,
+        "chroma_agrees": true,
+        "qdrant_agrees": true,
+        "chroma_model_count": 2,
+        "qdrant_model_count": 10
+      }
+    },
+    {
+      "id": "inc-26-bool-or-as-and",
+      "category": "incorrect",
+      "title": "Boolean OR of equivalent atoms translated as Qdrant must (AND)",
+      "tags": [
+        "boolean",
+        "and-or"
+      ],
+      "expected": "different",
+      "provenance": "",
+      "adapter_input": null,
+      "source_engine": {
+        "name": "chroma",
+        "version": "1.5.9"
+      },
+      "destination_engine": {
+        "name": "qdrant",
+        "version": "1.21.0"
+      },
+      "source_filter": {
+        "$or": [
+          {
+            "$or": [
+              {
+                "color": {
+                  "$eq": "red"
+                }
+              },
+              {
+                "color": {
+                  "$contains": "red"
+                }
+              }
+            ]
+          },
+          {
+            "$or": [
+              {
+                "color": {
+                  "$eq": "blue"
+                }
+              },
+              {
+                "color": {
+                  "$contains": "blue"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "destination_filter": {
+        "must": [
+          {
+            "key": "color",
+            "match": {
+              "value": "red"
+            }
+          },
+          {
+            "key": "color",
+            "match": {
+              "value": "blue"
+            }
+          }
+        ]
+      },
+      "duration_s": 0.1275,
+      "error": null,
+      "verdict": "different",
+      "status": "detected",
+      "candidates_tested": 13,
+      "source_eligible_count": 10,
+      "destination_eligible_count": 2,
+      "difference_count": 8,
+      "witnesses": [
+        {
+          "metadata": {
+            "color": "red"
+          },
+          "engine_metadata": {
+            "color": "red"
+          },
+          "padded_for_chroma_nonempty_rule": false,
+          "cost": [
+            1,
+            1,
+            0,
+            15,
+            "{\"color\":\"red\"}"
+          ],
+          "source_eligible": true,
+          "destination_eligible": false,
+          "isolated_source_eligible": true,
+          "isolated_destination_eligible": false,
+          "verified": true
+        },
+        {
+          "metadata": {
+            "color": "blue"
+          },
+          "engine_metadata": {
+            "color": "blue"
+          },
+          "padded_for_chroma_nonempty_rule": false,
+          "cost": [
+            1,
+            1,
+            0,
+            16,
+            "{\"color\":\"blue\"}"
+          ],
+          "source_eligible": true,
+          "destination_eligible": false,
+          "isolated_source_eligible": true,
+          "isolated_destination_eligible": false,
+          "verified": true
+        },
+        {
+          "metadata": {
+            "color": [
+              "red"
+            ]
+          },
+          "engine_metadata": {
+            "color": [
+              "red"
+            ]
+          },
+          "padded_for_chroma_nonempty_rule": false,
+          "cost": [
+            1,
+            1,
+            1,
+            17,
+            "{\"color\":[\"red\"]}"
+          ],
+          "source_eligible": true,
+          "destination_eligible": false,
+          "isolated_source_eligible": true,
+          "isolated_destination_eligible": false,
+          "verified": true
+        }
+      ],
+      "primary_witness": {
+        "metadata": {
+          "color": "red"
+        },
+        "engine_metadata": {
+          "color": "red"
+        },
+        "padded_for_chroma_nonempty_rule": false,
+        "cost": [
+          1,
+          1,
+          0,
+          15,
+          "{\"color\":\"red\"}"
+        ],
+        "source_eligible": true,
+        "destination_eligible": false,
+        "isolated_source_eligible": true,
+        "isolated_destination_eligible": false,
+        "verified": true
+      },
+      "highlights": [],
+      "reference_check": {
+        "checked": 13,
+        "chroma_agrees": true,
+        "qdrant_agrees": true,
+        "chroma_model_count": 10,
+        "qdrant_model_count": 2
+      }
+    },
+    {
+      "id": "inc-27-range-and-as-or",
+      "category": "incorrect",
+      "title": "Chroma range AND (2 < score < 5) translated as Qdrant should (OR)",
+      "tags": [
+        "boolean",
+        "range"
+      ],
+      "expected": "different",
+      "provenance": "",
+      "adapter_input": null,
+      "source_engine": {
+        "name": "chroma",
+        "version": "1.5.9"
+      },
+      "destination_engine": {
+        "name": "qdrant",
+        "version": "1.21.0"
+      },
+      "source_filter": {
+        "$and": [
+          {
+            "score": {
+              "$gt": 2
+            }
+          },
+          {
+            "score": {
+              "$lt": 5
+            }
+          }
+        ]
+      },
+      "destination_filter": {
+        "should": [
+          {
+            "key": "score",
+            "range": {
+              "gt": 2
+            }
+          },
+          {
+            "key": "score",
+            "range": {
+              "lt": 5
+            }
+          }
+        ]
+      },
+      "duration_s": 0.1395,
+      "error": null,
+      "verdict": "different",
+      "status": "detected",
+      "candidates_tested": 21,
+      "source_eligible_count": 2,
+      "destination_eligible_count": 20,
+      "difference_count": 18,
+      "witnesses": [
+        {
+          "metadata": {
+            "score": 1
+          },
+          "engine_metadata": {
+            "score": 1
+          },
+          "padded_for_chroma_nonempty_rule": false,
+          "cost": [
+            1,
+            1,
+            0,
+            11,
+            "{\"score\":1}"
+          ],
+          "source_eligible": false,
+          "destination_eligible": true,
+          "isolated_source_eligible": false,
+          "isolated_destination_eligible": true,
+          "verified": true
+        },
+        {
+          "metadata": {
+            "score": 2
+          },
+          "engine_metadata": {
+            "score": 2
+          },
+          "padded_for_chroma_nonempty_rule": false,
+          "cost": [
+            1,
+            1,
+            0,
+            11,
+            "{\"score\":2}"
+          ],
+          "source_eligible": false,
+          "destination_eligible": true,
+          "isolated_source_eligible": false,
+          "isolated_destination_eligible": true,
+          "verified": true
+        },
+        {
+          "metadata": {
+            "score": 5
+          },
+          "engine_metadata": {
+            "score": 5
+          },
+          "padded_for_chroma_nonempty_rule": false,
+          "cost": [
+            1,
+            1,
+            0,
+            11,
+            "{\"score\":5}"
+          ],
+          "source_eligible": false,
+          "destination_eligible": true,
+          "isolated_source_eligible": false,
+          "isolated_destination_eligible": true,
+          "verified": true
+        }
+      ],
+      "primary_witness": {
+        "metadata": {
+          "score": 1
+        },
+        "engine_metadata": {
+          "score": 1
+        },
+        "padded_for_chroma_nonempty_rule": false,
+        "cost": [
+          1,
+          1,
+          0,
+          11,
+          "{\"score\":1}"
+        ],
+        "source_eligible": false,
+        "destination_eligible": true,
+        "isolated_source_eligible": false,
+        "isolated_destination_eligible": true,
+        "verified": true
+      },
+      "highlights": [],
+      "reference_check": {
+        "checked": 21,
+        "chroma_agrees": true,
+        "qdrant_agrees": true,
+        "chroma_model_count": 2,
+        "qdrant_model_count": 20
+      }
+    },
+    {
+      "id": "inc-28-range-or-as-and",
+      "category": "incorrect",
+      "title": "Chroma range OR translated as Qdrant must (AND)",
+      "tags": [
+        "boolean",
+        "range"
+      ],
+      "expected": "different",
+      "provenance": "",
+      "adapter_input": null,
+      "source_engine": {
+        "name": "chroma",
+        "version": "1.5.9"
+      },
+      "destination_engine": {
+        "name": "qdrant",
+        "version": "1.21.0"
+      },
+      "source_filter": {
+        "$or": [
+          {
+            "score": {
+              "$lt": 2
+            }
+          },
+          {
+            "score": {
+              "$gt": 5
+            }
+          }
+        ]
+      },
+      "destination_filter": {
+        "must": [
+          {
+            "key": "score",
+            "range": {
+              "lt": 2
+            }
+          },
+          {
+            "key": "score",
+            "range": {
+              "gt": 5
+            }
+          }
+        ]
+      },
+      "duration_s": 0.1302,
+      "error": null,
+      "verdict": "different",
+      "status": "detected",
+      "candidates_tested": 21,
+      "source_eligible_count": 2,
+      "destination_eligible_count": 0,
+      "difference_count": 2,
+      "witnesses": [
+        {
+          "metadata": {
+            "score": 1
+          },
+          "engine_metadata": {
+            "score": 1
+          },
+          "padded_for_chroma_nonempty_rule": false,
+          "cost": [
+            1,
+            1,
+            0,
+            11,
+            "{\"score\":1}"
+          ],
+          "source_eligible": true,
+          "destination_eligible": false,
+          "isolated_source_eligible": true,
+          "isolated_destination_eligible": false,
+          "verified": true
+        },
+        {
+          "metadata": {
+            "score": 6
+          },
+          "engine_metadata": {
+            "score": 6
+          },
+          "padded_for_chroma_nonempty_rule": false,
+          "cost": [
+            1,
+            1,
+            0,
+            11,
+            "{\"score\":6}"
+          ],
+          "source_eligible": true,
+          "destination_eligible": false,
+          "isolated_source_eligible": true,
+          "isolated_destination_eligible": false,
+          "verified": true
+        }
+      ],
+      "primary_witness": {
+        "metadata": {
+          "score": 1
+        },
+        "engine_metadata": {
+          "score": 1
+        },
+        "padded_for_chroma_nonempty_rule": false,
+        "cost": [
+          1,
+          1,
+          0,
+          11,
+          "{\"score\":1}"
+        ],
+        "source_eligible": true,
+        "destination_eligible": false,
+        "isolated_source_eligible": true,
+        "isolated_destination_eligible": false,
+        "verified": true
+      },
+      "highlights": [],
+      "reference_check": {
+        "checked": 21,
+        "chroma_agrees": true,
+        "qdrant_agrees": true,
+        "chroma_model_count": 2,
+        "qdrant_model_count": 0
+      }
+    },
+    {
+      "id": "inc-29-multifield-dropped-condition",
+      "category": "incorrect",
+      "title": "Multi-field AND drops the second condition in Qdrant translation",
+      "tags": [
+        "boolean",
+        "multi-field",
+        "missing"
+      ],
+      "expected": "different",
+      "provenance": "",
+      "adapter_input": null,
+      "source_engine": {
+        "name": "chroma",
+        "version": "1.5.9"
+      },
+      "destination_engine": {
+        "name": "qdrant",
+        "version": "1.21.0"
+      },
+      "source_filter": {
+        "$and": [
+          {
+            "$or": [
+              {
+                "color": {
+                  "$eq": "red"
+                }
+              },
+              {
+                "color": {
+                  "$contains": "red"
+                }
+              }
+            ]
+          },
+          {
+            "$or": [
+              {
+                "product": {
+                  "$eq": "support"
+                }
+              },
+              {
+                "product": {
+                  "$contains": "support"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "destination_filter": {
+        "must": [
+          {
+            "key": "color",
+            "match": {
+              "value": "red"
+            }
+          }
+        ]
+      },
+      "duration_s": 0.1358,
+      "error": null,
+      "verdict": "different",
+      "status": "detected",
+      "candidates_tested": 49,
+      "source_eligible_count": 16,
+      "destination_eligible_count": 28,
+      "difference_count": 12,
+      "witnesses": [
+        {
+          "metadata": {
+            "color": "red"
+          },
+          "engine_metadata": {
+            "color": "red"
+          },
+          "padded_for_chroma_nonempty_rule": false,
+          "cost": [
+            1,
+            1,
+            0,
+            15,
+            "{\"color\":\"red\"}"
+          ],
+          "source_eligible": false,
+          "destination_eligible": true,
+          "isolated_source_eligible": false,
+          "isolated_destination_eligible": true,
+          "verified": true
+        },
+        {
+          "metadata": {
+            "color": [
+              "red"
+            ]
+          },
+          "engine_metadata": {
+            "color": [
+              "red"
+            ]
+          },
+          "padded_for_chroma_nonempty_rule": false,
+          "cost": [
+            1,
+            1,
+            1,
+            17,
+            "{\"color\":[\"red\"]}"
+          ],
+          "source_eligible": false,
+          "destination_eligible": true,
+          "isolated_source_eligible": false,
+          "isolated_destination_eligible": true,
+          "verified": true
+        },
+        {
+          "metadata": {
+            "color": [
+              "other",
+              "red"
+            ]
+          },
+          "engine_metadata": {
+            "color": [
+              "other",
+              "red"
+            ]
+          },
+          "padded_for_chroma_nonempty_rule": false,
+          "cost": [
+            1,
+            2,
+            1,
+            25,
+            "{\"color\":[\"other\",\"red\"]}"
+          ],
+          "source_eligible": false,
+          "destination_eligible": true,
+          "isolated_source_eligible": false,
+          "isolated_destination_eligible": true,
+          "verified": true
+        }
+      ],
+      "primary_witness": {
+        "metadata": {
+          "color": "red"
+        },
+        "engine_metadata": {
+          "color": "red"
+        },
+        "padded_for_chroma_nonempty_rule": false,
+        "cost": [
+          1,
+          1,
+          0,
+          15,
+          "{\"color\":\"red\"}"
+        ],
+        "source_eligible": false,
+        "destination_eligible": true,
+        "isolated_source_eligible": false,
+        "isolated_destination_eligible": true,
+        "verified": true
+      },
+      "highlights": [],
+      "reference_check": {
+        "checked": 49,
+        "chroma_agrees": true,
+        "qdrant_agrees": true,
+        "chroma_model_count": 16,
+        "qdrant_model_count": 28
+      }
+    },
+    {
+      "id": "inc-30-multifield-precedence",
+      "category": "incorrect",
+      "title": "A AND (Bx OR By) translated as (A AND Bx) OR By in Qdrant",
+      "tags": [
+        "boolean",
+        "multi-field",
+        "precedence"
+      ],
+      "expected": "different",
+      "provenance": "",
+      "adapter_input": null,
+      "source_engine": {
+        "name": "chroma",
+        "version": "1.5.9"
+      },
+      "destination_engine": {
+        "name": "qdrant",
+        "version": "1.21.0"
+      },
+      "source_filter": {
+        "$and": [
+          {
+            "$or": [
+              {
+                "a": {
+                  "$eq": "red"
+                }
+              },
+              {
+                "a": {
+                  "$contains": "red"
+                }
+              }
+            ]
+          },
+          {
+            "$or": [
+              {
+                "$or": [
+                  {
+                    "b": {
+                      "$eq": "x"
+                    }
+                  },
+                  {
+                    "b": {
+                      "$contains": "x"
+                    }
+                  }
+                ]
+              },
+              {
+                "$or": [
+                  {
+                    "b": {
+                      "$eq": "y"
+                    }
+                  },
+                  {
+                    "b": {
+                      "$contains": "y"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "destination_filter": {
+        "should": [
+          {
+            "must": [
+              {
+                "key": "a",
+                "match": {
+                  "value": "red"
+                }
+              },
+              {
+                "key": "b",
+                "match": {
+                  "value": "x"
+                }
+              }
+            ]
+          },
+          {
+            "key": "b",
+            "match": {
+              "value": "y"
+            }
+          }
+        ]
+      },
+      "duration_s": 0.1407,
+      "error": null,
+      "verdict": "different",
+      "status": "detected",
+      "candidates_tested": 61,
+      "source_eligible_count": 20,
+      "destination_eligible_count": 32,
+      "difference_count": 12,
+      "witnesses": [
+        {
+          "metadata": {
+            "b": "y"
+          },
+          "engine_metadata": {
+            "b": "y"
+          },
+          "padded_for_chroma_nonempty_rule": false,
+          "cost": [
+            1,
+            1,
+            0,
+            9,
+            "{\"b\":\"y\"}"
+          ],
+          "source_eligible": false,
+          "destination_eligible": true,
+          "isolated_source_eligible": false,
+          "isolated_destination_eligible": true,
+          "verified": true
+        },
+        {
+          "metadata": {
+            "b": [
+              "y"
+            ]
+          },
+          "engine_metadata": {
+            "b": [
+              "y"
+            ]
+          },
+          "padded_for_chroma_nonempty_rule": false,
+          "cost": [
+            1,
+            1,
+            1,
+            11,
+            "{\"b\":[\"y\"]}"
+          ],
+          "source_eligible": false,
+          "destination_eligible": true,
+          "isolated_source_eligible": false,
+          "isolated_destination_eligible": true,
+          "verified": true
+        },
+        {
+          "metadata": {
+            "b": [
+              "x",
+              "y"
+            ]
+          },
+          "engine_metadata": {
+            "b": [
+              "x",
+              "y"
+            ]
+          },
+          "padded_for_chroma_nonempty_rule": false,
+          "cost": [
+            1,
+            2,
+            1,
+            15,
+            "{\"b\":[\"x\",\"y\"]}"
+          ],
+          "source_eligible": false,
+          "destination_eligible": true,
+          "isolated_source_eligible": false,
+          "isolated_destination_eligible": true,
+          "verified": true
+        }
+      ],
+      "primary_witness": {
+        "metadata": {
+          "b": "y"
+        },
+        "engine_metadata": {
+          "b": "y"
+        },
+        "padded_for_chroma_nonempty_rule": false,
+        "cost": [
+          1,
+          1,
+          0,
+          9,
+          "{\"b\":\"y\"}"
+        ],
+        "source_eligible": false,
+        "destination_eligible": true,
+        "isolated_source_eligible": false,
+        "isolated_destination_eligible": true,
+        "verified": true
+      },
+      "highlights": [],
+      "reference_check": {
+        "checked": 61,
+        "chroma_agrees": true,
+        "qdrant_agrees": true,
+        "chroma_model_count": 20,
+        "qdrant_model_count": 32
+      }
+    },
+    {
+      "id": "ctl-01-eq-red-identity",
+      "category": "control",
+      "title": "Chroma $eq/$contains OR for 'red' equals Qdrant match.value",
+      "tags": [
+        "equality",
+        "array"
+      ],
+      "expected": "equivalent",
+      "provenance": "",
+      "adapter_input": null,
+      "source_engine": {
+        "name": "chroma",
+        "version": "1.5.9"
+      },
+      "destination_engine": {
+        "name": "qdrant",
+        "version": "1.21.0"
+      },
+      "source_filter": {
+        "$or": [
+          {
+            "color": {
+              "$eq": "red"
+            }
+          },
+          {
+            "color": {
+              "$contains": "red"
+            }
+          }
+        ]
+      },
+      "destination_filter": {
+        "must": [
+          {
+            "key": "color",
+            "match": {
+              "value": "red"
+            }
+          }
+        ]
+      },
+      "duration_s": 0.0676,
+      "error": null,
+      "verdict": "equivalent",
+      "status": "clean",
+      "candidates_tested": 7,
+      "source_eligible_count": 4,
+      "destination_eligible_count": 4,
+      "difference_count": 0,
+      "witnesses": [],
+      "primary_witness": null,
+      "highlights": [],
+      "reference_check": {
+        "checked": 7,
+        "chroma_agrees": true,
+        "qdrant_agrees": true,
+        "chroma_model_count": 4,
+        "qdrant_model_count": 4
+      }
+    },
+    {
+      "id": "ctl-02-eq-blue-identity",
+      "category": "control",
+      "title": "Chroma $eq/$contains OR for 'blue' equals Qdrant match.value",
+      "tags": [
+        "equality",
+        "array"
+      ],
+      "expected": "equivalent",
+      "provenance": "",
+      "adapter_input": null,
+      "source_engine": {
+        "name": "chroma",
+        "version": "1.5.9"
+      },
+      "destination_engine": {
+        "name": "qdrant",
+        "version": "1.21.0"
+      },
+      "source_filter": {
+        "$or": [
+          {
+            "color": {
+              "$eq": "blue"
+            }
+          },
+          {
+            "color": {
+              "$contains": "blue"
+            }
+          }
+        ]
+      },
+      "destination_filter": {
+        "must": [
+          {
+            "key": "color",
+            "match": {
+              "value": "blue"
+            }
+          }
+        ]
+      },
+      "duration_s": 0.0603,
+      "error": null,
+      "verdict": "equivalent",
+      "status": "clean",
+      "candidates_tested": 7,
+      "source_eligible_count": 4,
+      "destination_eligible_count": 4,
+      "difference_count": 0,
+      "witnesses": [],
+      "primary_witness": null,
+      "highlights": [],
+      "reference_check": {
+        "checked": 7,
+        "chroma_agrees": true,
+        "qdrant_agrees": true,
+        "chroma_model_count": 4,
+        "qdrant_model_count": 4
+      }
+    },
+    {
+      "id": "ctl-03-eq-green-identity",
+      "category": "control",
+      "title": "Chroma $eq/$contains OR for 'green' equals Qdrant match.value",
+      "tags": [
+        "equality",
+        "array"
+      ],
+      "expected": "equivalent",
+      "provenance": "",
+      "adapter_input": null,
+      "source_engine": {
+        "name": "chroma",
+        "version": "1.5.9"
+      },
+      "destination_engine": {
+        "name": "qdrant",
+        "version": "1.21.0"
+      },
+      "source_filter": {
+        "$or": [
+          {
+            "color": {
+              "$eq": "green"
+            }
+          },
+          {
+            "color": {
+              "$contains": "green"
+            }
+          }
+        ]
+      },
+      "destination_filter": {
+        "must": [
+          {
+            "key": "color",
+            "match": {
+              "value": "green"
+            }
+          }
+        ]
+      },
+      "duration_s": 0.0623,
+      "error": null,
+      "verdict": "equivalent",
+      "status": "clean",
+      "candidates_tested": 7,
+      "source_eligible_count": 4,
+      "destination_eligible_count": 4,
+      "difference_count": 0,
+      "witnesses": [],
+      "primary_witness": null,
+      "highlights": [],
+      "reference_check": {
+        "checked": 7,
+        "chroma_agrees": true,
+        "qdrant_agrees": true,
+        "chroma_model_count": 4,
+        "qdrant_model_count": 4
+      }
+    },
+    {
+      "id": "ctl-04-eq-atlas-identity",
+      "category": "control",
+      "title": "Chroma $eq/$contains OR for 'atlas' equals Qdrant match.value",
+      "tags": [
+        "equality",
+        "array"
+      ],
+      "expected": "equivalent",
+      "provenance": "",
+      "adapter_input": null,
+      "source_engine": {
+        "name": "chroma",
+        "version": "1.5.9"
+      },
+      "destination_engine": {
+        "name": "qdrant",
+        "version": "1.21.0"
+      },
+      "source_filter": {
+        "$or": [
+          {
+            "color": {
+              "$eq": "atlas"
+            }
+          },
+          {
+            "color": {
+              "$contains": "atlas"
+            }
+          }
+        ]
+      },
+      "destination_filter": {
+        "must": [
+          {
+            "key": "color",
+            "match": {
+              "value": "atlas"
+            }
+          }
+        ]
+      },
+      "duration_s": 0.0632,
+      "error": null,
+      "verdict": "equivalent",
+      "status": "clean",
+      "candidates_tested": 7,
+      "source_eligible_count": 4,
+      "destination_eligible_count": 4,
+      "difference_count": 0,
+      "witnesses": [],
+      "primary_witness": null,
+      "highlights": [],
+      "reference_check": {
+        "checked": 7,
+        "chroma_agrees": true,
+        "qdrant_agrees": true,
+        "chroma_model_count": 4,
+        "qdrant_model_count": 4
+      }
+    },
+    {
+      "id": "ctl-05-eq-backup-identity",
+      "category": "control",
+      "title": "Chroma $eq/$contains OR for 'backup' equals Qdrant match.value",
+      "tags": [
+        "equality",
+        "array"
+      ],
+      "expected": "equivalent",
+      "provenance": "",
+      "adapter_input": null,
+      "source_engine": {
+        "name": "chroma",
+        "version": "1.5.9"
+      },
+      "destination_engine": {
+        "name": "qdrant",
+        "version": "1.21.0"
+      },
+      "source_filter": {
+        "$or": [
+          {
+            "color": {
+              "$eq": "backup"
+            }
+          },
+          {
+            "color": {
+              "$contains": "backup"
+            }
+          }
+        ]
+      },
+      "destination_filter": {
+        "must": [
+          {
+            "key": "color",
+            "match": {
+              "value": "backup"
+            }
+          }
+        ]
+      },
+      "duration_s": 0.062,
+      "error": null,
+      "verdict": "equivalent",
+      "status": "clean",
+      "candidates_tested": 7,
+      "source_eligible_count": 4,
+      "destination_eligible_count": 4,
+      "difference_count": 0,
+      "witnesses": [],
+      "primary_witness": null,
+      "highlights": [],
+      "reference_check": {
+        "checked": 7,
+        "chroma_agrees": true,
+        "qdrant_agrees": true,
+        "chroma_model_count": 4,
+        "qdrant_model_count": 4
+      }
+    },
+    {
+      "id": "ctl-06-eq-auth-identity",
+      "category": "control",
+      "title": "Chroma $eq/$contains OR for 'AUTH4017' equals Qdrant match.value",
+      "tags": [
+        "equality",
+        "array"
+      ],
+      "expected": "equivalent",
+      "provenance": "",
+      "adapter_input": null,
+      "source_engine": {
+        "name": "chroma",
+        "version": "1.5.9"
+      },
+      "destination_engine": {
+        "name": "qdrant",
+        "version": "1.21.0"
+      },
+      "source_filter": {
+        "$or": [
+          {
+            "color": {
+              "$eq": "AUTH4017"
+            }
+          },
+          {
+            "color": {
+              "$contains": "AUTH4017"
+            }
+          }
+        ]
+      },
+      "destination_filter": {
+        "must": [
+          {
+            "key": "color",
+            "match": {
+              "value": "AUTH4017"
+            }
+          }
+        ]
+      },
+      "duration_s": 0.0623,
+      "error": null,
+      "verdict": "equivalent",
+      "status": "clean",
+      "candidates_tested": 7,
+      "source_eligible_count": 4,
+      "destination_eligible_count": 4,
+      "difference_count": 0,
+      "witnesses": [],
+      "primary_witness": null,
+      "highlights": [],
+      "reference_check": {
+        "checked": 7,
+        "chroma_agrees": true,
+        "qdrant_agrees": true,
+        "chroma_model_count": 4,
+        "qdrant_model_count": 4
+      }
+    },
+    {
+      "id": "ctl-07-eq-bool-true-identity",
+      "category": "control",
+      "title": "Chroma $eq/$contains OR for true equals Qdrant match.value true",
+      "tags": [
+        "equality",
+        "bool",
+        "array"
+      ],
+      "expected": "equivalent",
+      "provenance": "",
+      "adapter_input": null,
+      "source_engine": {
+        "name": "chroma",
+        "version": "1.5.9"
+      },
+      "destination_engine": {
+        "name": "qdrant",
+        "version": "1.21.0"
+      },
+      "source_filter": {
+        "$or": [
+          {
+            "flag": {
+              "$eq": true
+            }
+          },
+          {
+            "flag": {
+              "$contains": true
+            }
+          }
+        ]
+      },
+      "destination_filter": {
+        "must": [
+          {
+            "key": "flag",
+            "match": {
+              "value": true
+            }
+          }
+        ]
+      },
+      "duration_s": 0.0576,
+      "error": null,
+      "verdict": "equivalent",
+      "status": "clean",
+      "candidates_tested": 7,
+      "source_eligible_count": 4,
+      "destination_eligible_count": 4,
+      "difference_count": 0,
+      "witnesses": [],
+      "primary_witness": null,
+      "highlights": [],
+      "reference_check": {
+        "checked": 7,
+        "chroma_agrees": true,
+        "qdrant_agrees": true,
+        "chroma_model_count": 4,
+        "qdrant_model_count": 4
+      }
+    },
+    {
+      "id": "ctl-08-eq-bool-false-identity",
+      "category": "control",
+      "title": "Chroma $eq/$contains OR for false equals Qdrant match.value false",
+      "tags": [
+        "equality",
+        "bool",
+        "array"
+      ],
+      "expected": "equivalent",
+      "provenance": "",
+      "adapter_input": null,
+      "source_engine": {
+        "name": "chroma",
+        "version": "1.5.9"
+      },
+      "destination_engine": {
+        "name": "qdrant",
+        "version": "1.21.0"
+      },
+      "source_filter": {
+        "$or": [
+          {
+            "flag": {
+              "$eq": false
+            }
+          },
+          {
+            "flag": {
+              "$contains": false
+            }
+          }
+        ]
+      },
+      "destination_filter": {
+        "must": [
+          {
+            "key": "flag",
+            "match": {
+              "value": false
+            }
+          }
+        ]
+      },
+      "duration_s": 0.0651,
+      "error": null,
+      "verdict": "equivalent",
+      "status": "clean",
+      "candidates_tested": 7,
+      "source_eligible_count": 4,
+      "destination_eligible_count": 4,
+      "difference_count": 0,
+      "witnesses": [],
+      "primary_witness": null,
+      "highlights": [],
+      "reference_check": {
+        "checked": 7,
+        "chroma_agrees": true,
+        "qdrant_agrees": true,
+        "chroma_model_count": 4,
+        "qdrant_model_count": 4
+      }
+    },
+    {
+      "id": "ctl-09-eq-product-atlas-identity",
+      "category": "control",
+      "title": "Chroma $eq/$contains OR on product equals Qdrant match.value atlas",
+      "tags": [
+        "equality",
+        "array"
+      ],
+      "expected": "equivalent",
+      "provenance": "",
+      "adapter_input": null,
+      "source_engine": {
+        "name": "chroma",
+        "version": "1.5.9"
+      },
+      "destination_engine": {
+        "name": "qdrant",
+        "version": "1.21.0"
+      },
+      "source_filter": {
+        "$or": [
+          {
+            "product": {
+              "$eq": "atlas"
+            }
+          },
+          {
+            "product": {
+              "$contains": "atlas"
+            }
+          }
+        ]
+      },
+      "destination_filter": {
+        "must": [
+          {
+            "key": "product",
+            "match": {
+              "value": "atlas"
+            }
+          }
+        ]
+      },
+      "duration_s": 0.0601,
+      "error": null,
+      "verdict": "equivalent",
+      "status": "clean",
+      "candidates_tested": 7,
+      "source_eligible_count": 4,
+      "destination_eligible_count": 4,
+      "difference_count": 0,
+      "witnesses": [],
+      "primary_witness": null,
+      "highlights": [],
+      "reference_check": {
+        "checked": 7,
+        "chroma_agrees": true,
+        "qdrant_agrees": true,
+        "chroma_model_count": 4,
+        "qdrant_model_count": 4
+      }
+    },
+    {
+      "id": "ctl-10-ne-red-identity",
+      "category": "control",
+      "title": "Chroma $ne AND $not_contains complement for 'red' equals must_not match.value",
+      "tags": [
+        "negation",
+        "missing",
+        "array"
+      ],
+      "expected": "equivalent",
+      "provenance": "",
+      "adapter_input": null,
+      "source_engine": {
+        "name": "chroma",
+        "version": "1.5.9"
+      },
+      "destination_engine": {
+        "name": "qdrant",
+        "version": "1.21.0"
+      },
+      "source_filter": {
+        "$and": [
+          {
+            "color": {
+              "$ne": "red"
+            }
+          },
+          {
+            "color": {
+              "$not_contains": "red"
+            }
+          }
+        ]
+      },
+      "destination_filter": {
+        "must_not": [
+          {
+            "key": "color",
+            "match": {
+              "value": "red"
+            }
+          }
+        ]
+      },
+      "duration_s": 0.0651,
+      "error": null,
+      "verdict": "equivalent",
+      "status": "clean",
+      "candidates_tested": 7,
+      "source_eligible_count": 3,
+      "destination_eligible_count": 3,
+      "difference_count": 0,
+      "witnesses": [],
+      "primary_witness": null,
+      "highlights": [],
+      "reference_check": {
+        "checked": 7,
+        "chroma_agrees": true,
+        "qdrant_agrees": true,
+        "chroma_model_count": 3,
+        "qdrant_model_count": 3
+      }
+    },
+    {
+      "id": "ctl-11-ne-blue-identity",
+      "category": "control",
+      "title": "Chroma $ne AND $not_contains complement for 'blue' equals must_not match.value",
+      "tags": [
+        "negation",
+        "missing",
+        "array"
+      ],
+      "expected": "equivalent",
+      "provenance": "",
+      "adapter_input": null,
+      "source_engine": {
+        "name": "chroma",
+        "version": "1.5.9"
+      },
+      "destination_engine": {
+        "name": "qdrant",
+        "version": "1.21.0"
+      },
+      "source_filter": {
+        "$and": [
+          {
+            "color": {
+              "$ne": "blue"
+            }
+          },
+          {
+            "color": {
+              "$not_contains": "blue"
+            }
+          }
+        ]
+      },
+      "destination_filter": {
+        "must_not": [
+          {
+            "key": "color",
+            "match": {
+              "value": "blue"
+            }
+          }
+        ]
+      },
+      "duration_s": 0.0592,
+      "error": null,
+      "verdict": "equivalent",
+      "status": "clean",
+      "candidates_tested": 7,
+      "source_eligible_count": 3,
+      "destination_eligible_count": 3,
+      "difference_count": 0,
+      "witnesses": [],
+      "primary_witness": null,
+      "highlights": [],
+      "reference_check": {
+        "checked": 7,
+        "chroma_agrees": true,
+        "qdrant_agrees": true,
+        "chroma_model_count": 3,
+        "qdrant_model_count": 3
+      }
+    },
+    {
+      "id": "ctl-12-ne-green-identity",
+      "category": "control",
+      "title": "Chroma $ne AND $not_contains complement for 'green' equals must_not match.value",
+      "tags": [
+        "negation",
+        "missing",
+        "array"
+      ],
+      "expected": "equivalent",
+      "provenance": "",
+      "adapter_input": null,
+      "source_engine": {
+        "name": "chroma",
+        "version": "1.5.9"
+      },
+      "destination_engine": {
+        "name": "qdrant",
+        "version": "1.21.0"
+      },
+      "source_filter": {
+        "$and": [
+          {
+            "color": {
+              "$ne": "green"
+            }
+          },
+          {
+            "color": {
+              "$not_contains": "green"
+            }
+          }
+        ]
+      },
+      "destination_filter": {
+        "must_not": [
+          {
+            "key": "color",
+            "match": {
+              "value": "green"
+            }
+          }
+        ]
+      },
+      "duration_s": 0.0635,
+      "error": null,
+      "verdict": "equivalent",
+      "status": "clean",
+      "candidates_tested": 7,
+      "source_eligible_count": 3,
+      "destination_eligible_count": 3,
+      "difference_count": 0,
+      "witnesses": [],
+      "primary_witness": null,
+      "highlights": [],
+      "reference_check": {
+        "checked": 7,
+        "chroma_agrees": true,
+        "qdrant_agrees": true,
+        "chroma_model_count": 3,
+        "qdrant_model_count": 3
+      }
+    },
+    {
+      "id": "ctl-13-ne-atlas-identity",
+      "category": "control",
+      "title": "Chroma $ne AND $not_contains complement for 'atlas' equals must_not match.value",
+      "tags": [
+        "negation",
+        "missing",
+        "array"
+      ],
+      "expected": "equivalent",
+      "provenance": "",
+      "adapter_input": null,
+      "source_engine": {
+        "name": "chroma",
+        "version": "1.5.9"
+      },
+      "destination_engine": {
+        "name": "qdrant",
+        "version": "1.21.0"
+      },
+      "source_filter": {
+        "$and": [
+          {
+            "color": {
+              "$ne": "atlas"
+            }
+          },
+          {
+            "color": {
+              "$not_contains": "atlas"
+            }
+          }
+        ]
+      },
+      "destination_filter": {
+        "must_not": [
+          {
+            "key": "color",
+            "match": {
+              "value": "atlas"
+            }
+          }
+        ]
+      },
+      "duration_s": 0.077,
+      "error": null,
+      "verdict": "equivalent",
+      "status": "clean",
+      "candidates_tested": 7,
+      "source_eligible_count": 3,
+      "destination_eligible_count": 3,
+      "difference_count": 0,
+      "witnesses": [],
+      "primary_witness": null,
+      "highlights": [],
+      "reference_check": {
+        "checked": 7,
+        "chroma_agrees": true,
+        "qdrant_agrees": true,
+        "chroma_model_count": 3,
+        "qdrant_model_count": 3
+      }
+    },
+    {
+      "id": "ctl-14-ne-backup-identity",
+      "category": "control",
+      "title": "Chroma $ne AND $not_contains complement for 'backup' equals must_not match.value",
+      "tags": [
+        "negation",
+        "missing",
+        "array"
+      ],
+      "expected": "equivalent",
+      "provenance": "",
+      "adapter_input": null,
+      "source_engine": {
+        "name": "chroma",
+        "version": "1.5.9"
+      },
+      "destination_engine": {
+        "name": "qdrant",
+        "version": "1.21.0"
+      },
+      "source_filter": {
+        "$and": [
+          {
+            "color": {
+              "$ne": "backup"
+            }
+          },
+          {
+            "color": {
+              "$not_contains": "backup"
+            }
+          }
+        ]
+      },
+      "destination_filter": {
+        "must_not": [
+          {
+            "key": "color",
+            "match": {
+              "value": "backup"
+            }
+          }
+        ]
+      },
+      "duration_s": 0.0676,
+      "error": null,
+      "verdict": "equivalent",
+      "status": "clean",
+      "candidates_tested": 7,
+      "source_eligible_count": 3,
+      "destination_eligible_count": 3,
+      "difference_count": 0,
+      "witnesses": [],
+      "primary_witness": null,
+      "highlights": [],
+      "reference_check": {
+        "checked": 7,
+        "chroma_agrees": true,
+        "qdrant_agrees": true,
+        "chroma_model_count": 3,
+        "qdrant_model_count": 3
+      }
+    },
+    {
+      "id": "ctl-15-ne-bool-true-identity",
+      "category": "control",
+      "title": "Chroma complement for true equals must_not match.value true",
+      "tags": [
+        "negation",
+        "bool",
+        "missing",
+        "array"
+      ],
+      "expected": "equivalent",
+      "provenance": "",
+      "adapter_input": null,
+      "source_engine": {
+        "name": "chroma",
+        "version": "1.5.9"
+      },
+      "destination_engine": {
+        "name": "qdrant",
+        "version": "1.21.0"
+      },
+      "source_filter": {
+        "$and": [
+          {
+            "flag": {
+              "$ne": true
+            }
+          },
+          {
+            "flag": {
+              "$not_contains": true
+            }
+          }
+        ]
+      },
+      "destination_filter": {
+        "must_not": [
+          {
+            "key": "flag",
+            "match": {
+              "value": true
+            }
+          }
+        ]
+      },
+      "duration_s": 0.0585,
+      "error": null,
+      "verdict": "equivalent",
+      "status": "clean",
+      "candidates_tested": 7,
+      "source_eligible_count": 3,
+      "destination_eligible_count": 3,
+      "difference_count": 0,
+      "witnesses": [],
+      "primary_witness": null,
+      "highlights": [],
+      "reference_check": {
+        "checked": 7,
+        "chroma_agrees": true,
+        "qdrant_agrees": true,
+        "chroma_model_count": 3,
+        "qdrant_model_count": 3
+      }
+    },
+    {
+      "id": "ctl-16-or-red-blue-should",
+      "category": "control",
+      "title": "OR identity red/blue via Qdrant should",
+      "tags": [
+        "boolean",
+        "or",
+        "array"
+      ],
+      "expected": "equivalent",
+      "provenance": "",
+      "adapter_input": null,
+      "source_engine": {
+        "name": "chroma",
+        "version": "1.5.9"
+      },
+      "destination_engine": {
+        "name": "qdrant",
+        "version": "1.21.0"
+      },
+      "source_filter": {
+        "$or": [
+          {
+            "$or": [
+              {
+                "color": {
+                  "$eq": "red"
+                }
+              },
+              {
+                "color": {
+                  "$contains": "red"
+                }
+              }
+            ]
+          },
+          {
+            "$or": [
+              {
+                "color": {
+                  "$eq": "blue"
+                }
+              },
+              {
+                "color": {
+                  "$contains": "blue"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "destination_filter": {
+        "should": [
+          {
+            "key": "color",
+            "match": {
+              "value": "red"
+            }
+          },
+          {
+            "key": "color",
+            "match": {
+              "value": "blue"
+            }
+          }
+        ]
+      },
+      "duration_s": 0.06,
+      "error": null,
+      "verdict": "equivalent",
+      "status": "clean",
+      "candidates_tested": 13,
+      "source_eligible_count": 10,
+      "destination_eligible_count": 10,
+      "difference_count": 0,
+      "witnesses": [],
+      "primary_witness": null,
+      "highlights": [],
+      "reference_check": {
+        "checked": 13,
+        "chroma_agrees": true,
+        "qdrant_agrees": true,
+        "chroma_model_count": 10,
+        "qdrant_model_count": 10
+      }
+    },
+    {
+      "id": "ctl-17-or-green-atlas-should",
+      "category": "control",
+      "title": "OR identity green/atlas via Qdrant should",
+      "tags": [
+        "boolean",
+        "or",
+        "array"
+      ],
+      "expected": "equivalent",
+      "provenance": "",
+      "adapter_input": null,
+      "source_engine": {
+        "name": "chroma",
+        "version": "1.5.9"
+      },
+      "destination_engine": {
+        "name": "qdrant",
+        "version": "1.21.0"
+      },
+      "source_filter": {
+        "$or": [
+          {
+            "$or": [
+              {
+                "color": {
+                  "$eq": "green"
+                }
+              },
+              {
+                "color": {
+                  "$contains": "green"
+                }
+              }
+            ]
+          },
+          {
+            "$or": [
+              {
+                "color": {
+                  "$eq": "atlas"
+                }
+              },
+              {
+                "color": {
+                  "$contains": "atlas"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "destination_filter": {
+        "should": [
+          {
+            "key": "color",
+            "match": {
+              "value": "green"
+            }
+          },
+          {
+            "key": "color",
+            "match": {
+              "value": "atlas"
+            }
+          }
+        ]
+      },
+      "duration_s": 0.0585,
+      "error": null,
+      "verdict": "equivalent",
+      "status": "clean",
+      "candidates_tested": 13,
+      "source_eligible_count": 10,
+      "destination_eligible_count": 10,
+      "difference_count": 0,
+      "witnesses": [],
+      "primary_witness": null,
+      "highlights": [],
+      "reference_check": {
+        "checked": 13,
+        "chroma_agrees": true,
+        "qdrant_agrees": true,
+        "chroma_model_count": 10,
+        "qdrant_model_count": 10
+      }
+    },
+    {
+      "id": "ctl-18-or-bool-should",
+      "category": "control",
+      "title": "OR identity true/false via Qdrant should",
+      "tags": [
+        "boolean",
+        "or",
+        "array"
+      ],
+      "expected": "equivalent",
+      "provenance": "",
+      "adapter_input": null,
+      "source_engine": {
+        "name": "chroma",
+        "version": "1.5.9"
+      },
+      "destination_engine": {
+        "name": "qdrant",
+        "version": "1.21.0"
+      },
+      "source_filter": {
+        "$or": [
+          {
+            "$or": [
+              {
+                "flag": {
+                  "$eq": true
+                }
+              },
+              {
+                "flag": {
+                  "$contains": true
+                }
+              }
+            ]
+          },
+          {
+            "$or": [
+              {
+                "flag": {
+                  "$eq": false
+                }
+              },
+              {
+                "flag": {
+                  "$contains": false
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "destination_filter": {
+        "should": [
+          {
+            "key": "flag",
+            "match": {
+              "value": true
+            }
+          },
+          {
+            "key": "flag",
+            "match": {
+              "value": false
+            }
+          }
+        ]
+      },
+      "duration_s": 0.0573,
+      "error": null,
+      "verdict": "equivalent",
+      "status": "clean",
+      "candidates_tested": 7,
+      "source_eligible_count": 6,
+      "destination_eligible_count": 6,
+      "difference_count": 0,
+      "witnesses": [],
+      "primary_witness": null,
+      "highlights": [],
+      "reference_check": {
+        "checked": 7,
+        "chroma_agrees": true,
+        "qdrant_agrees": true,
+        "chroma_model_count": 6,
+        "qdrant_model_count": 6
+      }
+    },
+    {
+      "id": "ctl-19-or-red-blue-any",
+      "category": "control",
+      "title": "OR identity ['red', 'blue'] via Qdrant match.any",
+      "tags": [
+        "boolean",
+        "or",
+        "array"
+      ],
+      "expected": "equivalent",
+      "provenance": "",
+      "adapter_input": null,
+      "source_engine": {
+        "name": "chroma",
+        "version": "1.5.9"
+      },
+      "destination_engine": {
+        "name": "qdrant",
+        "version": "1.21.0"
+      },
+      "source_filter": {
+        "$or": [
+          {
+            "$or": [
+              {
+                "color": {
+                  "$eq": "red"
+                }
+              },
+              {
+                "color": {
+                  "$contains": "red"
+                }
+              }
+            ]
+          },
+          {
+            "$or": [
+              {
+                "color": {
+                  "$eq": "blue"
+                }
+              },
+              {
+                "color": {
+                  "$contains": "blue"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "destination_filter": {
+        "must": [
+          {
+            "key": "color",
+            "match": {
+              "any": [
+                "red",
+                "blue"
+              ]
+            }
+          }
+        ]
+      },
+      "duration_s": 0.0579,
+      "error": null,
+      "verdict": "equivalent",
+      "status": "clean",
+      "candidates_tested": 13,
+      "source_eligible_count": 10,
+      "destination_eligible_count": 10,
+      "difference_count": 0,
+      "witnesses": [],
+      "primary_witness": null,
+      "highlights": [],
+      "reference_check": {
+        "checked": 13,
+        "chroma_agrees": true,
+        "qdrant_agrees": true,
+        "chroma_model_count": 10,
+        "qdrant_model_count": 10
+      }
+    },
+    {
+      "id": "ctl-20-or-backup-support-any",
+      "category": "control",
+      "title": "OR identity ['backup', 'support'] via Qdrant match.any",
+      "tags": [
+        "boolean",
+        "or",
+        "array"
+      ],
+      "expected": "equivalent",
+      "provenance": "",
+      "adapter_input": null,
+      "source_engine": {
+        "name": "chroma",
+        "version": "1.5.9"
+      },
+      "destination_engine": {
+        "name": "qdrant",
+        "version": "1.21.0"
+      },
+      "source_filter": {
+        "$or": [
+          {
+            "$or": [
+              {
+                "color": {
+                  "$eq": "backup"
+                }
+              },
+              {
+                "color": {
+                  "$contains": "backup"
+                }
+              }
+            ]
+          },
+          {
+            "$or": [
+              {
+                "color": {
+                  "$eq": "support"
+                }
+              },
+              {
+                "color": {
+                  "$contains": "support"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "destination_filter": {
+        "must": [
+          {
+            "key": "color",
+            "match": {
+              "any": [
+                "backup",
+                "support"
+              ]
+            }
+          }
+        ]
+      },
+      "duration_s": 0.0666,
+      "error": null,
+      "verdict": "equivalent",
+      "status": "clean",
+      "candidates_tested": 13,
+      "source_eligible_count": 10,
+      "destination_eligible_count": 10,
+      "difference_count": 0,
+      "witnesses": [],
+      "primary_witness": null,
+      "highlights": [],
+      "reference_check": {
+        "checked": 13,
+        "chroma_agrees": true,
+        "qdrant_agrees": true,
+        "chroma_model_count": 10,
+        "qdrant_model_count": 10
+      }
+    },
+    {
+      "id": "ctl-21-nor-red-blue",
+      "category": "control",
+      "title": "Complement of OR for ['red', 'blue'] equals must_not match.any",
+      "tags": [
+        "boolean",
+        "negation",
+        "missing",
+        "array"
+      ],
+      "expected": "equivalent",
+      "provenance": "",
+      "adapter_input": null,
+      "source_engine": {
+        "name": "chroma",
+        "version": "1.5.9"
+      },
+      "destination_engine": {
+        "name": "qdrant",
+        "version": "1.21.0"
+      },
+      "source_filter": {
+        "$and": [
+          {
+            "$and": [
+              {
+                "color": {
+                  "$ne": "red"
+                }
+              },
+              {
+                "color": {
+                  "$not_contains": "red"
+                }
+              }
+            ]
+          },
+          {
+            "$and": [
+              {
+                "color": {
+                  "$ne": "blue"
+                }
+              },
+              {
+                "color": {
+                  "$not_contains": "blue"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "destination_filter": {
+        "must_not": [
+          {
+            "key": "color",
+            "match": {
+              "any": [
+                "red",
+                "blue"
+              ]
+            }
+          }
+        ]
+      },
+      "duration_s": 0.0638,
+      "error": null,
+      "verdict": "equivalent",
+      "status": "clean",
+      "candidates_tested": 13,
+      "source_eligible_count": 3,
+      "destination_eligible_count": 3,
+      "difference_count": 0,
+      "witnesses": [],
+      "primary_witness": null,
+      "highlights": [],
+      "reference_check": {
+        "checked": 13,
+        "chroma_agrees": true,
+        "qdrant_agrees": true,
+        "chroma_model_count": 3,
+        "qdrant_model_count": 3
+      }
+    },
+    {
+      "id": "ctl-22-nor-green-atlas",
+      "category": "control",
+      "title": "Complement of OR for ['green', 'atlas'] equals must_not match.any",
+      "tags": [
+        "boolean",
+        "negation",
+        "missing",
+        "array"
+      ],
+      "expected": "equivalent",
+      "provenance": "",
+      "adapter_input": null,
+      "source_engine": {
+        "name": "chroma",
+        "version": "1.5.9"
+      },
+      "destination_engine": {
+        "name": "qdrant",
+        "version": "1.21.0"
+      },
+      "source_filter": {
+        "$and": [
+          {
+            "$and": [
+              {
+                "color": {
+                  "$ne": "green"
+                }
+              },
+              {
+                "color": {
+                  "$not_contains": "green"
+                }
+              }
+            ]
+          },
+          {
+            "$and": [
+              {
+                "color": {
+                  "$ne": "atlas"
+                }
+              },
+              {
+                "color": {
+                  "$not_contains": "atlas"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "destination_filter": {
+        "must_not": [
+          {
+            "key": "color",
+            "match": {
+              "any": [
+                "green",
+                "atlas"
+              ]
+            }
+          }
+        ]
+      },
+      "duration_s": 0.0621,
+      "error": null,
+      "verdict": "equivalent",
+      "status": "clean",
+      "candidates_tested": 13,
+      "source_eligible_count": 3,
+      "destination_eligible_count": 3,
+      "difference_count": 0,
+      "witnesses": [],
+      "primary_witness": null,
+      "highlights": [],
+      "reference_check": {
+        "checked": 13,
+        "chroma_agrees": true,
+        "qdrant_agrees": true,
+        "chroma_model_count": 3,
+        "qdrant_model_count": 3
+      }
+    },
+    {
+      "id": "ctl-23-nor-red-green",
+      "category": "control",
+      "title": "Complement of OR for ['red', 'green'] equals must_not match.any",
+      "tags": [
+        "boolean",
+        "negation",
+        "missing",
+        "array"
+      ],
+      "expected": "equivalent",
+      "provenance": "",
+      "adapter_input": null,
+      "source_engine": {
+        "name": "chroma",
+        "version": "1.5.9"
+      },
+      "destination_engine": {
+        "name": "qdrant",
+        "version": "1.21.0"
+      },
+      "source_filter": {
+        "$and": [
+          {
+            "$and": [
+              {
+                "color": {
+                  "$ne": "red"
+                }
+              },
+              {
+                "color": {
+                  "$not_contains": "red"
+                }
+              }
+            ]
+          },
+          {
+            "$and": [
+              {
+                "color": {
+                  "$ne": "green"
+                }
+              },
+              {
+                "color": {
+                  "$not_contains": "green"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "destination_filter": {
+        "must_not": [
+          {
+            "key": "color",
+            "match": {
+              "any": [
+                "red",
+                "green"
+              ]
+            }
+          }
+        ]
+      },
+      "duration_s": 0.0594,
+      "error": null,
+      "verdict": "equivalent",
+      "status": "clean",
+      "candidates_tested": 13,
+      "source_eligible_count": 3,
+      "destination_eligible_count": 3,
+      "difference_count": 0,
+      "witnesses": [],
+      "primary_witness": null,
+      "highlights": [],
+      "reference_check": {
+        "checked": 13,
+        "chroma_agrees": true,
+        "qdrant_agrees": true,
+        "chroma_model_count": 3,
+        "qdrant_model_count": 3
+      }
+    },
+    {
+      "id": "ctl-24-double-neg-red-identity",
+      "category": "control",
+      "title": "Qdrant double must_not match.value red equals Chroma identity",
+      "tags": [
+        "negation",
+        "nested",
+        "array"
+      ],
+      "expected": "equivalent",
+      "provenance": "",
+      "adapter_input": null,
+      "source_engine": {
+        "name": "chroma",
+        "version": "1.5.9"
+      },
+      "destination_engine": {
+        "name": "qdrant",
+        "version": "1.21.0"
+      },
+      "source_filter": {
+        "$or": [
+          {
+            "color": {
+              "$eq": "red"
+            }
+          },
+          {
+            "color": {
+              "$contains": "red"
+            }
+          }
+        ]
+      },
+      "destination_filter": {
+        "must_not": [
+          {
+            "must_not": [
+              {
+                "key": "color",
+                "match": {
+                  "value": "red"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "duration_s": 0.0583,
+      "error": null,
+      "verdict": "equivalent",
+      "status": "clean",
+      "candidates_tested": 7,
+      "source_eligible_count": 4,
+      "destination_eligible_count": 4,
+      "difference_count": 0,
+      "witnesses": [],
+      "primary_witness": null,
+      "highlights": [],
+      "reference_check": {
+        "checked": 7,
+        "chroma_agrees": true,
+        "qdrant_agrees": true,
+        "chroma_model_count": 4,
+        "qdrant_model_count": 4
+      }
+    },
+    {
+      "id": "ctl-25-double-neg-blue-identity",
+      "category": "control",
+      "title": "Qdrant double must_not match.value blue equals Chroma identity",
+      "tags": [
+        "negation",
+        "nested",
+        "array"
+      ],
+      "expected": "equivalent",
+      "provenance": "",
+      "adapter_input": null,
+      "source_engine": {
+        "name": "chroma",
+        "version": "1.5.9"
+      },
+      "destination_engine": {
+        "name": "qdrant",
+        "version": "1.21.0"
+      },
+      "source_filter": {
+        "$or": [
+          {
+            "color": {
+              "$eq": "blue"
+            }
+          },
+          {
+            "color": {
+              "$contains": "blue"
+            }
+          }
+        ]
+      },
+      "destination_filter": {
+        "must_not": [
+          {
+            "must_not": [
+              {
+                "key": "color",
+                "match": {
+                  "value": "blue"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "duration_s": 0.0641,
+      "error": null,
+      "verdict": "equivalent",
+      "status": "clean",
+      "candidates_tested": 7,
+      "source_eligible_count": 4,
+      "destination_eligible_count": 4,
+      "difference_count": 0,
+      "witnesses": [],
+      "primary_witness": null,
+      "highlights": [],
+      "reference_check": {
+        "checked": 7,
+        "chroma_agrees": true,
+        "qdrant_agrees": true,
+        "chroma_model_count": 4,
+        "qdrant_model_count": 4
+      }
+    },
+    {
+      "id": "ctl-26-nested-must-blue-identity",
+      "category": "control",
+      "title": "Nested Qdrant must filter equals Chroma identity blue",
+      "tags": [
+        "nested",
+        "array"
+      ],
+      "expected": "equivalent",
+      "provenance": "",
+      "adapter_input": null,
+      "source_engine": {
+        "name": "chroma",
+        "version": "1.5.9"
+      },
+      "destination_engine": {
+        "name": "qdrant",
+        "version": "1.21.0"
+      },
+      "source_filter": {
+        "$or": [
+          {
+            "color": {
+              "$eq": "blue"
+            }
+          },
+          {
+            "color": {
+              "$contains": "blue"
+            }
+          }
+        ]
+      },
+      "destination_filter": {
+        "must": [
+          {
+            "must": [
+              {
+                "key": "color",
+                "match": {
+                  "value": "blue"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "duration_s": 0.0624,
+      "error": null,
+      "verdict": "equivalent",
+      "status": "clean",
+      "candidates_tested": 7,
+      "source_eligible_count": 4,
+      "destination_eligible_count": 4,
+      "difference_count": 0,
+      "witnesses": [],
+      "primary_witness": null,
+      "highlights": [],
+      "reference_check": {
+        "checked": 7,
+        "chroma_agrees": true,
+        "qdrant_agrees": true,
+        "chroma_model_count": 4,
+        "qdrant_model_count": 4
+      }
+    },
+    {
+      "id": "ctl-27-multifield-and-identity",
+      "category": "control",
+      "title": "Multi-field AND identity across Chroma and Qdrant",
+      "tags": [
+        "boolean",
+        "multi-field",
+        "array"
+      ],
+      "expected": "equivalent",
+      "provenance": "",
+      "adapter_input": null,
+      "source_engine": {
+        "name": "chroma",
+        "version": "1.5.9"
+      },
+      "destination_engine": {
+        "name": "qdrant",
+        "version": "1.21.0"
+      },
+      "source_filter": {
+        "$and": [
+          {
+            "$or": [
+              {
+                "color": {
+                  "$eq": "red"
+                }
+              },
+              {
+                "color": {
+                  "$contains": "red"
+                }
+              }
+            ]
+          },
+          {
+            "$or": [
+              {
+                "tenant": {
+                  "$eq": "a"
+                }
+              },
+              {
+                "tenant": {
+                  "$contains": "a"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "destination_filter": {
+        "must": [
+          {
+            "key": "color",
+            "match": {
+              "value": "red"
+            }
+          },
+          {
+            "key": "tenant",
+            "match": {
+              "value": "a"
+            }
+          }
+        ]
+      },
+      "duration_s": 0.0732,
+      "error": null,
+      "verdict": "equivalent",
+      "status": "clean",
+      "candidates_tested": 49,
+      "source_eligible_count": 16,
+      "destination_eligible_count": 16,
+      "difference_count": 0,
+      "witnesses": [],
+      "primary_witness": null,
+      "highlights": [],
+      "reference_check": {
+        "checked": 49,
+        "chroma_agrees": true,
+        "qdrant_agrees": true,
+        "chroma_model_count": 16,
+        "qdrant_model_count": 16
+      }
+    },
+    {
+      "id": "ctl-28-multifield-reordered-identity",
+      "category": "control",
+      "title": "Reordered multi-field AND identity across Chroma and Qdrant",
+      "tags": [
+        "boolean",
+        "multi-field",
+        "array"
+      ],
+      "expected": "equivalent",
+      "provenance": "",
+      "adapter_input": null,
+      "source_engine": {
+        "name": "chroma",
+        "version": "1.5.9"
+      },
+      "destination_engine": {
+        "name": "qdrant",
+        "version": "1.21.0"
+      },
+      "source_filter": {
+        "$and": [
+          {
+            "$or": [
+              {
+                "tenant": {
+                  "$eq": "a"
+                }
+              },
+              {
+                "tenant": {
+                  "$contains": "a"
+                }
+              }
+            ]
+          },
+          {
+            "$or": [
+              {
+                "color": {
+                  "$eq": "red"
+                }
+              },
+              {
+                "color": {
+                  "$contains": "red"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "destination_filter": {
+        "must": [
+          {
+            "key": "color",
+            "match": {
+              "value": "red"
+            }
+          },
+          {
+            "key": "tenant",
+            "match": {
+              "value": "a"
+            }
+          }
+        ]
+      },
+      "duration_s": 0.0684,
+      "error": null,
+      "verdict": "equivalent",
+      "status": "clean",
+      "candidates_tested": 49,
+      "source_eligible_count": 16,
+      "destination_eligible_count": 16,
+      "difference_count": 0,
+      "witnesses": [],
+      "primary_witness": null,
+      "highlights": [],
+      "reference_check": {
+        "checked": 49,
+        "chroma_agrees": true,
+        "qdrant_agrees": true,
+        "chroma_model_count": 16,
+        "qdrant_model_count": 16
+      }
+    },
+    {
+      "id": "ctl-29-range-contradiction",
+      "category": "control",
+      "title": "Range contradiction matches nothing in both engines",
+      "tags": [
+        "range",
+        "boolean",
+        "contradiction"
+      ],
+      "expected": "equivalent",
+      "provenance": "",
+      "adapter_input": null,
+      "source_engine": {
+        "name": "chroma",
+        "version": "1.5.9"
+      },
+      "destination_engine": {
+        "name": "qdrant",
+        "version": "1.21.0"
+      },
+      "source_filter": {
+        "$and": [
+          {
+            "score": {
+              "$gt": 5
+            }
+          },
+          {
+            "score": {
+              "$lte": 5
+            }
+          }
+        ]
+      },
+      "destination_filter": {
+        "must": [
+          {
+            "key": "score",
+            "range": {
+              "gt": 5
+            }
+          }
+        ],
+        "must_not": [
+          {
+            "key": "score",
+            "range": {
+              "gt": 5
+            }
+          }
+        ]
+      },
+      "duration_s": 0.0612,
+      "error": null,
+      "verdict": "equivalent",
+      "status": "clean",
+      "candidates_tested": 10,
+      "source_eligible_count": 0,
+      "destination_eligible_count": 0,
+      "difference_count": 0,
+      "witnesses": [],
+      "primary_witness": null,
+      "highlights": [],
+      "reference_check": {
+        "checked": 10,
+        "chroma_agrees": true,
+        "qdrant_agrees": true,
+        "chroma_model_count": 0,
+        "qdrant_model_count": 0
+      }
+    },
+    {
+      "id": "ctl-30-tautology-or-complement",
+      "category": "control",
+      "title": "Chroma OR of atom and complement matches all records like Qdrant tautology",
+      "tags": [
+        "boolean",
+        "tautology",
+        "array",
+        "missing"
+      ],
+      "expected": "equivalent",
+      "provenance": "",
+      "adapter_input": null,
+      "source_engine": {
+        "name": "chroma",
+        "version": "1.5.9"
+      },
+      "destination_engine": {
+        "name": "qdrant",
+        "version": "1.21.0"
+      },
+      "source_filter": {
+        "$or": [
+          {
+            "$or": [
+              {
+                "color": {
+                  "$eq": "red"
+                }
+              },
+              {
+                "color": {
+                  "$contains": "red"
+                }
+              }
+            ]
+          },
+          {
+            "$and": [
+              {
+                "color": {
+                  "$ne": "red"
+                }
+              },
+              {
+                "color": {
+                  "$not_contains": "red"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "destination_filter": {
+        "should": [
+          {
+            "key": "color",
+            "match": {
+              "value": "red"
+            }
+          },
+          {
+            "must_not": [
+              {
+                "key": "color",
+                "match": {
+                  "value": "red"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "duration_s": 0.0602,
+      "error": null,
+      "verdict": "equivalent",
+      "status": "clean",
+      "candidates_tested": 7,
+      "source_eligible_count": 7,
+      "destination_eligible_count": 7,
+      "difference_count": 0,
+      "witnesses": [],
+      "primary_witness": null,
+      "highlights": [],
+      "reference_check": {
+        "checked": 7,
+        "chroma_agrees": true,
+        "qdrant_agrees": true,
+        "chroma_model_count": 7,
+        "qdrant_model_count": 7
+      }
+    },
+    {
+      "id": "doc-01-not-contains-match-except",
+      "category": "documented",
+      "title": "Documented Chroma $not_contains('red') vs Qdrant match.except(['red']) mismatch",
+      "tags": [
+        "not_contains",
+        "array",
+        "missing",
+        "documented"
+      ],
+      "expected": "different",
+      "provenance": "Chroma $not_contains excludes arrays containing 'red'; Qdrant match.except accepts arrays with an element outside the exclusion list and excludes missing/scalar red",
+      "adapter_input": null,
+      "source_engine": {
+        "name": "chroma",
+        "version": "1.5.9"
+      },
+      "destination_engine": {
+        "name": "qdrant",
+        "version": "1.21.0"
+      },
+      "source_filter": {
+        "color": {
+          "$not_contains": "red"
+        }
+      },
+      "destination_filter": {
+        "must": [
+          {
+            "key": "color",
+            "match": {
+              "except": [
+                "red"
+              ]
+            }
+          }
+        ]
+      },
+      "duration_s": 0.1771,
+      "error": null,
+      "verdict": "different",
+      "status": "detected",
+      "candidates_tested": 7,
+      "source_eligible_count": 4,
+      "destination_eligible_count": 4,
+      "difference_count": 4,
+      "witnesses": [
+        {
+          "metadata": {},
+          "engine_metadata": {
+            "__fw_pad": "1"
+          },
+          "padded_for_chroma_nonempty_rule": true,
+          "cost": [
+            0,
+            0,
+            0,
+            2,
+            "{}"
+          ],
+          "source_eligible": true,
+          "destination_eligible": false,
+          "isolated_source_eligible": true,
+          "isolated_destination_eligible": false,
+          "verified": true
+        },
+        {
+          "metadata": {
+            "color": "red"
+          },
+          "engine_metadata": {
+            "color": "red"
+          },
+          "padded_for_chroma_nonempty_rule": false,
+          "cost": [
+            1,
+            1,
+            0,
+            15,
+            "{\"color\":\"red\"}"
+          ],
+          "source_eligible": true,
+          "destination_eligible": false,
+          "isolated_source_eligible": true,
+          "isolated_destination_eligible": false,
+          "verified": true
+        },
+        {
+          "metadata": {
+            "color": [
+              "other",
+              "red"
+            ]
+          },
+          "engine_metadata": {
+            "color": [
+              "other",
+              "red"
+            ]
+          },
+          "padded_for_chroma_nonempty_rule": false,
+          "cost": [
+            1,
+            2,
+            1,
+            25,
+            "{\"color\":[\"other\",\"red\"]}"
+          ],
+          "source_eligible": false,
+          "destination_eligible": true,
+          "isolated_source_eligible": false,
+          "isolated_destination_eligible": true,
+          "verified": true
+        }
+      ],
+      "primary_witness": {
+        "metadata": {},
+        "engine_metadata": {
+          "__fw_pad": "1"
+        },
+        "padded_for_chroma_nonempty_rule": true,
+        "cost": [
+          0,
+          0,
+          0,
+          2,
+          "{}"
+        ],
+        "source_eligible": true,
+        "destination_eligible": false,
+        "isolated_source_eligible": true,
+        "isolated_destination_eligible": false,
+        "verified": true
+      },
+      "highlights": [
+        {
+          "metadata": {
+            "color": [
+              "red",
+              "blue"
+            ]
+          },
+          "source_eligible": false,
+          "destination_eligible": true,
+          "differs": true
+        },
+        {
+          "metadata": {
+            "color": "red"
+          },
+          "source_eligible": true,
+          "destination_eligible": false,
+          "differs": true
+        },
+        {
+          "metadata": {},
+          "source_eligible": true,
+          "destination_eligible": false,
+          "differs": true
+        }
+      ],
+      "reference_check": {
+        "checked": 7,
+        "chroma_agrees": true,
+        "qdrant_agrees": true,
+        "chroma_model_count": 4,
+        "qdrant_model_count": 4
+      }
+    }
+  ]
+}

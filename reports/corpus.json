@@ -1,0 +1,2650 @@
+[
+  {
+    "id": "inc-01-eq-array",
+    "category": "incorrect",
+    "title": "Chroma $eq translated as Qdrant match.value (differs on array metadata)",
+    "tags": [
+      "equality",
+      "array"
+    ],
+    "expected": "different",
+    "provenance": "",
+    "source_engine": "chroma",
+    "source_filter": {
+      "color": {
+        "$eq": "red"
+      }
+    },
+    "destination_engine": "qdrant",
+    "destination_filter": {
+      "must": [
+        {
+          "key": "color",
+          "match": {
+            "value": "red"
+          }
+        }
+      ]
+    },
+    "highlights": [],
+    "adapter_input": null
+  },
+  {
+    "id": "inc-02-in-array",
+    "category": "incorrect",
+    "title": "Chroma $in translated as Qdrant match.any (differs on array metadata)",
+    "tags": [
+      "in",
+      "array"
+    ],
+    "expected": "different",
+    "provenance": "",
+    "source_engine": "chroma",
+    "source_filter": {
+      "color": {
+        "$in": [
+          "red",
+          "blue"
+        ]
+      }
+    },
+    "destination_engine": "qdrant",
+    "destination_filter": {
+      "must": [
+        {
+          "key": "color",
+          "match": {
+            "any": [
+              "red",
+              "blue"
+            ]
+          }
+        }
+      ]
+    },
+    "highlights": [],
+    "adapter_input": null
+  },
+  {
+    "id": "inc-03-contains-as-match-value",
+    "category": "incorrect",
+    "title": "Chroma $contains translated as Qdrant match.value (Qdrant also matches scalar)",
+    "tags": [
+      "contains",
+      "scalar"
+    ],
+    "expected": "different",
+    "provenance": "",
+    "source_engine": "chroma",
+    "source_filter": {
+      "color": {
+        "$contains": "red"
+      }
+    },
+    "destination_engine": "qdrant",
+    "destination_filter": {
+      "must": [
+        {
+          "key": "color",
+          "match": {
+            "value": "red"
+          }
+        }
+      ]
+    },
+    "highlights": [],
+    "adapter_input": null
+  },
+  {
+    "id": "inc-04-not-contains-as-not-value",
+    "category": "incorrect",
+    "title": "Chroma $not_contains translated as must_not match.value (differs on scalar)",
+    "tags": [
+      "not_contains",
+      "scalar"
+    ],
+    "expected": "different",
+    "provenance": "",
+    "source_engine": "chroma",
+    "source_filter": {
+      "color": {
+        "$not_contains": "red"
+      }
+    },
+    "destination_engine": "qdrant",
+    "destination_filter": {
+      "must_not": [
+        {
+          "key": "color",
+          "match": {
+            "value": "red"
+          }
+        }
+      ]
+    },
+    "highlights": [],
+    "adapter_input": null
+  },
+  {
+    "id": "inc-05-not-contains-as-match-except",
+    "category": "incorrect",
+    "title": "Chroma $not_contains translated as Qdrant match.except (arrays, scalar, missing)",
+    "tags": [
+      "not_contains",
+      "array",
+      "missing",
+      "documented"
+    ],
+    "expected": "different",
+    "provenance": "Proposal motivating semantics: Chroma $not_contains vs Qdrant match.except",
+    "source_engine": "chroma",
+    "source_filter": {
+      "color": {
+        "$not_contains": "red"
+      }
+    },
+    "destination_engine": "qdrant",
+    "destination_filter": {
+      "must": [
+        {
+          "key": "color",
+          "match": {
+            "except": [
+              "red"
+            ]
+          }
+        }
+      ]
+    },
+    "highlights": [],
+    "adapter_input": null
+  },
+  {
+    "id": "inc-06-not-contains-as-not-any",
+    "category": "incorrect",
+    "title": "Chroma $not_contains translated as must_not match.any (differs on scalar)",
+    "tags": [
+      "not_contains",
+      "scalar"
+    ],
+    "expected": "different",
+    "provenance": "",
+    "source_engine": "chroma",
+    "source_filter": {
+      "color": {
+        "$not_contains": "red"
+      }
+    },
+    "destination_engine": "qdrant",
+    "destination_filter": {
+      "must_not": [
+        {
+          "key": "color",
+          "match": {
+            "any": [
+              "red"
+            ]
+          }
+        }
+      ]
+    },
+    "highlights": [],
+    "adapter_input": null
+  },
+  {
+    "id": "inc-07-ne-as-match-except",
+    "category": "incorrect",
+    "title": "Chroma $ne translated as Qdrant match.except (missing fields and arrays)",
+    "tags": [
+      "ne",
+      "array",
+      "missing"
+    ],
+    "expected": "different",
+    "provenance": "",
+    "source_engine": "chroma",
+    "source_filter": {
+      "color": {
+        "$ne": "red"
+      }
+    },
+    "destination_engine": "qdrant",
+    "destination_filter": {
+      "must": [
+        {
+          "key": "color",
+          "match": {
+            "except": [
+              "red"
+            ]
+          }
+        }
+      ]
+    },
+    "highlights": [],
+    "adapter_input": null
+  },
+  {
+    "id": "inc-08-ne-as-not-value",
+    "category": "incorrect",
+    "title": "Chroma $ne translated as must_not match.value (differs on arrays)",
+    "tags": [
+      "ne",
+      "array"
+    ],
+    "expected": "different",
+    "provenance": "",
+    "source_engine": "chroma",
+    "source_filter": {
+      "color": {
+        "$ne": "red"
+      }
+    },
+    "destination_engine": "qdrant",
+    "destination_filter": {
+      "must_not": [
+        {
+          "key": "color",
+          "match": {
+            "value": "red"
+          }
+        }
+      ]
+    },
+    "highlights": [],
+    "adapter_input": null
+  },
+  {
+    "id": "inc-09-nin-as-match-except",
+    "category": "incorrect",
+    "title": "Chroma $nin translated as Qdrant match.except (missing fields and arrays)",
+    "tags": [
+      "nin",
+      "array",
+      "missing"
+    ],
+    "expected": "different",
+    "provenance": "",
+    "source_engine": "chroma",
+    "source_filter": {
+      "color": {
+        "$nin": [
+          "red",
+          "blue"
+        ]
+      }
+    },
+    "destination_engine": "qdrant",
+    "destination_filter": {
+      "must": [
+        {
+          "key": "color",
+          "match": {
+            "except": [
+              "red",
+              "blue"
+            ]
+          }
+        }
+      ]
+    },
+    "highlights": [],
+    "adapter_input": null
+  },
+  {
+    "id": "inc-10-nin-as-not-any",
+    "category": "incorrect",
+    "title": "Chroma $nin translated as must_not match.any (differs on arrays)",
+    "tags": [
+      "nin",
+      "array"
+    ],
+    "expected": "different",
+    "provenance": "",
+    "source_engine": "chroma",
+    "source_filter": {
+      "color": {
+        "$nin": [
+          "red",
+          "blue"
+        ]
+      }
+    },
+    "destination_engine": "qdrant",
+    "destination_filter": {
+      "must_not": [
+        {
+          "key": "color",
+          "match": {
+            "any": [
+              "red",
+              "blue"
+            ]
+          }
+        }
+      ]
+    },
+    "highlights": [],
+    "adapter_input": null
+  },
+  {
+    "id": "inc-11-in-as-single-value",
+    "category": "incorrect",
+    "title": "Chroma $in [red, blue] translated as match.value red (drops blue)",
+    "tags": [
+      "in",
+      "scalar"
+    ],
+    "expected": "different",
+    "provenance": "",
+    "source_engine": "chroma",
+    "source_filter": {
+      "color": {
+        "$in": [
+          "red",
+          "blue"
+        ]
+      }
+    },
+    "destination_engine": "qdrant",
+    "destination_filter": {
+      "must": [
+        {
+          "key": "color",
+          "match": {
+            "value": "red"
+          }
+        }
+      ]
+    },
+    "highlights": [],
+    "adapter_input": null
+  },
+  {
+    "id": "inc-12-eq-int-as-match-value",
+    "category": "incorrect",
+    "title": "Chroma $eq 5 translated as Qdrant match.value 5 (int/float equality differs)",
+    "tags": [
+      "equality",
+      "numeric"
+    ],
+    "expected": "different",
+    "provenance": "",
+    "source_engine": "chroma",
+    "source_filter": {
+      "score": {
+        "$eq": 5
+      }
+    },
+    "destination_engine": "qdrant",
+    "destination_filter": {
+      "must": [
+        {
+          "key": "score",
+          "match": {
+            "value": 5
+          }
+        }
+      ]
+    },
+    "highlights": [],
+    "adapter_input": null
+  },
+  {
+    "id": "inc-13-in-int-as-match-any",
+    "category": "incorrect",
+    "title": "Chroma $in [5] translated as Qdrant match.any [5] (numeric type and arrays)",
+    "tags": [
+      "in",
+      "numeric"
+    ],
+    "expected": "different",
+    "provenance": "",
+    "source_engine": "chroma",
+    "source_filter": {
+      "score": {
+        "$in": [
+          5
+        ]
+      }
+    },
+    "destination_engine": "qdrant",
+    "destination_filter": {
+      "must": [
+        {
+          "key": "score",
+          "match": {
+            "any": [
+              5
+            ]
+          }
+        }
+      ]
+    },
+    "highlights": [],
+    "adapter_input": null
+  },
+  {
+    "id": "inc-14-bool-eq-as-int-match-value",
+    "category": "incorrect",
+    "title": "Chroma $eq true translated as Qdrant match.value 1 (bool vs int)",
+    "tags": [
+      "equality",
+      "bool"
+    ],
+    "expected": "different",
+    "provenance": "",
+    "source_engine": "chroma",
+    "source_filter": {
+      "flag": {
+        "$eq": true
+      }
+    },
+    "destination_engine": "qdrant",
+    "destination_filter": {
+      "must": [
+        {
+          "key": "flag",
+          "match": {
+            "value": 1
+          }
+        }
+      ]
+    },
+    "highlights": [],
+    "adapter_input": null
+  },
+  {
+    "id": "inc-15-bool-eq-array",
+    "category": "incorrect",
+    "title": "Chroma $eq true translated as Qdrant match.value true (differs on bool arrays)",
+    "tags": [
+      "equality",
+      "array",
+      "bool"
+    ],
+    "expected": "different",
+    "provenance": "",
+    "source_engine": "chroma",
+    "source_filter": {
+      "flag": {
+        "$eq": true
+      }
+    },
+    "destination_engine": "qdrant",
+    "destination_filter": {
+      "must": [
+        {
+          "key": "flag",
+          "match": {
+            "value": true
+          }
+        }
+      ]
+    },
+    "highlights": [],
+    "adapter_input": null
+  },
+  {
+    "id": "inc-16-gt-array",
+    "category": "incorrect",
+    "title": "Chroma $gt 5 translated as Qdrant range gt=5 (differs on numeric arrays)",
+    "tags": [
+      "range",
+      "array"
+    ],
+    "expected": "different",
+    "provenance": "",
+    "source_engine": "chroma",
+    "source_filter": {
+      "score": {
+        "$gt": 5
+      }
+    },
+    "destination_engine": "qdrant",
+    "destination_filter": {
+      "must": [
+        {
+          "key": "score",
+          "range": {
+            "gt": 5
+          }
+        }
+      ]
+    },
+    "highlights": [],
+    "adapter_input": null
+  },
+  {
+    "id": "inc-17-lt-array",
+    "category": "incorrect",
+    "title": "Chroma $lt 5 translated as Qdrant range lt=5 (differs on numeric arrays)",
+    "tags": [
+      "range",
+      "array"
+    ],
+    "expected": "different",
+    "provenance": "",
+    "source_engine": "chroma",
+    "source_filter": {
+      "score": {
+        "$lt": 5
+      }
+    },
+    "destination_engine": "qdrant",
+    "destination_filter": {
+      "must": [
+        {
+          "key": "score",
+          "range": {
+            "lt": 5
+          }
+        }
+      ]
+    },
+    "highlights": [],
+    "adapter_input": null
+  },
+  {
+    "id": "inc-18-gte-as-gt",
+    "category": "incorrect",
+    "title": "Chroma $gte 5 translated as Qdrant range gt=5 (boundary off-by-one)",
+    "tags": [
+      "range",
+      "boundary"
+    ],
+    "expected": "different",
+    "provenance": "",
+    "source_engine": "chroma",
+    "source_filter": {
+      "score": {
+        "$gte": 5
+      }
+    },
+    "destination_engine": "qdrant",
+    "destination_filter": {
+      "must": [
+        {
+          "key": "score",
+          "range": {
+            "gt": 5
+          }
+        }
+      ]
+    },
+    "highlights": [],
+    "adapter_input": null
+  },
+  {
+    "id": "inc-19-lte-as-lt",
+    "category": "incorrect",
+    "title": "Chroma $lte 5 translated as Qdrant range lt=5 (boundary off-by-one)",
+    "tags": [
+      "range",
+      "boundary"
+    ],
+    "expected": "different",
+    "provenance": "",
+    "source_engine": "chroma",
+    "source_filter": {
+      "score": {
+        "$lte": 5
+      }
+    },
+    "destination_engine": "qdrant",
+    "destination_filter": {
+      "must": [
+        {
+          "key": "score",
+          "range": {
+            "lt": 5
+          }
+        }
+      ]
+    },
+    "highlights": [],
+    "adapter_input": null
+  },
+  {
+    "id": "inc-20-gt-as-gte",
+    "category": "incorrect",
+    "title": "Chroma $gt 5 translated as Qdrant range gte=5 (boundary off-by-one)",
+    "tags": [
+      "range",
+      "boundary"
+    ],
+    "expected": "different",
+    "provenance": "",
+    "source_engine": "chroma",
+    "source_filter": {
+      "score": {
+        "$gt": 5
+      }
+    },
+    "destination_engine": "qdrant",
+    "destination_filter": {
+      "must": [
+        {
+          "key": "score",
+          "range": {
+            "gte": 5
+          }
+        }
+      ]
+    },
+    "highlights": [],
+    "adapter_input": null
+  },
+  {
+    "id": "inc-21-lt-as-lte",
+    "category": "incorrect",
+    "title": "Chroma $lt 5 translated as Qdrant range lte=5 (boundary off-by-one)",
+    "tags": [
+      "range",
+      "boundary"
+    ],
+    "expected": "different",
+    "provenance": "",
+    "source_engine": "chroma",
+    "source_filter": {
+      "score": {
+        "$lt": 5
+      }
+    },
+    "destination_engine": "qdrant",
+    "destination_filter": {
+      "must": [
+        {
+          "key": "score",
+          "range": {
+            "lte": 5
+          }
+        }
+      ]
+    },
+    "highlights": [],
+    "adapter_input": null
+  },
+  {
+    "id": "inc-22-gt-as-not-lte-missing",
+    "category": "incorrect",
+    "title": "Chroma $gt 5 translated as must_not range lte=5 (includes missing fields)",
+    "tags": [
+      "range",
+      "missing"
+    ],
+    "expected": "different",
+    "provenance": "",
+    "source_engine": "chroma",
+    "source_filter": {
+      "score": {
+        "$gt": 5
+      }
+    },
+    "destination_engine": "qdrant",
+    "destination_filter": {
+      "must_not": [
+        {
+          "key": "score",
+          "range": {
+            "lte": 5
+          }
+        }
+      ]
+    },
+    "highlights": [],
+    "adapter_input": null
+  },
+  {
+    "id": "inc-23-range-bounded-array",
+    "category": "incorrect",
+    "title": "Bounded Chroma range translated as Qdrant range (differs on arrays)",
+    "tags": [
+      "range",
+      "array",
+      "boundary"
+    ],
+    "expected": "different",
+    "provenance": "",
+    "source_engine": "chroma",
+    "source_filter": {
+      "$and": [
+        {
+          "score": {
+            "$gte": 2
+          }
+        },
+        {
+          "score": {
+            "$lte": 5
+          }
+        }
+      ]
+    },
+    "destination_engine": "qdrant",
+    "destination_filter": {
+      "must": [
+        {
+          "key": "score",
+          "range": {
+            "gte": 2,
+            "lte": 5
+          }
+        }
+      ]
+    },
+    "highlights": [],
+    "adapter_input": null
+  },
+  {
+    "id": "inc-24-gt-threshold-shift",
+    "category": "incorrect",
+    "title": "Chroma $gt 5 translated as Qdrant range gt=6 (wrong threshold)",
+    "tags": [
+      "range",
+      "threshold"
+    ],
+    "expected": "different",
+    "provenance": "",
+    "source_engine": "chroma",
+    "source_filter": {
+      "score": {
+        "$gt": 5
+      }
+    },
+    "destination_engine": "qdrant",
+    "destination_filter": {
+      "must": [
+        {
+          "key": "score",
+          "range": {
+            "gt": 6
+          }
+        }
+      ]
+    },
+    "highlights": [],
+    "adapter_input": null
+  },
+  {
+    "id": "inc-25-bool-and-as-or",
+    "category": "incorrect",
+    "title": "Boolean AND of equivalent atoms translated as Qdrant should (OR)",
+    "tags": [
+      "boolean",
+      "and-or"
+    ],
+    "expected": "different",
+    "provenance": "",
+    "source_engine": "chroma",
+    "source_filter": {
+      "$and": [
+        {
+          "$or": [
+            {
+              "color": {
+                "$eq": "red"
+              }
+            },
+            {
+              "color": {
+                "$contains": "red"
+              }
+            }
+          ]
+        },
+        {
+          "$or": [
+            {
+              "color": {
+                "$eq": "blue"
+              }
+            },
+            {
+              "color": {
+                "$contains": "blue"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "destination_engine": "qdrant",
+    "destination_filter": {
+      "should": [
+        {
+          "key": "color",
+          "match": {
+            "value": "red"
+          }
+        },
+        {
+          "key": "color",
+          "match": {
+            "value": "blue"
+          }
+        }
+      ]
+    },
+    "highlights": [],
+    "adapter_input": null
+  },
+  {
+    "id": "inc-26-bool-or-as-and",
+    "category": "incorrect",
+    "title": "Boolean OR of equivalent atoms translated as Qdrant must (AND)",
+    "tags": [
+      "boolean",
+      "and-or"
+    ],
+    "expected": "different",
+    "provenance": "",
+    "source_engine": "chroma",
+    "source_filter": {
+      "$or": [
+        {
+          "$or": [
+            {
+              "color": {
+                "$eq": "red"
+              }
+            },
+            {
+              "color": {
+                "$contains": "red"
+              }
+            }
+          ]
+        },
+        {
+          "$or": [
+            {
+              "color": {
+                "$eq": "blue"
+              }
+            },
+            {
+              "color": {
+                "$contains": "blue"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "destination_engine": "qdrant",
+    "destination_filter": {
+      "must": [
+        {
+          "key": "color",
+          "match": {
+            "value": "red"
+          }
+        },
+        {
+          "key": "color",
+          "match": {
+            "value": "blue"
+          }
+        }
+      ]
+    },
+    "highlights": [],
+    "adapter_input": null
+  },
+  {
+    "id": "inc-27-range-and-as-or",
+    "category": "incorrect",
+    "title": "Chroma range AND (2 < score < 5) translated as Qdrant should (OR)",
+    "tags": [
+      "boolean",
+      "range"
+    ],
+    "expected": "different",
+    "provenance": "",
+    "source_engine": "chroma",
+    "source_filter": {
+      "$and": [
+        {
+          "score": {
+            "$gt": 2
+          }
+        },
+        {
+          "score": {
+            "$lt": 5
+          }
+        }
+      ]
+    },
+    "destination_engine": "qdrant",
+    "destination_filter": {
+      "should": [
+        {
+          "key": "score",
+          "range": {
+            "gt": 2
+          }
+        },
+        {
+          "key": "score",
+          "range": {
+            "lt": 5
+          }
+        }
+      ]
+    },
+    "highlights": [],
+    "adapter_input": null
+  },
+  {
+    "id": "inc-28-range-or-as-and",
+    "category": "incorrect",
+    "title": "Chroma range OR translated as Qdrant must (AND)",
+    "tags": [
+      "boolean",
+      "range"
+    ],
+    "expected": "different",
+    "provenance": "",
+    "source_engine": "chroma",
+    "source_filter": {
+      "$or": [
+        {
+          "score": {
+            "$lt": 2
+          }
+        },
+        {
+          "score": {
+            "$gt": 5
+          }
+        }
+      ]
+    },
+    "destination_engine": "qdrant",
+    "destination_filter": {
+      "must": [
+        {
+          "key": "score",
+          "range": {
+            "lt": 2
+          }
+        },
+        {
+          "key": "score",
+          "range": {
+            "gt": 5
+          }
+        }
+      ]
+    },
+    "highlights": [],
+    "adapter_input": null
+  },
+  {
+    "id": "inc-29-multifield-dropped-condition",
+    "category": "incorrect",
+    "title": "Multi-field AND drops the second condition in Qdrant translation",
+    "tags": [
+      "boolean",
+      "multi-field",
+      "missing"
+    ],
+    "expected": "different",
+    "provenance": "",
+    "source_engine": "chroma",
+    "source_filter": {
+      "$and": [
+        {
+          "$or": [
+            {
+              "color": {
+                "$eq": "red"
+              }
+            },
+            {
+              "color": {
+                "$contains": "red"
+              }
+            }
+          ]
+        },
+        {
+          "$or": [
+            {
+              "product": {
+                "$eq": "support"
+              }
+            },
+            {
+              "product": {
+                "$contains": "support"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "destination_engine": "qdrant",
+    "destination_filter": {
+      "must": [
+        {
+          "key": "color",
+          "match": {
+            "value": "red"
+          }
+        }
+      ]
+    },
+    "highlights": [],
+    "adapter_input": null
+  },
+  {
+    "id": "inc-30-multifield-precedence",
+    "category": "incorrect",
+    "title": "A AND (Bx OR By) translated as (A AND Bx) OR By in Qdrant",
+    "tags": [
+      "boolean",
+      "multi-field",
+      "precedence"
+    ],
+    "expected": "different",
+    "provenance": "",
+    "source_engine": "chroma",
+    "source_filter": {
+      "$and": [
+        {
+          "$or": [
+            {
+              "a": {
+                "$eq": "red"
+              }
+            },
+            {
+              "a": {
+                "$contains": "red"
+              }
+            }
+          ]
+        },
+        {
+          "$or": [
+            {
+              "$or": [
+                {
+                  "b": {
+                    "$eq": "x"
+                  }
+                },
+                {
+                  "b": {
+                    "$contains": "x"
+                  }
+                }
+              ]
+            },
+            {
+              "$or": [
+                {
+                  "b": {
+                    "$eq": "y"
+                  }
+                },
+                {
+                  "b": {
+                    "$contains": "y"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "destination_engine": "qdrant",
+    "destination_filter": {
+      "should": [
+        {
+          "must": [
+            {
+              "key": "a",
+              "match": {
+                "value": "red"
+              }
+            },
+            {
+              "key": "b",
+              "match": {
+                "value": "x"
+              }
+            }
+          ]
+        },
+        {
+          "key": "b",
+          "match": {
+            "value": "y"
+          }
+        }
+      ]
+    },
+    "highlights": [],
+    "adapter_input": null
+  },
+  {
+    "id": "ctl-01-eq-red-identity",
+    "category": "control",
+    "title": "Chroma $eq/$contains OR for 'red' equals Qdrant match.value",
+    "tags": [
+      "equality",
+      "array"
+    ],
+    "expected": "equivalent",
+    "provenance": "",
+    "source_engine": "chroma",
+    "source_filter": {
+      "$or": [
+        {
+          "color": {
+            "$eq": "red"
+          }
+        },
+        {
+          "color": {
+            "$contains": "red"
+          }
+        }
+      ]
+    },
+    "destination_engine": "qdrant",
+    "destination_filter": {
+      "must": [
+        {
+          "key": "color",
+          "match": {
+            "value": "red"
+          }
+        }
+      ]
+    },
+    "highlights": [],
+    "adapter_input": null
+  },
+  {
+    "id": "ctl-02-eq-blue-identity",
+    "category": "control",
+    "title": "Chroma $eq/$contains OR for 'blue' equals Qdrant match.value",
+    "tags": [
+      "equality",
+      "array"
+    ],
+    "expected": "equivalent",
+    "provenance": "",
+    "source_engine": "chroma",
+    "source_filter": {
+      "$or": [
+        {
+          "color": {
+            "$eq": "blue"
+          }
+        },
+        {
+          "color": {
+            "$contains": "blue"
+          }
+        }
+      ]
+    },
+    "destination_engine": "qdrant",
+    "destination_filter": {
+      "must": [
+        {
+          "key": "color",
+          "match": {
+            "value": "blue"
+          }
+        }
+      ]
+    },
+    "highlights": [],
+    "adapter_input": null
+  },
+  {
+    "id": "ctl-03-eq-green-identity",
+    "category": "control",
+    "title": "Chroma $eq/$contains OR for 'green' equals Qdrant match.value",
+    "tags": [
+      "equality",
+      "array"
+    ],
+    "expected": "equivalent",
+    "provenance": "",
+    "source_engine": "chroma",
+    "source_filter": {
+      "$or": [
+        {
+          "color": {
+            "$eq": "green"
+          }
+        },
+        {
+          "color": {
+            "$contains": "green"
+          }
+        }
+      ]
+    },
+    "destination_engine": "qdrant",
+    "destination_filter": {
+      "must": [
+        {
+          "key": "color",
+          "match": {
+            "value": "green"
+          }
+        }
+      ]
+    },
+    "highlights": [],
+    "adapter_input": null
+  },
+  {
+    "id": "ctl-04-eq-atlas-identity",
+    "category": "control",
+    "title": "Chroma $eq/$contains OR for 'atlas' equals Qdrant match.value",
+    "tags": [
+      "equality",
+      "array"
+    ],
+    "expected": "equivalent",
+    "provenance": "",
+    "source_engine": "chroma",
+    "source_filter": {
+      "$or": [
+        {
+          "color": {
+            "$eq": "atlas"
+          }
+        },
+        {
+          "color": {
+            "$contains": "atlas"
+          }
+        }
+      ]
+    },
+    "destination_engine": "qdrant",
+    "destination_filter": {
+      "must": [
+        {
+          "key": "color",
+          "match": {
+            "value": "atlas"
+          }
+        }
+      ]
+    },
+    "highlights": [],
+    "adapter_input": null
+  },
+  {
+    "id": "ctl-05-eq-backup-identity",
+    "category": "control",
+    "title": "Chroma $eq/$contains OR for 'backup' equals Qdrant match.value",
+    "tags": [
+      "equality",
+      "array"
+    ],
+    "expected": "equivalent",
+    "provenance": "",
+    "source_engine": "chroma",
+    "source_filter": {
+      "$or": [
+        {
+          "color": {
+            "$eq": "backup"
+          }
+        },
+        {
+          "color": {
+            "$contains": "backup"
+          }
+        }
+      ]
+    },
+    "destination_engine": "qdrant",
+    "destination_filter": {
+      "must": [
+        {
+          "key": "color",
+          "match": {
+            "value": "backup"
+          }
+        }
+      ]
+    },
+    "highlights": [],
+    "adapter_input": null
+  },
+  {
+    "id": "ctl-06-eq-auth-identity",
+    "category": "control",
+    "title": "Chroma $eq/$contains OR for 'AUTH4017' equals Qdrant match.value",
+    "tags": [
+      "equality",
+      "array"
+    ],
+    "expected": "equivalent",
+    "provenance": "",
+    "source_engine": "chroma",
+    "source_filter": {
+      "$or": [
+        {
+          "color": {
+            "$eq": "AUTH4017"
+          }
+        },
+        {
+          "color": {
+            "$contains": "AUTH4017"
+          }
+        }
+      ]
+    },
+    "destination_engine": "qdrant",
+    "destination_filter": {
+      "must": [
+        {
+          "key": "color",
+          "match": {
+            "value": "AUTH4017"
+          }
+        }
+      ]
+    },
+    "highlights": [],
+    "adapter_input": null
+  },
+  {
+    "id": "ctl-07-eq-bool-true-identity",
+    "category": "control",
+    "title": "Chroma $eq/$contains OR for true equals Qdrant match.value true",
+    "tags": [
+      "equality",
+      "bool",
+      "array"
+    ],
+    "expected": "equivalent",
+    "provenance": "",
+    "source_engine": "chroma",
+    "source_filter": {
+      "$or": [
+        {
+          "flag": {
+            "$eq": true
+          }
+        },
+        {
+          "flag": {
+            "$contains": true
+          }
+        }
+      ]
+    },
+    "destination_engine": "qdrant",
+    "destination_filter": {
+      "must": [
+        {
+          "key": "flag",
+          "match": {
+            "value": true
+          }
+        }
+      ]
+    },
+    "highlights": [],
+    "adapter_input": null
+  },
+  {
+    "id": "ctl-08-eq-bool-false-identity",
+    "category": "control",
+    "title": "Chroma $eq/$contains OR for false equals Qdrant match.value false",
+    "tags": [
+      "equality",
+      "bool",
+      "array"
+    ],
+    "expected": "equivalent",
+    "provenance": "",
+    "source_engine": "chroma",
+    "source_filter": {
+      "$or": [
+        {
+          "flag": {
+            "$eq": false
+          }
+        },
+        {
+          "flag": {
+            "$contains": false
+          }
+        }
+      ]
+    },
+    "destination_engine": "qdrant",
+    "destination_filter": {
+      "must": [
+        {
+          "key": "flag",
+          "match": {
+            "value": false
+          }
+        }
+      ]
+    },
+    "highlights": [],
+    "adapter_input": null
+  },
+  {
+    "id": "ctl-09-eq-product-atlas-identity",
+    "category": "control",
+    "title": "Chroma $eq/$contains OR on product equals Qdrant match.value atlas",
+    "tags": [
+      "equality",
+      "array"
+    ],
+    "expected": "equivalent",
+    "provenance": "",
+    "source_engine": "chroma",
+    "source_filter": {
+      "$or": [
+        {
+          "product": {
+            "$eq": "atlas"
+          }
+        },
+        {
+          "product": {
+            "$contains": "atlas"
+          }
+        }
+      ]
+    },
+    "destination_engine": "qdrant",
+    "destination_filter": {
+      "must": [
+        {
+          "key": "product",
+          "match": {
+            "value": "atlas"
+          }
+        }
+      ]
+    },
+    "highlights": [],
+    "adapter_input": null
+  },
+  {
+    "id": "ctl-10-ne-red-identity",
+    "category": "control",
+    "title": "Chroma $ne AND $not_contains complement for 'red' equals must_not match.value",
+    "tags": [
+      "negation",
+      "missing",
+      "array"
+    ],
+    "expected": "equivalent",
+    "provenance": "",
+    "source_engine": "chroma",
+    "source_filter": {
+      "$and": [
+        {
+          "color": {
+            "$ne": "red"
+          }
+        },
+        {
+          "color": {
+            "$not_contains": "red"
+          }
+        }
+      ]
+    },
+    "destination_engine": "qdrant",
+    "destination_filter": {
+      "must_not": [
+        {
+          "key": "color",
+          "match": {
+            "value": "red"
+          }
+        }
+      ]
+    },
+    "highlights": [],
+    "adapter_input": null
+  },
+  {
+    "id": "ctl-11-ne-blue-identity",
+    "category": "control",
+    "title": "Chroma $ne AND $not_contains complement for 'blue' equals must_not match.value",
+    "tags": [
+      "negation",
+      "missing",
+      "array"
+    ],
+    "expected": "equivalent",
+    "provenance": "",
+    "source_engine": "chroma",
+    "source_filter": {
+      "$and": [
+        {
+          "color": {
+            "$ne": "blue"
+          }
+        },
+        {
+          "color": {
+            "$not_contains": "blue"
+          }
+        }
+      ]
+    },
+    "destination_engine": "qdrant",
+    "destination_filter": {
+      "must_not": [
+        {
+          "key": "color",
+          "match": {
+            "value": "blue"
+          }
+        }
+      ]
+    },
+    "highlights": [],
+    "adapter_input": null
+  },
+  {
+    "id": "ctl-12-ne-green-identity",
+    "category": "control",
+    "title": "Chroma $ne AND $not_contains complement for 'green' equals must_not match.value",
+    "tags": [
+      "negation",
+      "missing",
+      "array"
+    ],
+    "expected": "equivalent",
+    "provenance": "",
+    "source_engine": "chroma",
+    "source_filter": {
+      "$and": [
+        {
+          "color": {
+            "$ne": "green"
+          }
+        },
+        {
+          "color": {
+            "$not_contains": "green"
+          }
+        }
+      ]
+    },
+    "destination_engine": "qdrant",
+    "destination_filter": {
+      "must_not": [
+        {
+          "key": "color",
+          "match": {
+            "value": "green"
+          }
+        }
+      ]
+    },
+    "highlights": [],
+    "adapter_input": null
+  },
+  {
+    "id": "ctl-13-ne-atlas-identity",
+    "category": "control",
+    "title": "Chroma $ne AND $not_contains complement for 'atlas' equals must_not match.value",
+    "tags": [
+      "negation",
+      "missing",
+      "array"
+    ],
+    "expected": "equivalent",
+    "provenance": "",
+    "source_engine": "chroma",
+    "source_filter": {
+      "$and": [
+        {
+          "color": {
+            "$ne": "atlas"
+          }
+        },
+        {
+          "color": {
+            "$not_contains": "atlas"
+          }
+        }
+      ]
+    },
+    "destination_engine": "qdrant",
+    "destination_filter": {
+      "must_not": [
+        {
+          "key": "color",
+          "match": {
+            "value": "atlas"
+          }
+        }
+      ]
+    },
+    "highlights": [],
+    "adapter_input": null
+  },
+  {
+    "id": "ctl-14-ne-backup-identity",
+    "category": "control",
+    "title": "Chroma $ne AND $not_contains complement for 'backup' equals must_not match.value",
+    "tags": [
+      "negation",
+      "missing",
+      "array"
+    ],
+    "expected": "equivalent",
+    "provenance": "",
+    "source_engine": "chroma",
+    "source_filter": {
+      "$and": [
+        {
+          "color": {
+            "$ne": "backup"
+          }
+        },
+        {
+          "color": {
+            "$not_contains": "backup"
+          }
+        }
+      ]
+    },
+    "destination_engine": "qdrant",
+    "destination_filter": {
+      "must_not": [
+        {
+          "key": "color",
+          "match": {
+            "value": "backup"
+          }
+        }
+      ]
+    },
+    "highlights": [],
+    "adapter_input": null
+  },
+  {
+    "id": "ctl-15-ne-bool-true-identity",
+    "category": "control",
+    "title": "Chroma complement for true equals must_not match.value true",
+    "tags": [
+      "negation",
+      "bool",
+      "missing",
+      "array"
+    ],
+    "expected": "equivalent",
+    "provenance": "",
+    "source_engine": "chroma",
+    "source_filter": {
+      "$and": [
+        {
+          "flag": {
+            "$ne": true
+          }
+        },
+        {
+          "flag": {
+            "$not_contains": true
+          }
+        }
+      ]
+    },
+    "destination_engine": "qdrant",
+    "destination_filter": {
+      "must_not": [
+        {
+          "key": "flag",
+          "match": {
+            "value": true
+          }
+        }
+      ]
+    },
+    "highlights": [],
+    "adapter_input": null
+  },
+  {
+    "id": "ctl-16-or-red-blue-should",
+    "category": "control",
+    "title": "OR identity red/blue via Qdrant should",
+    "tags": [
+      "boolean",
+      "or",
+      "array"
+    ],
+    "expected": "equivalent",
+    "provenance": "",
+    "source_engine": "chroma",
+    "source_filter": {
+      "$or": [
+        {
+          "$or": [
+            {
+              "color": {
+                "$eq": "red"
+              }
+            },
+            {
+              "color": {
+                "$contains": "red"
+              }
+            }
+          ]
+        },
+        {
+          "$or": [
+            {
+              "color": {
+                "$eq": "blue"
+              }
+            },
+            {
+              "color": {
+                "$contains": "blue"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "destination_engine": "qdrant",
+    "destination_filter": {
+      "should": [
+        {
+          "key": "color",
+          "match": {
+            "value": "red"
+          }
+        },
+        {
+          "key": "color",
+          "match": {
+            "value": "blue"
+          }
+        }
+      ]
+    },
+    "highlights": [],
+    "adapter_input": null
+  },
+  {
+    "id": "ctl-17-or-green-atlas-should",
+    "category": "control",
+    "title": "OR identity green/atlas via Qdrant should",
+    "tags": [
+      "boolean",
+      "or",
+      "array"
+    ],
+    "expected": "equivalent",
+    "provenance": "",
+    "source_engine": "chroma",
+    "source_filter": {
+      "$or": [
+        {
+          "$or": [
+            {
+              "color": {
+                "$eq": "green"
+              }
+            },
+            {
+              "color": {
+                "$contains": "green"
+              }
+            }
+          ]
+        },
+        {
+          "$or": [
+            {
+              "color": {
+                "$eq": "atlas"
+              }
+            },
+            {
+              "color": {
+                "$contains": "atlas"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "destination_engine": "qdrant",
+    "destination_filter": {
+      "should": [
+        {
+          "key": "color",
+          "match": {
+            "value": "green"
+          }
+        },
+        {
+          "key": "color",
+          "match": {
+            "value": "atlas"
+          }
+        }
+      ]
+    },
+    "highlights": [],
+    "adapter_input": null
+  },
+  {
+    "id": "ctl-18-or-bool-should",
+    "category": "control",
+    "title": "OR identity true/false via Qdrant should",
+    "tags": [
+      "boolean",
+      "or",
+      "array"
+    ],
+    "expected": "equivalent",
+    "provenance": "",
+    "source_engine": "chroma",
+    "source_filter": {
+      "$or": [
+        {
+          "$or": [
+            {
+              "flag": {
+                "$eq": true
+              }
+            },
+            {
+              "flag": {
+                "$contains": true
+              }
+            }
+          ]
+        },
+        {
+          "$or": [
+            {
+              "flag": {
+                "$eq": false
+              }
+            },
+            {
+              "flag": {
+                "$contains": false
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "destination_engine": "qdrant",
+    "destination_filter": {
+      "should": [
+        {
+          "key": "flag",
+          "match": {
+            "value": true
+          }
+        },
+        {
+          "key": "flag",
+          "match": {
+            "value": false
+          }
+        }
+      ]
+    },
+    "highlights": [],
+    "adapter_input": null
+  },
+  {
+    "id": "ctl-19-or-red-blue-any",
+    "category": "control",
+    "title": "OR identity ['red', 'blue'] via Qdrant match.any",
+    "tags": [
+      "boolean",
+      "or",
+      "array"
+    ],
+    "expected": "equivalent",
+    "provenance": "",
+    "source_engine": "chroma",
+    "source_filter": {
+      "$or": [
+        {
+          "$or": [
+            {
+              "color": {
+                "$eq": "red"
+              }
+            },
+            {
+              "color": {
+                "$contains": "red"
+              }
+            }
+          ]
+        },
+        {
+          "$or": [
+            {
+              "color": {
+                "$eq": "blue"
+              }
+            },
+            {
+              "color": {
+                "$contains": "blue"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "destination_engine": "qdrant",
+    "destination_filter": {
+      "must": [
+        {
+          "key": "color",
+          "match": {
+            "any": [
+              "red",
+              "blue"
+            ]
+          }
+        }
+      ]
+    },
+    "highlights": [],
+    "adapter_input": null
+  },
+  {
+    "id": "ctl-20-or-backup-support-any",
+    "category": "control",
+    "title": "OR identity ['backup', 'support'] via Qdrant match.any",
+    "tags": [
+      "boolean",
+      "or",
+      "array"
+    ],
+    "expected": "equivalent",
+    "provenance": "",
+    "source_engine": "chroma",
+    "source_filter": {
+      "$or": [
+        {
+          "$or": [
+            {
+              "color": {
+                "$eq": "backup"
+              }
+            },
+            {
+              "color": {
+                "$contains": "backup"
+              }
+            }
+          ]
+        },
+        {
+          "$or": [
+            {
+              "color": {
+                "$eq": "support"
+              }
+            },
+            {
+              "color": {
+                "$contains": "support"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "destination_engine": "qdrant",
+    "destination_filter": {
+      "must": [
+        {
+          "key": "color",
+          "match": {
+            "any": [
+              "backup",
+              "support"
+            ]
+          }
+        }
+      ]
+    },
+    "highlights": [],
+    "adapter_input": null
+  },
+  {
+    "id": "ctl-21-nor-red-blue",
+    "category": "control",
+    "title": "Complement of OR for ['red', 'blue'] equals must_not match.any",
+    "tags": [
+      "boolean",
+      "negation",
+      "missing",
+      "array"
+    ],
+    "expected": "equivalent",
+    "provenance": "",
+    "source_engine": "chroma",
+    "source_filter": {
+      "$and": [
+        {
+          "$and": [
+            {
+              "color": {
+                "$ne": "red"
+              }
+            },
+            {
+              "color": {
+                "$not_contains": "red"
+              }
+            }
+          ]
+        },
+        {
+          "$and": [
+            {
+              "color": {
+                "$ne": "blue"
+              }
+            },
+            {
+              "color": {
+                "$not_contains": "blue"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "destination_engine": "qdrant",
+    "destination_filter": {
+      "must_not": [
+        {
+          "key": "color",
+          "match": {
+            "any": [
+              "red",
+              "blue"
+            ]
+          }
+        }
+      ]
+    },
+    "highlights": [],
+    "adapter_input": null
+  },
+  {
+    "id": "ctl-22-nor-green-atlas",
+    "category": "control",
+    "title": "Complement of OR for ['green', 'atlas'] equals must_not match.any",
+    "tags": [
+      "boolean",
+      "negation",
+      "missing",
+      "array"
+    ],
+    "expected": "equivalent",
+    "provenance": "",
+    "source_engine": "chroma",
+    "source_filter": {
+      "$and": [
+        {
+          "$and": [
+            {
+              "color": {
+                "$ne": "green"
+              }
+            },
+            {
+              "color": {
+                "$not_contains": "green"
+              }
+            }
+          ]
+        },
+        {
+          "$and": [
+            {
+              "color": {
+                "$ne": "atlas"
+              }
+            },
+            {
+              "color": {
+                "$not_contains": "atlas"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "destination_engine": "qdrant",
+    "destination_filter": {
+      "must_not": [
+        {
+          "key": "color",
+          "match": {
+            "any": [
+              "green",
+              "atlas"
+            ]
+          }
+        }
+      ]
+    },
+    "highlights": [],
+    "adapter_input": null
+  },
+  {
+    "id": "ctl-23-nor-red-green",
+    "category": "control",
+    "title": "Complement of OR for ['red', 'green'] equals must_not match.any",
+    "tags": [
+      "boolean",
+      "negation",
+      "missing",
+      "array"
+    ],
+    "expected": "equivalent",
+    "provenance": "",
+    "source_engine": "chroma",
+    "source_filter": {
+      "$and": [
+        {
+          "$and": [
+            {
+              "color": {
+                "$ne": "red"
+              }
+            },
+            {
+              "color": {
+                "$not_contains": "red"
+              }
+            }
+          ]
+        },
+        {
+          "$and": [
+            {
+              "color": {
+                "$ne": "green"
+              }
+            },
+            {
+              "color": {
+                "$not_contains": "green"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "destination_engine": "qdrant",
+    "destination_filter": {
+      "must_not": [
+        {
+          "key": "color",
+          "match": {
+            "any": [
+              "red",
+              "green"
+            ]
+          }
+        }
+      ]
+    },
+    "highlights": [],
+    "adapter_input": null
+  },
+  {
+    "id": "ctl-24-double-neg-red-identity",
+    "category": "control",
+    "title": "Qdrant double must_not match.value red equals Chroma identity",
+    "tags": [
+      "negation",
+      "nested",
+      "array"
+    ],
+    "expected": "equivalent",
+    "provenance": "",
+    "source_engine": "chroma",
+    "source_filter": {
+      "$or": [
+        {
+          "color": {
+            "$eq": "red"
+          }
+        },
+        {
+          "color": {
+            "$contains": "red"
+          }
+        }
+      ]
+    },
+    "destination_engine": "qdrant",
+    "destination_filter": {
+      "must_not": [
+        {
+          "must_not": [
+            {
+              "key": "color",
+              "match": {
+                "value": "red"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "highlights": [],
+    "adapter_input": null
+  },
+  {
+    "id": "ctl-25-double-neg-blue-identity",
+    "category": "control",
+    "title": "Qdrant double must_not match.value blue equals Chroma identity",
+    "tags": [
+      "negation",
+      "nested",
+      "array"
+    ],
+    "expected": "equivalent",
+    "provenance": "",
+    "source_engine": "chroma",
+    "source_filter": {
+      "$or": [
+        {
+          "color": {
+            "$eq": "blue"
+          }
+        },
+        {
+          "color": {
+            "$contains": "blue"
+          }
+        }
+      ]
+    },
+    "destination_engine": "qdrant",
+    "destination_filter": {
+      "must_not": [
+        {
+          "must_not": [
+            {
+              "key": "color",
+              "match": {
+                "value": "blue"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "highlights": [],
+    "adapter_input": null
+  },
+  {
+    "id": "ctl-26-nested-must-blue-identity",
+    "category": "control",
+    "title": "Nested Qdrant must filter equals Chroma identity blue",
+    "tags": [
+      "nested",
+      "array"
+    ],
+    "expected": "equivalent",
+    "provenance": "",
+    "source_engine": "chroma",
+    "source_filter": {
+      "$or": [
+        {
+          "color": {
+            "$eq": "blue"
+          }
+        },
+        {
+          "color": {
+            "$contains": "blue"
+          }
+        }
+      ]
+    },
+    "destination_engine": "qdrant",
+    "destination_filter": {
+      "must": [
+        {
+          "must": [
+            {
+              "key": "color",
+              "match": {
+                "value": "blue"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "highlights": [],
+    "adapter_input": null
+  },
+  {
+    "id": "ctl-27-multifield-and-identity",
+    "category": "control",
+    "title": "Multi-field AND identity across Chroma and Qdrant",
+    "tags": [
+      "boolean",
+      "multi-field",
+      "array"
+    ],
+    "expected": "equivalent",
+    "provenance": "",
+    "source_engine": "chroma",
+    "source_filter": {
+      "$and": [
+        {
+          "$or": [
+            {
+              "color": {
+                "$eq": "red"
+              }
+            },
+            {
+              "color": {
+                "$contains": "red"
+              }
+            }
+          ]
+        },
+        {
+          "$or": [
+            {
+              "tenant": {
+                "$eq": "a"
+              }
+            },
+            {
+              "tenant": {
+                "$contains": "a"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "destination_engine": "qdrant",
+    "destination_filter": {
+      "must": [
+        {
+          "key": "color",
+          "match": {
+            "value": "red"
+          }
+        },
+        {
+          "key": "tenant",
+          "match": {
+            "value": "a"
+          }
+        }
+      ]
+    },
+    "highlights": [],
+    "adapter_input": null
+  },
+  {
+    "id": "ctl-28-multifield-reordered-identity",
+    "category": "control",
+    "title": "Reordered multi-field AND identity across Chroma and Qdrant",
+    "tags": [
+      "boolean",
+      "multi-field",
+      "array"
+    ],
+    "expected": "equivalent",
+    "provenance": "",
+    "source_engine": "chroma",
+    "source_filter": {
+      "$and": [
+        {
+          "$or": [
+            {
+              "tenant": {
+                "$eq": "a"
+              }
+            },
+            {
+              "tenant": {
+                "$contains": "a"
+              }
+            }
+          ]
+        },
+        {
+          "$or": [
+            {
+              "color": {
+                "$eq": "red"
+              }
+            },
+            {
+              "color": {
+                "$contains": "red"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "destination_engine": "qdrant",
+    "destination_filter": {
+      "must": [
+        {
+          "key": "color",
+          "match": {
+            "value": "red"
+          }
+        },
+        {
+          "key": "tenant",
+          "match": {
+            "value": "a"
+          }
+        }
+      ]
+    },
+    "highlights": [],
+    "adapter_input": null
+  },
+  {
+    "id": "ctl-29-range-contradiction",
+    "category": "control",
+    "title": "Range contradiction matches nothing in both engines",
+    "tags": [
+      "range",
+      "boolean",
+      "contradiction"
+    ],
+    "expected": "equivalent",
+    "provenance": "",
+    "source_engine": "chroma",
+    "source_filter": {
+      "$and": [
+        {
+          "score": {
+            "$gt": 5
+          }
+        },
+        {
+          "score": {
+            "$lte": 5
+          }
+        }
+      ]
+    },
+    "destination_engine": "qdrant",
+    "destination_filter": {
+      "must": [
+        {
+          "key": "score",
+          "range": {
+            "gt": 5
+          }
+        }
+      ],
+      "must_not": [
+        {
+          "key": "score",
+          "range": {
+            "gt": 5
+          }
+        }
+      ]
+    },
+    "highlights": [],
+    "adapter_input": null
+  },
+  {
+    "id": "ctl-30-tautology-or-complement",
+    "category": "control",
+    "title": "Chroma OR of atom and complement matches all records like Qdrant tautology",
+    "tags": [
+      "boolean",
+      "tautology",
+      "array",
+      "missing"
+    ],
+    "expected": "equivalent",
+    "provenance": "",
+    "source_engine": "chroma",
+    "source_filter": {
+      "$or": [
+        {
+          "$or": [
+            {
+              "color": {
+                "$eq": "red"
+              }
+            },
+            {
+              "color": {
+                "$contains": "red"
+              }
+            }
+          ]
+        },
+        {
+          "$and": [
+            {
+              "color": {
+                "$ne": "red"
+              }
+            },
+            {
+              "color": {
+                "$not_contains": "red"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "destination_engine": "qdrant",
+    "destination_filter": {
+      "should": [
+        {
+          "key": "color",
+          "match": {
+            "value": "red"
+          }
+        },
+        {
+          "must_not": [
+            {
+              "key": "color",
+              "match": {
+                "value": "red"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "highlights": [],
+    "adapter_input": null
+  },
+  {
+    "id": "doc-01-not-contains-match-except",
+    "category": "documented",
+    "title": "Documented Chroma $not_contains('red') vs Qdrant match.except(['red']) mismatch",
+    "tags": [
+      "not_contains",
+      "array",
+      "missing",
+      "documented"
+    ],
+    "expected": "different",
+    "provenance": "Chroma $not_contains excludes arrays containing 'red'; Qdrant match.except accepts arrays with an element outside the exclusion list and excludes missing/scalar red",
+    "source_engine": "chroma",
+    "source_filter": {
+      "color": {
+        "$not_contains": "red"
+      }
+    },
+    "destination_engine": "qdrant",
+    "destination_filter": {
+      "must": [
+        {
+          "key": "color",
+          "match": {
+            "except": [
+              "red"
+            ]
+          }
+        }
+      ]
+    },
+    "highlights": [
+      {
+        "color": [
+          "red",
+          "blue"
+        ]
+      },
+      {
+        "color": "red"
+      },
+      {}
+    ],
+    "adapter_input": null
+  }
+]
