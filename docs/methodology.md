@@ -171,6 +171,10 @@ Snapshot criteria (`experiments/run_validation.py` requires all):
 | Engine / verification errors | 0 | 0 |
 | Reference model agrees with live engines | all | 61/61 built-in pairs + 15/15 adapter pairs |
 
+These snapshot thresholds are enforced by the retroactive gate in `GATE.md`
+and `experiments/check_gate.py`, which recomputes observed values from the
+checked-in report rows and fails closed on missing or tampered evidence.
+
 ## Limitations
 
 - Native filter JSON subset only: no SQL/LangChain expression parsing; geo,

@@ -27,7 +27,8 @@ Oracle engines: **Chroma 1.5.9**, **Qdrant 1.21.0** (`qdrant/qdrant:v1.21.0`).
 | Real LlamaIndex adapter discrepancies | **15 / 15** shared-operator filters disagree (all witnesses verified; 4 capability gaps recorded) |
 | Engine / verification errors | **0** across 61 built-in pairs + 15 adapter pairs |
 | Reference-model agreement with live engines | **100%** on all 774 built-in candidate records + 593 adapter candidate records |
-| Tests | **80 passed** (76 offline, 4 live) |
+| Retroactive gate ([`GATE.md`](GATE.md), [`reports/gate.json`](reports/gate.json)) | **`gate_passed=true`** — 6/6 success criteria passed, 0/4 kill criteria triggered; evidence SHA-256 pinned |
+| Tests | **84 passed** (80 offline, 4 live) incl. gate freshness/tamper/fail-closed tests |
 
 ### Built-in corpus (30 wrong + 30 controls + 1 documented)
 
@@ -120,6 +121,10 @@ docker run -d --rm --name fw-qdrant -p 127.0.0.1:16333:6333 qdrant/qdrant:v1.21.
 
 # Live engine tests
 uv run pytest -q -m live
+
+# Recompute the retroactive gate from checked-in evidence (--check verifies freshness without writing)
+uv run python experiments/check_gate.py
+uv run python experiments/check_gate.py --check
 
 # Reproduce the checked-in reports
 uv run python experiments/run_validation.py \
@@ -270,6 +275,12 @@ Honest assessment:
   written**; the evidence covers 15 real shared-operator adapter filters, 60
   constructed corpus pairs, and 1 documented semantic pair. No demand or
   adoption conclusion is claimed.
+- The retroactive gate ([`GATE.md`](GATE.md), [`reports/gate.json`](reports/gate.json))
+  uses only the local measurable proposal criteria with unchanged thresholds
+  and no external adoption/maintainer clauses; it recomputes from checked-in
+  evidence rows with pinned SHA-256 integrity and passes
+  (`gate_passed=true`). It does not claim the unexecuted 40-source kill test;
+  its zero-discrepancy kill is applied to the checked-in real adapter evidence.
 - A harness discovery: Chroma 1.5.9's shared `EphemeralClient` system leaked
   metadata between rapidly created/deleted collections in one process. Filter
   Witness isolates every evaluation with a fresh Chroma system; a regression
@@ -291,13 +302,17 @@ src/filter_witness/
   cli.py          filter-witness list|check|adapters
 experiments/
   run_validation.py  full live validation + adapter report generator
+  check_gate.py      retroactive gate recomputation + fail-closed integrity check
+GATE.md                           retroactive gate derivation, thresholds, result
 reports/
   validation.json|csv|md         built-in corpus results and witnesses
   adapter-discrepancies.json|md  real LlamaIndex adapter evidence
   corpus.json                    built-in pair manifest
   findings.md                    detailed findings, prior art, limitations
+  gate.json                      computed gate result (criteria, kills, evidence sha256)
+  evidence-sha256.json           pinned SHA-256 integrity manifest for gate evidence
 docs/methodology.md              semantics, oracle, candidate ordering, limits
-tests/                           80 tests: unit/model + 4 live engine tests
+tests/                           84 tests: 80 offline unit/model/adapter/gate + 4 live engine tests
 ```
 
 ## License

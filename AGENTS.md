@@ -33,6 +33,12 @@ Public repo: `openbenchwork/filter-witness` (Apache-2.0).
   unexecuted criteria.
 - Regenerate checked-in reports with `experiments/run_validation.py` after code
   or corpus changes; keep docs/findings numbers consistent with the reports.
+- Keep the retroactive gate honest: `experiments/check_gate.py` recomputes all
+  observed values from evidence rows, verifies pinned SHA-256s in
+  `reports/evidence-sha256.json`, and fails closed on missing/tampered evidence.
+  Do not weaken `GATE.md` thresholds. After intentionally regenerating reports,
+  review semantic changes, update the SHA-256 pins, and regenerate
+  `reports/gate.json`.
 
 ## Pinned snapshot (2026-12-27)
 
@@ -48,7 +54,8 @@ Public repo: `openbenchwork/filter-witness` (Apache-2.0).
 ```bash
 uv sync --extra dev --extra engines --extra adapters
 uv run ruff check .
-uv run pytest -q -m "not live"     # offline unit/model/adapter tests
+uv run python experiments/check_gate.py --check   # gate freshness + evidence integrity
+uv run pytest -q -m "not live"     # offline unit/model/adapter/gate tests
 
 docker run -d --rm --name fw-qdrant -p 127.0.0.1:16333:6333 qdrant/qdrant:v1.21.0
 FILTER_WITNESS_QDRANT_URL=http://127.0.0.1:16333 uv run pytest -q -m live
@@ -74,6 +81,8 @@ uv run filter-witness adapters --engines live --qdrant-url http://127.0.0.1:1633
 - `src/filter_witness/reporting.py` — summaries and JSON/CSV/Markdown export
 - `src/filter_witness/cli.py` — `filter-witness list|check|adapters`
 - `experiments/run_validation.py` — full live validation + reports
-- `reports/` — validation matrix, adapter discrepancies, corpus, findings
+- `experiments/check_gate.py` — retroactive gate recomputation + fail-closed evidence integrity
+- `GATE.md` — retroactive gate criteria, thresholds, derivation, result
+- `reports/` — validation matrix, adapter discrepancies, corpus, findings, `gate.json`, `evidence-sha256.json`
 - `docs/methodology.md` — semantics, candidate ordering, isolation, limits
-- `tests/` — 76 offline tests + 4 live tests
+- `tests/` — 80 offline tests (incl. 4 gate tests) + 4 live tests

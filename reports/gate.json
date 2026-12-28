@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "gate_definition": "GATE.md",
+  "evidence": {
+    "reports/validation.json": {
+      "sha256": "f413f8bbb3e8e8eb5bfe167ed4367aa1cd6ac6282f0ed5f6e605daafa1c4a205",
+      "pinned_sha256": "f413f8bbb3e8e8eb5bfe167ed4367aa1cd6ac6282f0ed5f6e605daafa1c4a205",
+      "ok": true
+    },
+    "reports/adapter-discrepancies.json": {
+      "sha256": "c03dfd6b5d882ceab12d0acdbcf001d3c3b1f48f75950a347ad3e26a8aba436a",
+      "pinned_sha256": "c03dfd6b5d882ceab12d0acdbcf001d3c3b1f48f75950a347ad3e26a8aba436a",
+      "ok": true
+    }
+  },
+  "evidence_ok": true,
+  "evidence_errors": [],
+  "criteria": [
+    {
+      "id": "S1-incorrect-translations-detected",
+      "description": "All 30 deliberately incorrect Chroma/Qdrant translations are detected with primary witnesses verified in isolation against both live engines.",
+      "threshold": "incorrect_total == 30, incorrect_detected == 30, incorrect_witnesses_verified == 30",
+      "observed": "30/30 detected; 30/30 witnesses verified",
+      "passed": true
+    },
+    {
+      "id": "S2-controls-clean-zero-false-alarms",
+      "description": "The 30 equivalent controls stay clean with zero false alarms.",
+      "threshold": "controls_total == 30, controls_clean == 30, false_alarms == 0",
+      "observed": "30/30 clean; 0 false alarms",
+      "passed": true
+    },
+    {
+      "id": "S3-documented-mismatch-detected",
+      "description": "The documented Chroma $not_contains vs Qdrant match.except mismatch is detected and all three forced highlight records differ on live engines.",
+      "threshold": "documented_total == 1, documented_detected == 1, highlights_differ == 3 of 3",
+      "observed": "1/1 detected; 3/3 highlights differ",
+      "passed": true
+    },
+    {
+      "id": "S4-real-adapter-evidence",
+      "description": "Real LlamaIndex Chroma/Qdrant adapter evidence shows at least two silent semantic discrepancies with all discrepancy witnesses verified, and adapter capability gaps are recorded.",
+      "threshold": "silent_discrepancies >= 2, verified_discrepancies == silent_discrepancies, capability_gaps > 0",
+      "observed": "15 silent discrepancies; 15/15 primary witnesses verified; 4 capability gaps",
+      "passed": true
+    },
+    {
+      "id": "S5-zero-engine-verification-errors",
+      "description": "Zero engine, verification, or invalid-filter errors are observed in checked-in built-in and adapter evidence.",
+      "threshold": "built_in_errors == 0 and adapter_errors == 0",
+      "observed": "0 built-in errors; 0 adapter errors",
+      "passed": true
+    },
+    {
+      "id": "S6-reference-model-agrees",
+      "description": "The pure-Python reference model agrees with both live engines on every checked-in built-in and adapter pair.",
+      "threshold": "all built-in and adapter result rows have a reference check and chroma_agrees == true and qdrant_agrees == true (61/61 + 15/15 in snapshot)",
+      "observed": "61/61 built-in pairs agree; 15/15 adapter pairs agree",
+      "passed": true
+    }
+  ],
+  "kills": [
+    {
+      "id": "K1-no-real-adapter-discrepancy",
+      "description": "No silent semantic discrepancy is observed in checked-in real LlamaIndex Chroma/Qdrant adapter results. This is the local measurable zero-discrepancy form of the proposal kill test; the original 40 independently sourced examples were not assembled as written.",
+      "observed": "15 silent discrepancies across 15 shared-operator translations from 1 real adapter pair(s)",
+      "triggered": false
+    },
+    {
+      "id": "K2-core-corpus-failure",
+      "description": "The core corpus contract fails: any deliberately incorrect translation is not detected, any equivalent control produces a false alarm, or the documented mismatch is not detected.",
+      "observed": "0 incorrect not detected; 0 control false alarms; 0 documented not detected",
+      "triggered": false
+    },
+    {
+      "id": "K3-engine-or-reference-failure",
+      "description": "Any engine/verification error, reference-model disagreement, or missing reference check is observed in checked-in built-in or adapter evidence.",
+      "observed": "0 errors; 0 reference disagreements; 0 missing reference checks",
+      "triggered": false
+    },
+    {
+      "id": "K4-evidence-integrity",
+      "description": "Checked-in evidence is missing, malformed, or does not match the pinned SHA-256 manifest; any integrity failure triggers the gate (fail closed).",
+      "observed": "ok: 2 evidence files match pinned sha256 and schema",
+      "triggered": false
+    }
+  ],
+  "all_success_passed": true,
+  "kill_triggered": false,
+  "gate_passed": true
+}

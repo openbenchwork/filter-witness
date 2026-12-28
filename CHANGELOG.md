@@ -39,11 +39,18 @@ Initial public release.
     filters disagree with verified witnesses; 4 capability gaps recorded;
   - `reports/corpus.json`: built-in pair manifest;
   - `reports/findings.md`: detailed evidence, prior-art mapping, limitations.
-- **Tests**: 80 tests (76 offline unit/model/adapter tests + 4 live engine
-  tests), including a regression for Chroma 1.5.9 ephemeral metadata isolation.
-- **CI**: `unit` job (ruff + offline tests) and `live` job (Qdrant
-  `v1.21.0` service container, Chroma/adapters extras, live tests + full
-  validation experiment).
+- **Retroactive gate (2026-12-28)**: `GATE.md`, `experiments/check_gate.py`,
+  `reports/gate.json`, and `reports/evidence-sha256.json`; local measurable
+  proposal criteria with unchanged thresholds, recomputed from evidence rows,
+  pinned SHA-256 integrity, fail-closed on missing/tampered/malformed evidence.
+  Result: 6/6 success criteria passed, 0/4 kill criteria triggered,
+  `gate_passed=true`.
+- **Tests**: 84 tests (80 offline unit/model/adapter/gate tests + 4 live engine
+  tests), including gate freshness/tamper/fail-closed tests and a regression
+  for Chroma 1.5.9 ephemeral metadata isolation.
+- **CI**: `unit` job (ruff + gate freshness + offline tests) and `live` job
+  (Qdrant `v1.21.0` service container, Chroma/adapters extras, live tests +
+  full validation experiment).
 
 ### Notes
 
@@ -54,4 +61,5 @@ Initial public release.
 - No upstream issues or PRs were filed automatically.
 - The 30 incorrect translations are project-constructed; the 40
   independently-sourced-production-translation kill test was not run as
-  written.
+  written. The retroactive gate uses the local measurable criteria and does
+  not claim that 40-source kill test was satisfied; see `GATE.md`.
